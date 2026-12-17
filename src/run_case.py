@@ -6,7 +6,7 @@ Reads data/cases/<campaign>/corpus.txt + prompts/savant_discovery.txt,
 saves results/<campaign>_savant_raw.json and _response.txt.
 The API key is read only from the SUBQ_API_KEY environment variable.
 """
-import json, os, pathlib, sys, time, urllib.error, urllib.request
+import argparse, json, os, pathlib, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://api.subq.ai/v1/chat/completions"
@@ -65,7 +65,7 @@ def stream_chat(prompt, model=MODEL, max_tokens=131072, reasoning_effort=None):
     return "".join(chunks), usage, time.time() - t0, len("".join(reasoning_chunks))
 
 def trim_recent_lines(corpus: str, max_chars: int = 10_200_000) -> str:
-    if len(corpus) <= max_chars:
+    if max_chars <= 0 or len(corpus) <= max_chars:
         return corpus
     lines = corpus.splitlines()
     kept, total = [], 0
@@ -78,10 +78,16 @@ def trim_recent_lines(corpus: str, max_chars: int = 10_200_000) -> str:
     return "\n".join(kept)
 
 def main():
-    camp = sys.argv[1]
-    effort = sys.argv[2] if len(sys.argv) > 2 else None
+    parser = argparse.ArgumentParser(description="Run one RecallRadar case against SubQ Savant.")
+    parser.add_argument("campaign", help="NHTSA campaign ID (e.g. 25V092000)")
+    parser.add_argument("effort", nargs="?", default=None, help="Optional reasoning effort (e.g. low, medium, high)")
+    parser.add_argument("--max-chars", type=int, default=10_200_000, help="Max corpus characters to send from tail (0 = no limit)")
+    args = parser.parse_args()
+
+    camp = args.campaign
+    effort = args.effort
     raw_corpus = (ROOT / "data/cases" / camp / "corpus.txt").read_text(encoding="utf-8", errors="replace")
-    corpus = trim_recent_lines(raw_corpus)
+    corpus = trim_recent_lines(raw_corpus, max_chars=args.max_chars)
     template = (ROOT / "prompts/savant_discovery.txt").read_text(encoding="utf-8")
     n = corpus.count("\n") + 1
     prompt = template.replace("{n}", str(n)).replace("{corpus}", corpus)

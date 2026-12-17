@@ -9,6 +9,8 @@
   const listTitleEl = document.getElementById("rr-list-title");
   const listMetaEl = document.getElementById("rr-list-meta");
   const listEl = document.getElementById("rr-signal-list");
+  const mobilePickerEl = document.getElementById("rr-mobile-picker");
+  const mobileSelectEl = document.getElementById("rr-mobile-select");
   const detailEl = document.getElementById("rr-signal-detail");
 
   if (!tabsEl || !methodsEl || !timelineEl || !listEl || !detailEl) return;
@@ -53,6 +55,7 @@
     "26V448000": "Ford Explorer",
     "26V369000": "Ford Focus",
     "26V495000": "Ram 1500",
+    "LIVE2026": "Hyundai Palisade (Live)",
   };
 
   function renderTabs() {
@@ -86,23 +89,37 @@
 
   function renderTimeline(c, run) {
     const start = c.corpus_date_range && c.corpus_date_range[0] ? c.corpus_date_range[0] : "—";
+    const isProsp = Boolean(c.prospective);
     const inv = c.earliest_related_investigation_open;
-    const leadRecall = run && typeof run.lead_time_months_vs_recall === "number" ? `+${run.lead_time_months_vs_recall.toFixed(1)} mo` : "+6.0 mo";
+    const recallLeadStr = run && typeof run.lead_time_months_vs_recall === "number" ? `+${run.lead_time_months_vs_recall.toFixed(1)} mo` : "+6.0 mo";
+    const leadRecall =
+      run && typeof run.lead_time_months_vs_inv === "number" && typeof run.lead_time_months_vs_recall === "number"
+        ? `+${run.lead_time_months_vs_inv.toFixed(1)} mo pre-ODI (+${run.lead_time_months_vs_recall.toFixed(1)} mo recall)`
+        : recallLeadStr;
     const invText = inv ? `ODI Inv ${inv}` : "No prior ODI inv";
-    const tokensM = c.corpus_est_tokens ? `${(c.corpus_est_tokens / 1e6).toFixed(2)}M tok` : "—";
+    const rawTokens =
+      activeMethod === "savant" && c.savant_run && typeof c.savant_run.prompt_tokens === "number"
+        ? c.savant_run.prompt_tokens
+        : c.corpus_est_tokens;
+    const tokensM = rawTokens ? `${(rawTokens / 1e6).toFixed(2)}M tok` : "—";
+    const freezeLabel = isProsp ? "Live freeze (current NHTSA)" : "Blind freeze (6m prior)";
+    const thirdNodeLabel = isProsp ? "Official recall status" : `Official recall (${invText})`;
+    const thirdNodeVal = isProsp ? "No recall yet (Watchlist)" : (c.recall_date || "—");
+    const leadBadge = isProsp ? "LIVE PROSPECTIVE 2026" : `Lead: ${leadRecall}`;
+    const unitsSpan = typeof c.units === "number" ? `<span>${fmtNum(c.units)} units</span>` : `<span>MY2020–2026</span>`;
 
     timelineEl.innerHTML = `
       <div class="rr-tl-track">
         <div class="rr-tl-node"><span>Corpus start</span><strong>${esc(start)}</strong></div>
         <div class="rr-tl-line" aria-hidden="true"></div>
-        <div class="rr-tl-node"><span>Blind freeze (6m prior)</span><strong>${esc(c.freeze_date)}</strong></div>
+        <div class="rr-tl-node"><span>${esc(freezeLabel)}</span><strong>${esc(c.freeze_date)}</strong></div>
         <div class="rr-tl-line rr-tl-line--lead" aria-hidden="true"></div>
-        <div class="rr-tl-node"><span>Official recall (${esc(invText)})</span><strong>${esc(c.recall_date)}</strong></div>
+        <div class="rr-tl-node"><span>${esc(thirdNodeLabel)}</span><strong>${esc(thirdNodeVal)}</strong></div>
         <div class="rr-tl-stats">
-          <span class="rr-tl-lead">Lead: ${esc(leadRecall)}</span>
+          <span class="rr-tl-lead">${esc(leadBadge)}</span>
           <span>${fmtNum(c.complaints_in_corpus)} complaints</span>
           <span>${esc(tokensM)}</span>
-          <span>${fmtNum(c.units)} units</span>
+          ${unitsSpan}
         </div>
       </div>
     `;
@@ -113,6 +130,8 @@
       listTitleEl.textContent = `${c.campaign} · ${activeMethod}`;
       listMetaEl.textContent = "Run pending";
       listEl.innerHTML = "";
+      if (mobilePickerEl) mobilePickerEl.hidden = true;
+      if (mobileSelectEl) mobileSelectEl.innerHTML = "";
       return null;
     }
 
@@ -122,30 +141,45 @@
     }
     const selected = signals.find((s) => s.rank === activeRank) || signals[0];
 
+    const isProsp = Boolean(c.prospective);
+    const compShort = isProsp ? "Unrecalled" : "ODI";
+    const myShort = isProsp ? "MY25-26" : "MY match";
     listTitleEl.textContent = `${c.make} ${c.models.join("/")} · ${signals.length} signals`;
     const agg = run.aggregate_verification || {};
-    listMetaEl.textContent = `ODI ${fmtPct(agg.top_component_rate)} · Pre-freeze ${fmtPct(agg.pre_freeze_rate)}`;
+    listMetaEl.textContent = `${compShort} ${fmtPct(agg.top_component_rate)} · Pre-freeze ${fmtPct(agg.pre_freeze_rate)}`;
 
     listEl.innerHTML = signals
       .map((s) => {
         const isSel = s.rank === selected.rank;
         const badge = s.snap ? verdictBadge(s.snap.verdict) : `<span class="rr-badge rr-badge--sev">${esc(s.severity_class)}</span>`;
         return `<li>
-          <div role="button" tabindex="0" class="rr-sig-btn ${isSel ? "is-selected" : ""}" data-rank="${s.rank}">
+          <button type="button" class="rr-sig-btn ${isSel ? "is-selected" : ""}" data-rank="${s.rank}" aria-pressed="${isSel}">
             <div class="rr-sig-top">
               <span class="rr-sig-rank">#${s.rank} · est. ${fmtNum(s.est_size)}</span>
               ${badge}
             </div>
             <div class="rr-sig-name">${esc(s.name)}</div>
             <div class="rr-sig-meta">
-              <span>ODI match ${fmtPct(s.top_component_rate)}</span>
-              <span>MY match ${fmtPct(s.affected_year_rate)}</span>
+              <span>${compShort} ${fmtPct(s.top_component_rate)}</span>
+              <span>${myShort} ${fmtPct(s.affected_year_rate)}</span>
               <span>${s.cited_count || 0} cited</span>
             </div>
-          </div>
+          </button>
         </li>`;
       })
       .join("");
+
+    if (mobilePickerEl && mobileSelectEl) {
+      mobilePickerEl.hidden = false;
+      mobileSelectEl.innerHTML = signals
+        .map((s) => {
+          const status = s.snap ? s.snap.verdict : s.severity_class;
+          const label = `#${s.rank} · ${s.name}${status ? ` [${status}]` : ""}`;
+          return `<option value="${s.rank}">${esc(label)}</option>`;
+        })
+        .join("");
+      mobileSelectEl.value = String(selected.rank);
+    }
 
     return selected;
   }
@@ -175,27 +209,34 @@
     const odiFrac = `${odiCnt}/${nCited} (${fmtPct(sig.top_component_rate)})`;
     const affFrac = `${affCnt}/${nCited} (${fmtPct(sig.affected_year_rate)})`;
     const preFrac = `${preCnt}/${nCited} (${fmtPct(sig.pre_freeze_rate)})`;
-    const ctrlLabel = snap && snap.batches_run > 1
-      ? `${fmtPct(snap.control_fp_rate)} avg (${snap.batches_run} batches)`
-      : (snap ? `${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)})` : "—");
+    const ctrlLabel = snap
+      ? (snap.batches_run > 1
+          ? (snap.control_total > snap.cited_total
+              ? `${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)}, ${snap.batches_run} batches)`
+              : `${fmtPct(snap.control_fp_rate)} avg (${snap.batches_run} batches)`)
+          : `${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)})`)
+      : "—";
+    const isProsp = Boolean(c.prospective);
+    const compBoxLabel = isProsp ? "Un-recalled share" : "ODI component";
+    const myBoxLabel = isProsp ? "MY2025–2026 share" : "Affected MYs";
     const snapCard = snap
       ? `<div class="rr-metrics-grid">
           <div class="rr-metric-box"><span>Blind cited match</span><strong>${snap.cited_matched}/${snap.cited_total} (${fmtPct(snap.cited_match_rate)})</strong></div>
           <div class="rr-metric-box"><span>Control FP rate</span><strong>${ctrlLabel}</strong></div>
           <div class="rr-metric-box"><span>Blind net lift</span><strong>${snap.net_lift >= 0 ? "+" : ""}${snap.net_lift.toFixed(2)}</strong></div>
-          <div class="rr-metric-box"><span>ODI component</span><strong>${odiFrac}</strong></div>
+          <div class="rr-metric-box"><span>${compBoxLabel}</span><strong>${odiFrac}</strong></div>
         </div>`
       : `<div class="rr-metrics-grid">
           <div class="rr-metric-box"><span>Severity class</span><strong>${esc(sig.severity_class)}</strong></div>
-          <div class="rr-metric-box"><span>ODI component</span><strong>${odiFrac}</strong></div>
-          <div class="rr-metric-box"><span>Affected MYs</span><strong>${affFrac}</strong></div>
+          <div class="rr-metric-box"><span>${compBoxLabel}</span><strong>${odiFrac}</strong></div>
+          <div class="rr-metric-box"><span>${myBoxLabel}</span><strong>${affFrac}</strong></div>
           <div class="rr-metric-box"><span>Pre-freeze IDs</span><strong>${preFrac}</strong></div>
         </div>`;
 
     const chipsHtml = cited
       .map((item) => {
         const isSel = item.id === activeComplaintId;
-        return `<div role="button" tabindex="0" class="rr-chip ${isSel ? "is-selected" : ""}" data-cid="${esc(item.id)}">${esc(item.id)}</div>`;
+        return `<button type="button" class="rr-chip ${isSel ? "is-selected" : ""}" data-cid="${esc(item.id)}" aria-pressed="${isSel}">${esc(item.id)}</button>`;
       })
       .join("");
 
@@ -203,16 +244,22 @@
     if (activeComplaintId) {
       const meta = cited.find((x) => x.id === activeComplaintId) || {};
       const excerpt = (c.complaints && c.complaints[activeComplaintId]) || {};
-      const nhtsaUrl = `https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(c.campaign)}`;
+      const nhtsaUrl = isProsp
+        ? `https://www.nhtsa.gov/vehicle/${encodeURIComponent(meta.year || "2025")}/${encodeURIComponent(c.make || "HYUNDAI")}/${encodeURIComponent((c.models && c.models[0]) || "PALISADE")}`
+        : `https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(c.campaign)}`;
+      const nhtsaLabel = isProsp ? `NHTSA ${c.make} ${(c.models && c.models[0]) || ""}`.trim() : `NHTSA ${c.campaign}`;
+      const odinoHtml = meta.odino
+        ? `<a href="https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(meta.odino)}" target="_blank" rel="noopener">ODINO ${esc(meta.odino)}</a>`
+        : `<span>ODINO —</span>`;
       complaintHtml = `
         <div class="rr-complaint">
           <div class="rr-complaint__meta">
             <span>ID ${esc(activeComplaintId)}</span>
-            <span>ODINO ${esc(meta.odino || "—")}</span>
+            ${odinoHtml}
             <span>Filed ${esc(meta.datea || "—")}</span>
             <span>${esc(meta.model || "")} MY${esc(meta.year || "")}</span>
             <span>${esc(excerpt.mileage || "")}</span>
-            <a href="${nhtsaUrl}" target="_blank" rel="noopener">NHTSA ${esc(c.campaign)}</a>
+            <a href="${nhtsaUrl}" target="_blank" rel="noopener">${esc(nhtsaLabel)}</a>
           </div>
           <p class="rr-complaint__text">${esc(excerpt.narrative || "Narrative excerpt unavailable.")}</p>
         </div>
@@ -288,9 +335,18 @@
     }
   }
 
+  if (mobileSelectEl) {
+    mobileSelectEl.addEventListener("change", (e) => {
+      activeRank = Number(e.target.value);
+      activeComplaintId = null;
+      renderAll();
+    });
+  }
+
   [tabsEl, methodsEl, listEl, detailEl].forEach((el) => {
     el.addEventListener("click", handleAction);
     el.addEventListener("keydown", (e) => {
+      if (e.target.closest("a, button, select, input, textarea")) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         handleAction(e);

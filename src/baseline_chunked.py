@@ -56,10 +56,27 @@ SEVERITY_RULES = [
 ]
 
 
-def parse_corpus(corpus_path: pathlib.Path) -> list[dict]:
+def trim_recent_lines(corpus: str, max_chars: int = 10_200_000) -> str:
+    """Keep the most recent lines fitting within max_chars (0 = no limit)."""
+    if max_chars <= 0 or len(corpus) <= max_chars:
+        return corpus
+    lines = corpus.splitlines()
+    kept, total = [], 0
+    for line in reversed(lines):
+        if total + len(line) + 1 > max_chars and kept:
+            break
+        kept.append(line)
+        total += len(line) + 1
+    kept.reverse()
+    return "\n".join(kept)
+
+
+def parse_corpus(corpus_path: pathlib.Path, max_chars: int = 10_200_000) -> list[dict]:
     """Parse corpus.txt lines into structured complaint dicts."""
     records = []
-    for line in corpus_path.read_text(encoding="utf-8").splitlines():
+    raw_corpus = corpus_path.read_text(encoding="utf-8", errors="replace")
+    corpus = trim_recent_lines(raw_corpus, max_chars=max_chars)
+    for line in corpus.splitlines():
         parts = line.split("|", 5)
         if len(parts) < 6:
             continue
@@ -215,11 +232,16 @@ def cluster_pure_python(records: list[dict], n_clusters: int, seed: int) -> tupl
     return labels, cluster_terms, cluster_top_indices
 
 
-def run_tfidf_baseline(camp: str, n_clusters: int = 18, seed: int = 42) -> dict:
+def run_tfidf_baseline(
+    camp: str,
+    n_clusters: int = 18,
+    seed: int = 42,
+    max_chars: int = 10_200_000,
+) -> dict:
     """Run local TF-IDF clustering baseline and format as Savant schema."""
     t0 = time.time()
     corpus_path = ROOT / "data" / "cases" / camp / "corpus.txt"
-    records = parse_corpus(corpus_path)
+    records = parse_corpus(corpus_path, max_chars=max_chars)
 
     try:
         labels, cluster_terms, cluster_top_indices = cluster_sklearn(records, n_clusters, seed)
@@ -400,21 +422,88 @@ def chunk_lines_by_tokens(lines: list[str], chunk_tokens: int = 120000) -> list[
 
 
 def parse_json_payload(text: str) -> dict:
-    """Extract JSON object from raw model output."""
-    start = text.index("{")
-    end = text.rindex("}") + 1
-    return json.loads(text[start:end])
+    """Extract JSON object from raw model output.
+
+    Falls back to salvaging complete objects inside top-level arrays (such as
+    ``safety_signals`` or ``nuisance_clusters``) when a response was truncated
+    mid-entry due to ``max_tokens``.
+    """
+    start = text.find("{")
+    if start == -1:
+        raise ValueError("No JSON object found in response text")
+
+    end = text.rfind("}")
+    if end >= start:
+        try:
+            obj = json.loads(text[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text, start)
+        if isinstance(obj, dict):
+            return obj
+    except json.JSONDecodeError:
+        pass
+
+    s = text[start:]
+    stack: list[str] = []
+    in_string = False
+    escape = False
+    candidates: list[tuple[int, str]] = []
+
+    for i, ch in enumerate(s):
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch in "}]":
+            if not stack:
+                break
+            top = stack[-1]
+            if (top == "{" and ch == "}") or (top == "[" and ch == "]"):
+                stack.pop()
+                if not stack:
+                    candidates.append((i + 1, ""))
+                elif stack == ["{", "["] and ch == "}":
+                    candidates.append((i + 1, "]}"))
+                elif stack == ["{"]:
+                    candidates.append((i + 1, "}"))
+            else:
+                break
+
+    for pos, closing in reversed(candidates):
+        try:
+            obj = json.loads(s[:pos] + closing)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            continue
+
+    raise ValueError("Could not parse or recover a valid JSON object from response text")
 
 
 def run_chunked_llm_baseline(
     camp: str,
     chunk_tokens: int = 120000,
     max_chunks: int = 5,
+    max_chars: int = 10_200_000,
 ) -> dict:
     """Map-reduce 128K-chunked LLM baseline using subq-savant-1.4."""
     t0 = time.time()
     corpus_path = ROOT / "data" / "cases" / camp / "corpus.txt"
-    lines = corpus_path.read_text(encoding="utf-8").splitlines()
+    raw_corpus = corpus_path.read_text(encoding="utf-8", errors="replace")
+    lines = trim_recent_lines(raw_corpus, max_chars=max_chars).splitlines()
     template = (ROOT / "prompts" / "savant_discovery.txt").read_text(encoding="utf-8")
 
     all_chunks = chunk_lines_by_tokens(lines, chunk_tokens=chunk_tokens)
@@ -493,17 +582,29 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42, help="Random seed for tfidf mode")
     parser.add_argument("--chunk-tokens", type=int, default=120000, help="Target tokens per chunk for chunked-llm")
     parser.add_argument("--max-chunks", type=int, default=5, help="Max chunks to sample in chunked-llm mode")
+    parser.add_argument(
+        "--max-chars",
+        type=int,
+        default=10_200_000,
+        help="Max corpus characters to include from tail (0 = no limit)",
+    )
     parser.add_argument("--output", help="Optional output JSON path")
     args = parser.parse_args()
 
     if args.mode == "tfidf":
-        result = run_tfidf_baseline(args.campaign, n_clusters=args.clusters, seed=args.seed)
+        result = run_tfidf_baseline(
+            args.campaign,
+            n_clusters=args.clusters,
+            seed=args.seed,
+            max_chars=args.max_chars,
+        )
         default_out = ROOT / "results" / f"{args.campaign}_baseline_tfidf.json"
     else:
         result = run_chunked_llm_baseline(
             args.campaign,
             chunk_tokens=args.chunk_tokens,
             max_chunks=args.max_chunks,
+            max_chars=args.max_chars,
         )
         default_out = ROOT / "results" / f"{args.campaign}_baseline_chunked.json"
 

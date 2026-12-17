@@ -154,7 +154,7 @@
             </div>
             <div class="pc-timeline__nodes">
               <span>Rank #1 steering match on 25V092000</span>
-              <span>945K tokens / pass</span>
+              <span>918K tokens / pass</span>
             </div>
           </div>
         </div>
@@ -227,6 +227,14 @@
               <td>5.95 mo (no ODI inv)</td>
               <td>$0.20</td>
             </tr>
+            <tr>
+              <td>LIVE2026</td>
+              <td>Hyundai Palisade</td>
+              <td><span class="rr-badge rr-badge--watch">PROSPECTIVE #1 ABS</span></td>
+              <td>+1.00 (12/12)</td>
+              <td>Live Dec 2026 (un-recalled)</td>
+              <td>$0.06</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -237,7 +245,7 @@
         </div>
       </div>
       <div class="rr-timeline" id="rr-timeline"></div>
-      <div class="ui app fill" role="img" aria-label="RecallRadar blind backtest signal explorer" data-ui-pause-host>
+      <div class="ui app fill" role="region" aria-label="RecallRadar blind backtest signal explorer" data-ui-pause-host>
         <div class="app__pane app__pane--list">
           <div class="rr-pane-head">
             <p class="rr-pane-head__title" id="rr-list-title">Signals</p>
@@ -249,6 +257,10 @@
           <div class="rr-pane-head">
             <p class="rr-pane-head__title">Mechanism and Snap 1.3 verification</p>
             <span>Pre-freeze corpus</span>
+          </div>
+          <div class="rr-mobile-picker" id="rr-mobile-picker" hidden>
+            <label class="rr-mobile-picker__label" for="rr-mobile-select">Signal</label>
+            <select class="rr-mobile-picker__select" id="rr-mobile-select"></select>
           </div>
           <div class="rr-detail" id="rr-signal-detail"></div>
         </div>
@@ -293,8 +305,8 @@
               <div class="rr-stage-rows">
                 <div><span>Context</span><strong>Up to 3.66M tokens</strong></div>
                 <div><span>Indexing</span><strong>Zero-query</strong></div>
-                <div><span>Pre-freeze IDs</span><strong>625 / 625 exist</strong></div>
-                <div><span>Backtest hits</span><strong>3/5 Top-10 (2/5 Top-3)</strong></div>
+                <div><span>Pre-freeze IDs</span><strong>755 / 755 exist</strong></div>
+                <div><span>Backtest + Live</span><strong>3/5 hits + LIVE2026</strong></div>
               </div>
             </div>
           </div>

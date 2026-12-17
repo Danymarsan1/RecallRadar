@@ -1,0 +1,202 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "Door-seal wind noise and whistling",
+      "est_size": 55,
+      "model_years": [2020, 2021, 2022, 2023],
+      "cited_ids": ["C00005", "C00009", "C00011", "C00015", "C00020", "C00023", "C00029", "C00045", "C00089", "C00117", "C00126", "C00136", "C00200", "C00242", "C00417"],
+      "note": "Whistle or whoosh from the front doors above roughly 35 mph, worse in crosswinds. Estimated by grouping noise-only narratives; no fire or crash flags. Several owners report seal replacements that did not resolve it."
+    },
+    {
+      "name": "Rear self-leveling shock absorber failure",
+      "est_size": 120,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025],
+      "cited_ids": ["C00251", "C00371", "C00527", "C00641", "C00738", "C00808", "C01089", "C01130", "C01291", "C01632", "C01754", "C01811", "C01930", "C02491", "C02558"],
+      "note": "Clunking, bouncing and leaking rear shocks replaced repeatedly every 10,000 to 30,000 miles. It degrades handling but is usually treated as a durability/wear item. Estimated from suspension narratives."
+    },
+    {
+      "name": "Hazy second-row laminated windows",
+      "est_size": 40,
+      "model_years": [2023, 2024],
+      "cited_ids": ["C00341", "C00347", "C00355", "C00365", "C00389", "C00424", "C00438", "C00513", "C00522", "C00534", "C00573", "C00702", "C00740", "C00775"],
+      "note": "Milky haze between glass layers, worst in direct sun. Visibility complaint with no crash flags. Estimated from window-haze narratives concentrated in 2023."
+    },
+    {
+      "name": "Paint, grille and trim peeling",
+      "est_size": 20,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "cited_ids": ["C00733", "C01029", "C01174", "C01796", "C01805", "C01846", "C01865", "C02218", "C02233", "C02365", "C02439", "C02489"],
+      "note": "White paint delamination, black grille flaking, roof-rail and door-handle peeling. Estimated from paint/trim narratives."
+    },
+    {
+      "name": "Infotainment and wireless CarPlay dropouts",
+      "est_size": 22,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "cited_ids": ["C00037", "C00124", "C00128", "C00131", "C00141", "C00159", "C00191", "C00232", "C00363", "C00815", "C01782", "C01814", "C02324"],
+      "note": "Screens go black or reset, CarPlay disconnects, navigation drops. Estimated from infotainment narratives; distracting but not a mechanical failure."
+    },
+    {
+      "name": "Interior chemical odor",
+      "est_size": 9,
+      "model_years": [2020, 2021],
+      "cited_ids": ["C00092", "C00107", "C00113", "C00116", "C00177", "C00225", "C00269", "C00561"],
+      "note": "Garlic, onion or solvent smell from headrests and Nappa leather, with headache or breathing complaints. Estimated from odor narratives."
+    },
+    {
+      "name": "Windshield wiper motor stops in snow, ice or heavy rain",
+      "est_size": 50,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "cited_ids": ["C00130", "C00134", "C00143", "C00145", "C00151", "C00241", "C00253", "C00258", "C00263", "C00362", "C00415", "C00457", "C00465", "C01112", "C01281"],
+      "note": "Wipers stop when snow packs the cowl; drivers must pull over and clear it. Safety-adjacent visibility issue, but mechanically a wiper-motor/cowl design complaint. Estimated from wiper narratives."
+    },
+    {
+      "name": "Sunroof track, wind deflector and mechanism failure",
+      "est_size": 25,
+      "model_years": [2020, 2021, 2022, 2023],
+      "cited_ids": ["C01231", "C01296", "C01350", "C01473", "C01543", "C01552", "C01585", "C01688", "C01702", "C01892", "C02212", "C02216", "C02366", "C02428"],
+      "note": "Roof sticks open or will not close, plastic shoes break, deflector detaches; frequently quoted at thousands of dollars. Distinct from spontaneous glass shatter. Estimated from mechanism narratives."
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "ABS false activation with brake release on uneven pavement",
+      "mechanism_hypothesis": "Wheel-speed signal dropout or over-sensitive ABS logic on sharp bumps makes the controller interpret wheel lock. It then releases brake pressure, so the pedal shudders or drops and the vehicle keeps rolling for several car lengths. Owners describe it as braking on ice on dry roads. Releasing and re-applying the brake restores pressure.",
+      "est_size": 320,
+      "model_years": [2023, 2024, 2025, 2026],
+      "year_concentration": "2024 and 2025 dominate; 2023 and 2026 also present; almost none before 2023.",
+      "time_trend": "First appears around T-31m, grows strongly after T-18m, and is still growing at T-0m.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Multiple crash-flagged reports: C00874, C00897, C01043, C01246, C01377, C01533, C01603, C01660. C01246 and C01660 describe injuries after the brake failed. C00955 and C01726 report dealer replication.",
+      "cited_ids": ["C00874", "C00897", "C00955", "C01043", "C01246", "C01344", "C01377", "C01533", "C01536", "C01603", "C01660", "C01726"],
+      "why_not_noise": "Repeated across hundreds of owners and several model years, with a consistent physical description (ABS chatter, pedal drop, forward lurch) and crashes. It is not a rattle or a one-off; dealers have reproduced it. Size estimated from narratives matching this mechanism, roughly 320 in the corpus.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 2,
+      "name": "Seat belt buckle unlatches or fails to latch",
+      "mechanism_hypothesis": "The buckle latch pawl does not fully seat or releases under normal vibration and belt tension, so an occupied belt pops open while driving. In captain chairs the buckle is also recessed and angled, making correct engagement with booster seats difficult and hard to verify.",
+      "est_size": 400,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Spread across all years; second-row captain chair reports are densest in 2021-2025.",
+      "time_trend": "Continuous from T-88m to T-0m, with a rising share of 2023-2025 vehicles as they age.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "C00274 reports 11 adults and 9 children with the same unlatch; C00670, C01046, C01052, C01106, C01744 and C02548 describe belts releasing in motion; C00643 and C00864 describe dealer-confirmed failures; C01696 notes front and rear buckles failing.",
+      "cited_ids": ["C00262", "C00274", "C00404", "C00643", "C00653", "C00670", "C01046", "C01052", "C01106", "C01165", "C01226", "C01696", "C01744", "C02548"],
+      "why_not_noise": "Owners report the belt releasing without pressing the button, often with children in the seat, and many dealers have replaced buckles. It is a restraint failure, not a comfort complaint. Size estimated from narratives about latch/unlatch behavior, roughly 400.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 3,
+      "name": "Power-folding seat anti-pinch failure and occupant entrapment",
+      "mechanism_hypothesis": "Powered second- and third-row seat motors lack effective obstruction reversal, or the anti-pinch logic is defeated, so a one-touch fold or walk-in command keeps applying force to a person in the seat. Some 2026 vehicles over-travel into the third-row footwell even after the software remedy.",
+      "est_size": 60,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Strongly 2026, with a secondary tail in 2020-2025 third-row seats.",
+      "time_trend": "Grows sharply in the last 9 months as 2026 models are delivered; older-model reports are scattered.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "C02009 reports a child death linked to seat operation and says an adult felt they would be crushed; C01921 describes legs crushed; C01924 and C01971 describe children folded into the seat; C02074 confirms a broken foot; C01775 and C02392 describe injuries.",
+      "cited_ids": ["C01775", "C01911", "C01915", "C01921", "C01922", "C01924", "C01938", "C01942", "C01957", "C01969", "C01971", "C02009", "C02074", "C02183", "C02217"],
+      "why_not_noise": "Physical entrapment with injuries and a reported death, repeated across independent owners and confirmed in dealer tests (C02055, C02217). Size estimated by grouping seat-crush narratives, about 60.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 4,
+      "name": "Excessive engine oil consumption leading to stall or seizure",
+      "mechanism_hypothesis": "Oil bypasses worn piston rings or cylinder walls in the 3.8L V6 and is burned. There is no effective low-oil warning, so the engine runs dry between changes, starts rattling, loses power and can seize. Cracked plastic oil-filter housings add external leaks.",
+      "est_size": 160,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025],
+      "year_concentration": "2020-2022 dominate; later years appear mostly in oil-filter housing reports.",
+      "time_trend": "Clusters at higher mileages and later T- values, but early failures appear from T-60m onward.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "C00532 and C02422 describe stalling in traffic; C02386 lost power at 50 mph with children aboard; C02500 punched a connecting rod through the block; C01218 and C01255 stalled on the highway; C02104 and C02124 link oil loss to engine fire.",
+      "cited_ids": ["C00316", "C00532", "C00618", "C01058", "C01218", "C01255", "C01289", "C01496", "C01610", "C01768", "C02235", "C02363", "C02500", "C02529"],
+      "why_not_noise": "Oil loss is measurable and repeated across many owners, and the consequence is sudden loss of propulsion. Several dealers documented dry dipsticks immediately after service. Size estimated from narratives about oil levels, consumption tests and engine replacement, about 160.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 5,
+      "name": "Underhood fire after oil or fuel loss",
+      "mechanism_hypothesis": "Loss of oil integrity (burned oil, failed filter housing, rod failure) or fuel leakage lets flammable fluid reach hot exhaust or engine surfaces, igniting underhood material; once started the fire spreads to the cabin and nearby structures.",
+      "est_size": 15,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025],
+      "year_concentration": "Scattered, mostly 2020-2022 with several 2024-2025 events.",
+      "time_trend": "Sporadic across the whole period; too rare for a trend.",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "C01100 burned in a closed garage and damaged the home; C01492 caught fire on the freeway with a child aboard; C01502 and C01885 describe engine fires; C02104 and C02124 followed months of oil loss; C02463 ignited while driving.",
+      "cited_ids": ["C00248", "C00967", "C01100", "C01186", "C01492", "C01502", "C01885", "C02104", "C02124", "C02463"],
+      "why_not_noise": "Fire is self-evidently severe and is described independently by multiple owners in different circumstances. Size estimated from narratives describing flame, smoke or melted components, about 15.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 6,
+      "name": "Panoramic sunroof spontaneous shatter",
+      "mechanism_hypothesis": "Tempered roof glass fails under thermal or body stress without impact, bowing outward and exploding into the cabin or onto the road behind.",
+      "est_size": 110,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Broad; 2021-2024 densest.",
+      "time_trend": "Continuous across T-88m to T-0m with no strong trend.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "C00246 reports cuts to occupants; C01447 a driver's arm laceration; C01767 glass fell on an infant in a car seat; C02075 has dashcam showing glass thrown behind the car; C02572 paid $2,700 for repair.",
+      "cited_ids": ["C00409", "C00411", "C00448", "C00559", "C00585", "C00660", "C00679", "C00759", "C00827", "C00881", "C01887", "C02075", "C02175", "C02249", "C02509"],
+      "why_not_noise": "The glass breaks outward without impact, creates a road hazard and can enter the cabin. Multiple owners report the same upward-bowing pattern. Size estimated from narratives about shattered roofs, about 110.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 7,
+      "name": "Sudden engine shutdown or limp mode while driving",
+      "mechanism_hypothesis": "Powertrain control faults (idle-stop restart, throttle body, fuel injection, transmission, engine control module) cut propulsion without warning, sometimes leaving the vehicle in park or neutral. Restart often restores power temporarily.",
+      "est_size": 120,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "2026 is heavily represented; 2020-2023 also present.",
+      "time_trend": "Rises in the last 12 months with 2026 deliveries.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "C00450 describes shutdown in the left lane at highway speed; C00843 lost steering while moving; C02057 stalls at highway speed; C02297 lost all lights, steering and brakes at speed; C02479 stalls mid-turn; C00227 nearly backed into a car.",
+      "cited_ids": ["C00227", "C00328", "C00450", "C00540", "C00675", "C00757", "C00843", "C01396", "C01815", "C02057", "C02297", "C02328", "C02417"],
+      "why_not_noise": "Loss of propulsion at speed is a direct crash risk and is repeated across independent vehicles and model years. Size estimated from narratives about stalling or shutdown excluding oil-related ones, about 120.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 8,
+      "name": "Steering lock-up or sudden loss of power assist",
+      "mechanism_hypothesis": "Electric steering column motor, control module or worm gear fault, often after an idle-stop restart at low speed, produces a hard lock or heavy steering until the ignition is cycled.",
+      "est_size": 30,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Broad, slightly heavier 2021 and 2025-2026.",
+      "time_trend": "Evenly spread, with several very recent reports.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "C00303 and C00671 describe the wheel locking in motion; C01831 describes the wheel stopping mid-turn and spinning the other way; C02568 has video of a complete lock at speed; C02498 locked at a turn with traffic approaching.",
+      "cited_ids": ["C00188", "C00303", "C00671", "C00780", "C01831", "C01834", "C02236", "C02436", "C02460", "C02568"],
+      "why_not_noise": "Steering is a primary control; owners describe total lock, not vibration, and dealers have replaced steering column parts (C01834, C02236). Size estimated from narratives describing lock or loss of assist, about 30.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 9,
+      "name": "False forward-collision automatic braking with a clear road",
+      "mechanism_hypothesis": "Radar or camera misclassification (overpasses, shadows, rain, adjacent-lane vehicles, driveway slope) triggers full automatic braking, sometimes pinning the brake until the driver releases it.",
+      "est_size": 25,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Broad, 2021-2026.",
+      "time_trend": "Persistent, with 2025-2026 reports increasing.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "C00290 activated while passing at 85 mph; C00337 locked the brakes at freeway speed; C01626 braked from 70 to 20 mph on I-55; C01431 caused traffic behind to brake hard; C01841 tried to stop the car for an overpass.",
+      "cited_ids": ["C00066", "C00290", "C00337", "C00484", "C00697", "C00869", "C01011", "C01431", "C01549", "C01626", "C01841", "C02429"],
+      "why_not_noise": "False braking is a control intervention, not a warning annoyance, and multiple owners report near rear-end collisions. Size estimated from narratives describing automatic braking with a clear road, about 25.",
+      "confidence": 0.8
+    },
+    {
+      "rank": 10,
+      "name": "Windshield cracks and propagates from minor impacts",
+      "mechanism_hypothesis": "The laminated windshield appears under-strength: tiny pebble strikes produce star or running cracks that spread across the driver's view, sometimes overnight or after defrost, and can compromise the roof and the forward-camera mount.",
+      "est_size": 200,
+      "model_years": [2020, 2021, 2022, 2023, 2024, 2025, 2026],
+      "year_concentration": "Throughout; 2020-2022 and 2024-2026 heaviest.",
+      "time_trend": "Continuous from T-88m to T-0m.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "C00043 describes a crack blocking the field of vision; C00198 documents a $2,846 replacement; C00463 notes spontaneous edge cracks 2.5 to 3 feet long; C01720 and C02302 describe multiple replacements. No crash flags, but many report near-loss of visibility.",
+      "cited_ids": ["C00007", "C00028", "C00043", "C00050", "C00108", "C00111", "C00192", "C00198", "C00236", "C00463", "C01181", "C01321", "C01720", "C02302", "C02403"],
+      "why_not_noise": "The failure is structural glass integrity, not cosmetic; owners with decades of driving report never replacing a windshield before. Size estimated from narratives about cracked or chipped windshields, about 200.",
+      "confidence": 0.8
+    }
+  ]
+}

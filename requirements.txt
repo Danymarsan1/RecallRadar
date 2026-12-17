@@ -4,3 +4,7 @@
 # Optional dependency for fast TF-IDF baseline clustering (baseline_chunked.py falls back
 # to pure-Python spherical k-means if scikit-learn is not installed):
 scikit-learn>=1.4.0
+#
+# Optional chart-generation dependencies (used only by src/generate_charts.py):
+# matplotlib>=3.8.0
+# numpy>=1.26.0

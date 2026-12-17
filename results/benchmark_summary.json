@@ -146,5 +146,27 @@
         "top_component_rate": 0.0
       }
     }
+  ],
+  "prospective_cases": [
+    {
+      "campaign": "LIVE2026",
+      "make": "HYUNDAI",
+      "models": [
+        "PALISADE"
+      ],
+      "freeze_date": "2026-12-17",
+      "total_signals": 10,
+      "aggregate_verification": {
+        "cited_count": 130,
+        "valid_id_count": 130,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 130,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 29,
+        "affected_year_rate": 0.2231,
+        "top_component_count": 88,
+        "top_component_rate": 0.6769
+      }
+    }
   ]
 }

@@ -1,0 +1,531 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "TF-IDF Cluster 3: rear / shocks / shock",
+      "est_size": 123,
+      "model_years": [
+        2020,
+        2021,
+        2023,
+        2022
+      ],
+      "cited_ids": [
+        "C01721",
+        "C01628",
+        "C01455",
+        "C01743",
+        "C00792",
+        "C01661",
+        "C01135",
+        "C00908",
+        "C00952",
+        "C02041",
+        "C01424",
+        "C02210"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (rear, shocks, shock, noise, suspension)"
+    },
+    {
+      "name": "TF-IDF Cluster 5: windshield / crack / small",
+      "est_size": 106,
+      "model_years": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "cited_ids": [
+        "C01566",
+        "C00339",
+        "C00073",
+        "C00291",
+        "C00428",
+        "C00064",
+        "C00114",
+        "C00031",
+        "C00115",
+        "C00095",
+        "C00204",
+        "C00091"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (windshield, crack, small, pebble, cracks)"
+    },
+    {
+      "name": "TF-IDF Cluster 6: door / lock / child",
+      "est_size": 65,
+      "model_years": [
+        2021,
+        2020,
+        2022,
+        2023
+      ],
+      "cited_ids": [
+        "C00209",
+        "C01498",
+        "C01158",
+        "C01701",
+        "C01363",
+        "C01079",
+        "C00997",
+        "C00599",
+        "C00731",
+        "C02133",
+        "C01514",
+        "C00816"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (door, lock, child, child safety, safety lock)"
+    },
+    {
+      "name": "TF-IDF Cluster 10: notification number / received notification / notification",
+      "est_size": 94,
+      "model_years": [
+        2020,
+        2021,
+        2022,
+        2024
+      ],
+      "cited_ids": [
+        "C00453",
+        "C00426",
+        "C00388",
+        "C00485",
+        "C00470",
+        "C00442",
+        "C00509",
+        "C00494",
+        "C00423",
+        "C00412",
+        "C00396",
+        "C00475"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (notification number, received notification, notification, exceeded reasonable, exceeded)"
+    },
+    {
+      "name": "TF-IDF Cluster 8: parts / seat / belts",
+      "est_size": 58,
+      "model_years": [
+        2025,
+        2024,
+        2023,
+        2020
+      ],
+      "cited_ids": [
+        "C02093",
+        "C01943",
+        "C02287",
+        "C02144",
+        "C01994",
+        "C02339",
+        "C01931",
+        "C02382",
+        "C02106",
+        "C01858",
+        "C02470",
+        "C02070"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (parts, seat, belts, seat belts, available)"
+    },
+    {
+      "name": "TF-IDF Cluster 14: cracked / windshield / windshield cracked",
+      "est_size": 48,
+      "model_years": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "cited_ids": [
+        "C00277",
+        "C00462",
+        "C02469",
+        "C00090",
+        "C00014",
+        "C00111",
+        "C00077",
+        "C00076",
+        "C00304",
+        "C00049",
+        "C00103",
+        "C00235"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (cracked, windshield, windshield cracked, cracked windshield, small)"
+    },
+    {
+      "name": "TF-IDF Cluster 17: windows / hazy / row windows",
+      "est_size": 39,
+      "model_years": [
+        2023
+      ],
+      "cited_ids": [
+        "C00360",
+        "C00359",
+        "C00365",
+        "C00353",
+        "C00350",
+        "C00390",
+        "C00367",
+        "C00348",
+        "C00427",
+        "C00740",
+        "C00425",
+        "C00389"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (windows, hazy, row windows, row, windows hazy)"
+    },
+    {
+      "name": "TF-IDF Cluster 16: oil / filter / housing",
+      "est_size": 16,
+      "model_years": [
+        2020,
+        2022,
+        2021,
+        2023
+      ],
+      "cited_ids": [
+        "C01129",
+        "C01762",
+        "C01637",
+        "C01851",
+        "C00720",
+        "C00545",
+        "C02105",
+        "C01821",
+        "C02292",
+        "C00051",
+        "C01074",
+        "C02167"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (oil, filter, housing, oil filter, filter housing)"
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "TF-IDF Cluster 1: brake / stop / brakes",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [brake, stop, brakes, pedal, brake pedal] across 300 complaints.",
+      "est_size": 300,
+      "model_years": [
+        2024,
+        2023,
+        2025,
+        2020
+      ],
+      "year_concentration": "Top MYs: [2024, 2023, 2025, 2020]",
+      "time_trend": "Median T-18m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=1 C=39 I=13 D=0 in cluster",
+      "cited_ids": [
+        "C00041",
+        "C00184",
+        "C00243",
+        "C00261",
+        "C00296",
+        "C00329",
+        "C01310",
+        "C01335",
+        "C02189",
+        "C01393",
+        "C01240",
+        "C00761"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.48
+    },
+    {
+      "rank": 2,
+      "name": "TF-IDF Cluster 4: safety / seat / warning",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [safety, seat, warning, power, engine] across 533 complaints.",
+      "est_size": 533,
+      "model_years": [
+        2020,
+        2021,
+        2023,
+        2026
+      ],
+      "year_concentration": "Top MYs: [2020, 2021, 2023, 2026]",
+      "time_trend": "Median T-15m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=9 C=10 I=14 D=0 in cluster",
+      "cited_ids": [
+        "C00052",
+        "C00248",
+        "C00254",
+        "C00306",
+        "C00314",
+        "C00334",
+        "C01919",
+        "C02022",
+        "C02568",
+        "C02111",
+        "C02181",
+        "C02055"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.39
+    },
+    {
+      "rank": 3,
+      "name": "TF-IDF Cluster 2: xxx / information / seat",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [xxx, information, seat, belt, seat belt] across 136 complaints.",
+      "est_size": 136,
+      "model_years": [
+        2024,
+        2025,
+        2023,
+        2020
+      ],
+      "year_concentration": "Top MYs: [2024, 2025, 2023, 2020]",
+      "time_trend": "Median T-9m",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "F=0 C=6 I=7 D=1 in cluster",
+      "cited_ids": [
+        "C00723",
+        "C00790",
+        "C01043",
+        "C01380",
+        "C01533",
+        "C01921",
+        "C02466",
+        "C00976",
+        "C01333",
+        "C01722",
+        "C01084",
+        "C01947"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.39
+    },
+    {
+      "rank": 4,
+      "name": "TF-IDF Cluster 11: seat / seatbelt / row",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [seat, seatbelt, row, belt, buckle] across 254 complaints.",
+      "est_size": 254,
+      "model_years": [
+        2021,
+        2022,
+        2023,
+        2020
+      ],
+      "year_concentration": "Top MYs: [2021, 2022, 2023, 2020]",
+      "time_trend": "Median T-22m",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "F=0 C=1 I=4 D=0 in cluster",
+      "cited_ids": [
+        "C00676",
+        "C01778",
+        "C01812",
+        "C02217",
+        "C02392",
+        "C01106",
+        "C00653",
+        "C01686",
+        "C01104",
+        "C01655",
+        "C01078",
+        "C00220"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.35
+    },
+    {
+      "rank": 5,
+      "name": "TF-IDF Cluster 13: oil / engine / consumption",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [oil, engine, consumption, oil consumption, burning] across 157 complaints.",
+      "est_size": 157,
+      "model_years": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_concentration": "Top MYs: [2020, 2021, 2022, 2023]",
+      "time_trend": "Median T-11m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=3 C=0 I=0 D=0 in cluster",
+      "cited_ids": [
+        "C01316",
+        "C02104",
+        "C02124",
+        "C02544",
+        "C01452",
+        "C02090",
+        "C01905",
+        "C01289",
+        "C01888",
+        "C02531",
+        "C02089",
+        "C01875"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.37
+    },
+    {
+      "rank": 6,
+      "name": "TF-IDF Cluster 15: stop / abs / brakes",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [stop, abs, brakes, uneven, braking] across 210 complaints.",
+      "est_size": 210,
+      "model_years": [
+        2024,
+        2025,
+        2023,
+        2020
+      ],
+      "year_concentration": "Top MYs: [2024, 2025, 2023, 2020]",
+      "time_trend": "Median T-18m",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "F=0 C=4 I=0 D=0 in cluster",
+      "cited_ids": [
+        "C00874",
+        "C00939",
+        "C01344",
+        "C01365",
+        "C01209",
+        "C01271",
+        "C01774",
+        "C00825",
+        "C01352",
+        "C01003",
+        "C00950",
+        "C01453"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.37
+    },
+    {
+      "rank": 7,
+      "name": "TF-IDF Cluster 7: transmission / engine / radiator",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [transmission, engine, radiator, warranty, fuel] across 156 complaints.",
+      "est_size": 156,
+      "model_years": [
+        2020,
+        2022,
+        2021,
+        2023
+      ],
+      "year_concentration": "Top MYs: [2020, 2022, 2021, 2023]",
+      "time_trend": "Median T-20m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=2 C=1 I=0 D=0 in cluster",
+      "cited_ids": [
+        "C00071",
+        "C00654",
+        "C02463",
+        "C00482",
+        "C01290",
+        "C01925",
+        "C00921",
+        "C02560",
+        "C00673",
+        "C01288",
+        "C00577",
+        "C01237"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.37
+    },
+    {
+      "rank": 8,
+      "name": "TF-IDF Cluster 9: sunroof / glass / exploded",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [sunroof, glass, exploded, shattered, sunroof exploded] across 139 complaints.",
+      "est_size": 139,
+      "model_years": [
+        2021,
+        2023,
+        2022,
+        2024
+      ],
+      "year_concentration": "Top MYs: [2021, 2023, 2022, 2024]",
+      "time_trend": "Median T-26m",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "F=0 C=0 I=4 D=0 in cluster",
+      "cited_ids": [
+        "C00246",
+        "C00325",
+        "C00741",
+        "C01447",
+        "C02020",
+        "C01649",
+        "C00449",
+        "C00399",
+        "C00999",
+        "C01698",
+        "C02496",
+        "C00368"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.35
+    },
+    {
+      "rank": 9,
+      "name": "TF-IDF Cluster 12: windshield / wipers / snow",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [windshield, wipers, snow, wiper, rock] across 91 complaints.",
+      "est_size": 91,
+      "model_years": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_concentration": "Top MYs: [2020, 2021, 2022, 2023]",
+      "time_trend": "Median T-58m",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "F=0 C=2 I=2 D=0 in cluster",
+      "cited_ids": [
+        "C00602",
+        "C01759",
+        "C00711",
+        "C00143",
+        "C00144",
+        "C00419",
+        "C00259",
+        "C00134",
+        "C00241",
+        "C00155",
+        "C00151",
+        "C01151"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.37
+    },
+    {
+      "rank": 10,
+      "name": "TF-IDF Cluster 0: remedy / attached / attached document",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [remedy, attached, attached document, document, remedy available] across 49 complaints.",
+      "est_size": 49,
+      "model_years": [
+        2023,
+        2022,
+        2020,
+        2025
+      ],
+      "year_concentration": "Top MYs: [2023, 2022, 2020, 2025]",
+      "time_trend": "Median T-9m",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "F=0 C=0 I=3 D=0 in cluster",
+      "cited_ids": [
+        "C01911",
+        "C01922",
+        "C01969",
+        "C01586",
+        "C00770",
+        "C00899",
+        "C01878",
+        "C01716",
+        "C00915",
+        "C02039",
+        "C02087",
+        "C02215"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.35
+    }
+  ],
+  "baseline_metadata": {
+    "mode": "tfidf",
+    "backend": "sklearn_tfidf_minibatch_kmeans",
+    "campaign": "LIVE2026",
+    "total_complaints": 2574,
+    "n_clusters": 18,
+    "seconds": 16.943
+  }
+}

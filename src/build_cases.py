@@ -53,6 +53,11 @@ CASE_DEFS = [
     ("26V369000", "FORD", ["FOCUS"], "PLATFORM_E"),
 ]
 
+PROSPECTIVE_DEFS = [
+    # campaign_id, make, models, platform alias, freeze_iso, target modern years
+    ("LIVE2026", "HYUNDAI", ["PALISADE"], "PLATFORM_F", "2026-12-17", ["2025", "2026"]),
+]
+
 TELLTALE = re.compile(
     r"\b(recalls?|recalled|nhtsa|odi|tsb|technical service bulletin|"
     r"campaign|class action|lawsuit|investigation)\b", re.I)
@@ -62,6 +67,7 @@ OEM_ALIASES = {
     "RAM": ["ram", "chrysler", "fca", "stellantis", "dodge", "mopar", "hemi", "1500"],
     "JEEP": ["jeep", "chrysler", "fca", "stellantis", "dodge", "mopar", "cherokee", "wrangler", "4xe", "rubicon", "sahara"],
     "TESLA": ["tesla", "model 3", "model y", "model3", "modely", "supercharger"],
+    "HYUNDAI": ["hyundai", "hyundia", "palisade", "calligraphy", "bluelink", "hma", "kia", "telluride", "genesis"],
 }
 
 def parse_date(s):
@@ -120,7 +126,8 @@ def clean_narrative(text, make, models):
     t = re.sub(r"\b\d{2}[VCE]\d{6}\b", "[removed]", t)
     names = list(dict.fromkeys([make] + models + OEM_ALIASES.get(make.upper(), [])))
     for name in sorted(names, key=len, reverse=True):
-        t = re.sub(r"\b" + re.escape(name) + r"\b", "PLATFORM", t, flags=re.I)
+        suffix = r"(?:e?s)?" if name and name[-1].isalpha() else ""
+        t = re.sub(r"\b" + re.escape(name) + suffix + r"\b", "PLATFORM", t, flags=re.I)
     return t
 
 def build_case(camp, make, models, alias, recall_rows, inv):
@@ -217,8 +224,8 @@ def build_case(camp, make, models, alias, recall_rows, inv):
 
     case_dir = CASES / camp
     case_dir.mkdir(parents=True, exist_ok=True)
-    (case_dir / "corpus.txt").write_text(corpus)
-    (case_dir / "idmap.json").write_text(json.dumps(idmap, indent=1))
+    (case_dir / "corpus.txt").write_text(corpus, encoding="utf-8")
+    (case_dir / "idmap.json").write_text(json.dumps(idmap, indent=1), encoding="utf-8")
     gt = {
         "campaign": camp, "make": make, "models": models, "alias": alias,
         "affected_years": years, "component": comps, "units": units,
@@ -234,13 +241,150 @@ def build_case(camp, make, models, alias, recall_rows, inv):
         "in_corpus_affected_years": len(affected),
         "in_corpus_top_component_scoring_only": len(comp_hits),
     }
-    (case_dir / "ground_truth.json").write_text(json.dumps(gt, indent=1))
+    (case_dir / "ground_truth.json").write_text(json.dumps(gt, indent=1), encoding="utf-8")
     return gt
+
+
+def build_prospective_case(camp, make, models, alias, freeze_iso, target_years):
+    """Build a live prospective corpus frozen at freeze_iso (no target recall)."""
+    freeze = datetime.date.fromisoformat(freeze_iso)
+
+    # Record existing recalls & investigations on this platform up to freeze_date for post-hoc audit
+    recalled_year_top_comps = collections.defaultdict(list)
+    for r in rows("FLAT_RCL_POST_2010.zip"):
+        if len(r) < 22 or r[2].strip() != make or r[3].strip() not in models:
+            continue
+        rcd = parse_date(r[15])
+        if rcd and rcd > freeze:
+            continue
+        yr = r[4].strip()
+        top_c = r[6].strip().split(":")[0].strip()
+        tag = f"{r[1].strip()}:{r[6].strip()}"
+        if tag not in recalled_year_top_comps[f"{yr}|{top_c}"]:
+            recalled_year_top_comps[f"{yr}|{top_c}"].append(tag)
+
+    open_invs = []
+    for r in rows("FLAT_INV.zip"):
+        if len(r) < 10 or r[1].strip() != make or r[2].strip() not in models:
+            continue
+        od = parse_date(r[6])
+        if od and od <= freeze and not r[7].strip():
+            open_invs.append({
+                "action": r[0].strip(),
+                "model": r[2].strip(),
+                "year": r[3].strip(),
+                "component": r[4].strip(),
+                "open": str(od),
+                "close": "",
+                "campno": r[8].strip(),
+                "subject": r[9].strip()[:120],
+            })
+
+    seen = {}
+    for r in rows("FLAT_CMPL.zip"):
+        if len(r) < 20 or r[3].strip() != make or r[4].strip() not in models:
+            continue
+        datea = parse_date(r[15])
+        if not datea or datea > freeze:
+            continue
+        odino = r[1].strip()
+        if odino in seen:
+            seen[odino]["components"].add(r[11].strip())
+            continue
+        seen[odino] = {
+            "odino": odino, "cmplid": r[0].strip(), "model": r[4].strip(),
+            "year": r[5].strip(), "crash": r[6].strip(), "fire": r[8].strip(),
+            "injured": r[9].strip(), "deaths": r[10].strip(),
+            "components": {r[11].strip()}, "datea": datea,
+            "miles": r[17].strip(), "narrative": r[19],
+        }
+    complaints = sorted(seen.values(), key=lambda c: c["datea"])
+    total_unique = len(complaints)
+
+    def compact(c, local_id):
+        rel_m = (freeze.year - c["datea"].year) * 12 + (freeze.month - c["datea"].month)
+        flags = "".join([
+            "C" if c["crash"] == "Y" else "-",
+            "F" if c["fire"] == "Y" else "-",
+            "I" if c["injured"] not in ("", "0") else "-",
+            "D" if c["deaths"] not in ("", "0") else "-",
+        ])
+        miles = c["miles"] if c["miles"].isdigit() else "?"
+        narr = clean_narrative(c["narrative"], make, models)
+        return f"{local_id}|T-{rel_m}m|MY{c['year']}|{miles}mi|{flags}|{narr}"
+
+    budget, kept, tok = 3_000_000, [], 0
+    for c in reversed(complaints):
+        line = compact(c, "C00000")
+        t = est_tokens(line)
+        if tok + t > budget and kept:
+            break
+        kept.append(c); tok += t
+    kept.reverse()
+
+    lines, idmap = [], {}
+    unrecalled_modern_cnt = 0
+    for i, c in enumerate(kept, 1):
+        lid = f"C{i:05d}"
+        lines.append(compact(c, lid))
+        comps_sorted = sorted(c["components"])
+        is_unrecalled = not any(
+            recalled_year_top_comps.get(f"{c['year']}|{x.split(':')[0].strip()}")
+            for x in comps_sorted
+        )
+        if c["year"] in target_years and is_unrecalled:
+            unrecalled_modern_cnt += 1
+        idmap[lid] = {
+            "odino": c["odino"],
+            "cmplid": c["cmplid"],
+            "datea": str(c["datea"]),
+            "year": c["year"],
+            "model": c["model"],
+            "components_scoring_only": comps_sorted,
+            "unrecalled_as_of_freeze": is_unrecalled,
+        }
+    corpus = "\n".join(lines)
+    affected = [c for c in kept if c["year"] in target_years]
+
+    case_dir = CASES / camp
+    case_dir.mkdir(parents=True, exist_ok=True)
+    (case_dir / "corpus.txt").write_text(corpus, encoding="utf-8")
+    (case_dir / "idmap.json").write_text(json.dumps(idmap, indent=1), encoding="utf-8")
+    gt = {
+        "campaign": camp,
+        "prospective": True,
+        "make": make,
+        "models": models,
+        "alias": alias,
+        "affected_years": target_years,
+        "component": ["UNRECALLED PROSPECTIVE WATCHLIST"],
+        "units": None,
+        "recall_date": None,
+        "earliest_related_investigation_open": None,
+        "related_investigations": open_invs[:10],
+        "recalled_year_top_components": dict(sorted(recalled_year_top_comps.items())),
+        "freeze_date": str(freeze),
+        "defect_description": (
+            f"Live prospective 2026 watchlist screening on {make} {'/'.join(models)} "
+            f"(frozen {freeze}, evaluating un-recalled MY{'-'.join(target_years)} safety signals)."
+        ),
+        "consequence": "Prospective early-warning watchlist — no official NHTSA recall issued yet for un-recalled signals.",
+        "complaints_unique_pre_freeze": total_unique,
+        "complaints_in_corpus": len(kept),
+        "corpus_date_range": [str(kept[0]["datea"]), str(kept[-1]["datea"])],
+        "corpus_est_tokens": est_tokens(corpus),
+        "in_corpus_affected_years": len(affected),
+        "in_corpus_top_component_scoring_only": unrecalled_modern_cnt,
+    }
+    (case_dir / "ground_truth.json").write_text(json.dumps(gt, indent=1), encoding="utf-8")
+    return gt
+
 
 def main():
     parser = argparse.ArgumentParser(description="Build anonymized pre-freeze NHTSA backtest cases.")
     parser.add_argument("--download", action="store_true", help="Download official NHTSA ODI flat-file ZIPs into data/raw/ first.")
     parser.add_argument("--force-download", action="store_true", help="Re-download NHTSA ZIPs even if already present.")
+    parser.add_argument("--prospective-only", action="store_true", help="Build only PROSPECTIVE_DEFS and upsert into summary.json without rebuilding historical cases.")
     args = parser.parse_args()
     if args.download or args.force_download:
         download_raw_files(force=args.force_download)
@@ -250,6 +394,19 @@ def main():
             f"Missing NHTSA flat files in {RAW}: {missing}\n"
             "Run `python src/build_cases.py --download` to fetch them from static.nhtsa.gov/odi/ffdd/."
         )
+    if args.prospective_only:
+        summary_path = CASES / "summary.json"
+        existing = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else []
+        by_camp = {c["campaign"]: c for c in existing}
+        for camp, make, models, alias, freeze_iso, target_years in PROSPECTIVE_DEFS:
+            gt = build_prospective_case(camp, make, models, alias, freeze_iso, target_years)
+            by_camp[camp] = gt
+            print(f"[prospective] {camp} {make} {'/'.join(models)}: freeze={gt['freeze_date']} "
+                  f"corpus={gt['complaints_in_corpus']} ~{gt['corpus_est_tokens']/1e6:.2f}M est tok "
+                  f"MY25-26={gt['in_corpus_affected_years']} unrecalled_MY25-26={gt['in_corpus_top_component_scoring_only']}")
+        summary_path.write_text(json.dumps(list(by_camp.values()), indent=1), encoding="utf-8")
+        return
+
     recalls = load_recalls()
     inv = load_investigations()
     summary = []
@@ -263,7 +420,12 @@ def main():
               f"affected_in_corpus={gt['in_corpus_affected_years']} "
               f"topcomp={gt['in_corpus_top_component_scoring_only']} "
               f"inv_open={gt['earliest_related_investigation_open']}")
-    (CASES / "summary.json").write_text(json.dumps(summary, indent=1))
+    for camp, make, models, alias, freeze_iso, target_years in PROSPECTIVE_DEFS:
+        gt = build_prospective_case(camp, make, models, alias, freeze_iso, target_years)
+        summary.append(gt)
+        print(f"[prospective] {camp} {make} {'/'.join(models)}: freeze={gt['freeze_date']} "
+              f"corpus={gt['complaints_in_corpus']} ~{gt['corpus_est_tokens']/1e6:.2f}M est tok")
+    (CASES / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
 if __name__ == "__main__":
     main()

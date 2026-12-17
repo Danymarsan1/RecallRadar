@@ -101,18 +101,35 @@ def _compact_score(score_obj: dict[str, Any] | None, snap_obj: dict[str, Any] | 
         snap_payload = None
         if snap_cl:
             fm = snap_cl.get("final_metrics", {})
+            batches_run = int(snap_cl.get("batches_run", 1))
+            batches = snap_cl.get("batches") or []
+            if batches_run > 1 and batches:
+                control_matched = sum(
+                    int(b.get("metrics", {}).get("control_matched") or 0) for b in batches
+                )
+                control_total = sum(
+                    int(b.get("metrics", {}).get("control_total") or 0) for b in batches
+                )
+            else:
+                control_matched = int(fm.get("control_matched") or 0)
+                control_total = int(fm.get("control_total") or 0)
+            control_fp_rate = (
+                round(control_matched / control_total, 4)
+                if batches_run > 1 and batches and control_total > 0
+                else round(float(fm.get("control_fp_rate") or 0.0), 4)
+            )
             snap_payload = {
                 "verdict": snap_cl.get("verdict"),
-                "batches_run": int(snap_cl.get("batches_run", 1)),
-                "second_batch_triggered": int(snap_cl.get("batches_run", 1)) > 1,
+                "batches_run": batches_run,
+                "second_batch_triggered": batches_run > 1,
                 "coherence": fm.get("coherence"),
                 "coherence_confidence": round(float(fm.get("coherence_confidence") or 0.0), 4),
                 "cited_matched": int(fm.get("cited_matched") or 0),
                 "cited_total": int(fm.get("cited_total") or 0),
                 "cited_match_rate": round(float(fm.get("cited_match_rate") or 0.0), 4),
-                "control_matched": int(fm.get("control_matched") or 0),
-                "control_total": int(fm.get("control_total") or 0),
-                "control_fp_rate": round(float(fm.get("control_fp_rate") or 0.0), 4),
+                "control_matched": control_matched,
+                "control_total": control_total,
+                "control_fp_rate": control_fp_rate,
                 "net_lift": round(float(fm.get("net_lift") or 0.0), 4),
                 "precision_norm": round(float(fm.get("precision_norm") or 0.0), 4),
                 "severity": fm.get("severity"),
@@ -130,9 +147,13 @@ def _compact_score(score_obj: dict[str, Any] | None, snap_obj: dict[str, Any] | 
                 "confidence": sig.get("confidence"),
                 "mechanism_hypothesis": sig.get("mechanism_hypothesis"),
                 "cited_count": sig.get("cited_count"),
+                "valid_id_count": sig.get("valid_id_count"),
                 "valid_id_rate": sig.get("valid_id_rate"),
+                "pre_freeze_count": sig.get("pre_freeze_count"),
                 "pre_freeze_rate": sig.get("pre_freeze_rate"),
+                "affected_year_count": sig.get("affected_year_count"),
                 "affected_year_rate": sig.get("affected_year_rate"),
+                "top_component_count": sig.get("top_component_count"),
                 "top_component_rate": sig.get("top_component_rate"),
                 "cited_complaints": sig.get("cited_complaints", []),
                 "snap": snap_payload,
@@ -167,11 +188,13 @@ def _compact_raw(raw_obj: dict[str, Any] | None) -> dict[str, Any] | None:
 def _compact_snap_summary(snap_obj: dict[str, Any] | None) -> dict[str, Any] | None:
     if not snap_obj:
         return None
+    verdict_counts = snap_obj.get("verdict_counts") or snap_obj.get("summary") or {}
     return {
         "model": snap_obj.get("model"),
         "total_seconds": round(float(snap_obj.get("total_seconds", 0.0)), 2),
         "input_tokens": snap_obj.get("total_usage", {}).get("input_tokens"),
-        "summary": snap_obj.get("summary", {}),
+        "verdict_counts": verdict_counts,
+        "summary": verdict_counts,
     }
 
 
@@ -181,8 +204,8 @@ def build_export() -> dict[str, Any]:
     if not cases_summary:
         raise FileNotFoundError(f"Missing {summary_path}")
 
-    # Preferred display order: Tesla 25V092000 first (full Savant+Snap), then others
-    order = {"25V092000": 0, "25V741000": 1, "26V448000": 2, "26V369000": 3, "26V495000": 4}
+    # Preferred display order: Tesla 25V092000 first, historical backtests, then LIVE2026 prospective watchlist
+    order = {"25V092000": 0, "25V741000": 1, "26V448000": 2, "26V369000": 3, "26V495000": 4, "LIVE2026": 5}
     cases_summary.sort(key=lambda c: order.get(c["campaign"], 99))
 
     cases_out = []
@@ -200,6 +223,7 @@ def build_export() -> dict[str, Any]:
         cases_out.append(
             {
                 "campaign": camp,
+                "prospective": bool(case.get("prospective")),
                 "make": case.get("make"),
                 "models": case.get("models", []),
                 "alias": case.get("alias"),

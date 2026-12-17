@@ -20,7 +20,7 @@ Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #cont
 
 ## 2-Minute Judge Path (Zero API Key Required)
 
-1. **Explore the live results:** Open https://recallradar-seven.vercel.app (all 5 Savant 1.4 runs, blind Snap 1.3 gates, TF-IDF & 128K-chunked baselines, and clickable `C00xxx` complaints with verified `ODINO` IDs and links to `nhtsa.gov`).
+1. **Explore the live results:** Open https://recallradar-seven.vercel.app (all 5 historical Savant 1.4 backtests + the **Live Dec 2026 Prospective Watchlist (`LIVE2026` — Hyundai Palisade)**, blind Snap 1.3 gates, TF-IDF & 128K-chunked baselines, and clickable `C00xxx` complaints with verified `ODINO` IDs and direct links to `nhtsa.gov`).
 2. **Verify all committed outputs & offline tests locally:**
    ```bash
    git clone https://github.com/Danymarsan1/RecallRadar.git
@@ -80,9 +80,27 @@ Chunking does not make discovery impossible — it **measurably degrades** ranki
 
 ---
 
+## Live Prospective 2026 Watchlist (`LIVE2026` — Hyundai Palisade, Frozen Dec 17, 2026)
+
+To rule out pretraining memorization of historical recalls, we ran the **exact same zero-query prompt and blind Snap 1.3 protocol** on the complete anonymized complaint corpus of a 6th platform (**Hyundai Palisade, MY2020–2026**, `2,574` complaints, `410,621` real tokens, **`$0.06` total API cost**) frozen on **December 17, 2026**:
+
+- **Zero hallucinated citations & post-cutoff grounding:** **130 / 130 (100%)** cited IDs exist in the corpus, including complaints filed **4 to 30 days before the freeze** (`C02568 → ODI 11785015` filed **2026-12-13**; `C02548 → ODI 11781635` filed **2026-12-02**; `C02529 → ODI 11778888` filed **2026-11-18**) that cannot exist in pretraining weights.
+- **Blind in-sample calibration:** Without brand, model, or recall tokens, Savant independently rediscovered Palisade's known recent recalls (`#2` inadvertent seat-belt unlatching → `25V607000`; `#3` MY2026 power-folding seat anti-pinch entrapment, `15/15` MY2026, `lift +1.00` → `26V160000`).
+- **5 live un-recalled `CONFIRM_ALERT` predictions (no open NHTSA recall or defect ODI investigation as of Dec 17, 2026):**
+
+| Rank | Prospective Cluster (`HYUNDAI PALISADE`) | Est. Size | Un-Recalled Citations | Blind Snap 1.3 Gate (`cited` vs `ctrl FP`, `lift`) | Latest Cited NHTSA Filing |
+|---:|---|---:|---:|---|---|
+| **#1** | **ABS false activation with brake release on uneven pavement** (`BRAKE_STEERING`) | 320 | **12/12 (100%)** | **`CONFIRM_ALERT`** — `12/12 (100%)` vs `0/12 (0%)`, **`lift +1.00`** | `ODI 11701092` (MY2024–2025) |
+| **#4** | **3.8L V6 excessive oil consumption leading to stall / seizure** (`LOSS_OF_MOTIVE_POWER`) | 160 | **14/14 (100%)** | **`CONFIRM_ALERT`** — `14/14 (100%)` vs `2/14 (14%)`, **`lift +0.86`** | `ODI 11778888` (**2026-11-18**) |
+| **#6** | **Panoramic sunroof spontaneous shatter** (`DETACHMENT_ROAD_HAZARD`) | 110 | **12/15 (80%)** | **`CONFIRM_ALERT`** — `15/15 (100%)` vs `2/15 (13%)`, **`lift +0.87`** | `ODI 11775883` (**2026-11-05**) |
+| **#8** | **Steering lock-up / loss of power assist after idle-stop** (`BRAKE_STEERING`) | 30 | **10/10 (100%)** | **`CONFIRM_ALERT`** — `10/10 (100%)` vs `0/10 (0%)`, **`lift +1.00`** | `ODI 11785015` (**2026-12-13**) |
+| **#9** | **False forward-collision automatic braking on clear road** (`OTHER_SAFETY`) | 25 | **11/12 (92%)** | **`CONFIRM_ALERT`** — `11/12 (92%)` vs `0/12 (0%)`, **`lift +0.92`** | `ODI 11767346` (**2026-09-28**) |
+
+---
+
 ## Limitations & Threats to Validity
 
-1. **Pretraining knowledge leakage:** Recalls `25V092000` (Feb 2025) and `25V741000` (Oct 2025) are public historical events, and domain-specific complaint phrasing (*"canister purge valve"*, *"48V eTorque"*, *"Autopilot"*) can implicitly reveal the platform even after scrubbing brand/model tokens. Programmatic citation verification (`C00xxx` IDs + blind per-complaint Snap 1.3 checks) ensures every surfaced defect is grounded in pre-freeze narratives, but a true prospective test requires evaluating un-recalled 2026+ complaints.
+1. **Pretraining knowledge leakage (mitigated via `LIVE2026` prospective run):** Recalls `25V092000` (Feb 2025) and `25V741000` (Oct 2025) are public historical events, and domain-specific complaint phrasing (*"canister purge valve"*, *"48V eTorque"*, *"Autopilot"*) can implicitly reveal the platform even after scrubbing brand/model tokens. To address this directly, we added the **`LIVE2026` Hyundai Palisade prospective watchlist** frozen on `2026-12-17`, where Savant cited real Nov–Dec 2026 NHTSA filings (`ODI 11785015`, `11781635`, `11778888`) and surfaced 5 un-recalled `CONFIRM_ALERT` mechanisms (`#1` ABS brake release on bumps, `+1.00` blind Snap lift).
 2. **Sample size & single-run variance (`n = 1`):** Each campaign was evaluated once (`n = 1`, `temperature = 1`, `reasoning_effort = "low"`). No multi-seed variance bands were measured.
 3. **Output truncation on `26V369000` (Ford Focus):** The initial run hit `max_tokens = 65,536` (`62,367` reasoning tokens + `3,169` output tokens), truncating mid-entry inside signal `#7`. Signals `#1–#6` were complete verbatim and scored as-is (`6/10` signals). Subsequent runs (`25V741000`, `26V448000`) used `max_tokens = 131,072`.
 4. **Prompt caching on `25V741000` (Jeep):** `25V741000` was re-run after increasing `max_tokens` to `131,072`, hitting SubQ's prompt cache (`3,154,432` cached tokens, reducing runtime to `268s`).

@@ -36,10 +36,75 @@ def months_between(earlier_iso: str | None, later_iso: str | None) -> float | No
 
 
 def parse_json_payload(text: str) -> dict:
-    """Extract JSON object from raw response text or JSON file."""
-    start = text.index("{")
-    end = text.rindex("}") + 1
-    return json.loads(text[start:end])
+    """Extract JSON object from raw response text or JSON file.
+
+    Falls back to salvaging complete objects inside top-level arrays (such as
+    ``safety_signals`` or ``nuisance_clusters``) when a response was truncated
+    mid-entry due to ``max_tokens``.
+    """
+    start = text.find("{")
+    if start == -1:
+        raise ValueError("No JSON object found in response text")
+
+    end = text.rfind("}")
+    if end >= start:
+        try:
+            obj = json.loads(text[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text, start)
+        if isinstance(obj, dict):
+            return obj
+    except json.JSONDecodeError:
+        pass
+
+    s = text[start:]
+    stack: list[str] = []
+    in_string = False
+    escape = False
+    candidates: list[tuple[int, str]] = []
+
+    for i, ch in enumerate(s):
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch in "}]":
+            if not stack:
+                break
+            top = stack[-1]
+            if (top == "{" and ch == "}") or (top == "[" and ch == "]"):
+                stack.pop()
+                if not stack:
+                    candidates.append((i + 1, ""))
+                elif stack == ["{", "["] and ch == "}":
+                    candidates.append((i + 1, "]}"))
+                elif stack == ["{"]:
+                    candidates.append((i + 1, "}"))
+            else:
+                break
+
+    for pos, closing in reversed(candidates):
+        try:
+            obj = json.loads(s[:pos] + closing)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            continue
+
+    raise ValueError("Could not parse or recover a valid JSON object from response text")
 
 
 def safe_rate(num: int, den: int) -> float:
@@ -64,8 +129,14 @@ def score_one(
     freeze_date = gt.get("freeze_date")
     recall_date = gt.get("recall_date")
     inv_open = gt.get("earliest_related_investigation_open")
+    is_prospective = bool(gt.get("prospective"))
+    recalled_yc = gt.get("recalled_year_top_components", {})
     affected_years = set(str(y) for y in gt.get("affected_years", []))
-    top_component = gt["component"][0].split(":")[0].strip() if gt.get("component") else ""
+    top_component = (
+        ""
+        if is_prospective
+        else (gt["component"][0].split(":")[0].strip() if gt.get("component") else "")
+    )
 
     lead_vs_recall = months_between(freeze_date, recall_date)
     lead_vs_inv = months_between(freeze_date, inv_open)
@@ -109,10 +180,20 @@ def score_one(
             valid_ids.append(cid)
             is_pre = bool(freeze_date and entry.get("datea", "") <= freeze_date)
             is_aff = str(entry.get("year", "")) in affected_years
-            is_comp = any(
-                x.split(":")[0].strip() == top_component
-                for x in entry.get("components_scoring_only", [])
-            ) if top_component else False
+            if is_prospective:
+                if "unrecalled_as_of_freeze" in entry:
+                    is_comp = bool(entry["unrecalled_as_of_freeze"])
+                else:
+                    yr_s = str(entry.get("year", ""))
+                    is_comp = not any(
+                        recalled_yc.get(f"{yr_s}|{x.split(':')[0].strip()}")
+                        for x in entry.get("components_scoring_only", [])
+                    )
+            else:
+                is_comp = any(
+                    x.split(":")[0].strip() == top_component
+                    for x in entry.get("components_scoring_only", [])
+                ) if top_component else False
 
             if is_pre:
                 pre_freeze_ids.append(cid)
@@ -183,6 +264,7 @@ def score_one(
 
     report = {
         "campaign": camp,
+        "prospective": is_prospective,
         "make": gt.get("make"),
         "models": gt.get("models", []),
         "ground_truth_component": gt.get("component", []),
@@ -304,10 +386,24 @@ def main() -> None:
             print(f"=== Scoring {camp} ===")
             reports.append(score_one(camp))
             print()
-        summary = build_benchmark_summary(reports)
+        backtest_reports = [r for r in reports if not r.get("prospective")]
+        summary = build_benchmark_summary(backtest_reports)
+        prospective_reports = [r for r in reports if r.get("prospective")]
+        if prospective_reports:
+            summary["prospective_cases"] = [
+                {
+                    "campaign": r["campaign"],
+                    "make": r["make"],
+                    "models": r["models"],
+                    "freeze_date": r["freeze_date"],
+                    "total_signals": r["total_signals"],
+                    "aggregate_verification": r["aggregate_verification"],
+                }
+                for r in prospective_reports
+            ]
         summary_path = results_dir / "benchmark_summary.json"
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        print(f"Wrote {summary_path} ({len(reports)} cases)")
+        print(f"Wrote {summary_path} ({len(backtest_reports)} backtest cases, {len(prospective_reports)} prospective)")
         return
 
     if not args.campaign:

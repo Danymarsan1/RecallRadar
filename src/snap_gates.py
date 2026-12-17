@@ -138,11 +138,91 @@ def snap_decide(state_text: str, questions: dict, timeout: int = 300) -> dict:
     raise RuntimeError("Snap API exhausted retries")
 
 
+def trim_recent_lines(corpus: str, max_chars: int = 10_200_000) -> str:
+    """Keep the most recent lines fitting within max_chars (0 = no limit)."""
+    if max_chars <= 0 or len(corpus) <= max_chars:
+        return corpus
+    lines = corpus.splitlines()
+    kept, total = [], 0
+    for line in reversed(lines):
+        if total + len(line) + 1 > max_chars and kept:
+            break
+        kept.append(line)
+        total += len(line) + 1
+    kept.reverse()
+    return "\n".join(kept)
+
+
 def parse_json_payload(text: str) -> dict:
-    """Extract JSON object from raw model response text."""
-    start = text.index("{")
-    end = text.rindex("}") + 1
-    return json.loads(text[start:end])
+    """Extract JSON object from raw model response text.
+
+    Falls back to salvaging complete objects inside top-level arrays (such as
+    ``safety_signals`` or ``nuisance_clusters``) when a response was truncated
+    mid-entry due to ``max_tokens``.
+    """
+    start = text.find("{")
+    if start == -1:
+        raise ValueError("No JSON object found in response text")
+
+    end = text.rfind("}")
+    if end >= start:
+        try:
+            obj = json.loads(text[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text, start)
+        if isinstance(obj, dict):
+            return obj
+    except json.JSONDecodeError:
+        pass
+
+    s = text[start:]
+    stack: list[str] = []
+    in_string = False
+    escape = False
+    candidates: list[tuple[int, str]] = []
+
+    for i, ch in enumerate(s):
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch in "}]":
+            if not stack:
+                break
+            top = stack[-1]
+            if (top == "{" and ch == "}") or (top == "[" and ch == "]"):
+                stack.pop()
+                if not stack:
+                    candidates.append((i + 1, ""))
+                elif stack == ["{", "["] and ch == "}":
+                    candidates.append((i + 1, "]}"))
+                elif stack == ["{"]:
+                    candidates.append((i + 1, "}"))
+            else:
+                break
+
+    for pos, closing in reversed(candidates):
+        try:
+            obj = json.loads(s[:pos] + closing)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            continue
+
+    raise ValueError("Could not parse or recover a valid JSON object from response text")
 
 
 def strip_complaint_id(line: str) -> str:
@@ -401,12 +481,28 @@ def evaluate_cluster(
             }
         )
         avg_cited = (metrics1["cited_match_rate"] + metrics2["cited_match_rate"]) / 2.0
-        avg_fp = (metrics1["control_fp_rate"] + metrics2["control_fp_rate"]) / 2.0
+        pooled_control_matched = metrics1["control_matched"] + metrics2["control_matched"]
+        pooled_control_total = metrics1["control_total"] + metrics2["control_total"]
+        pooled_fp = (
+            pooled_control_matched / pooled_control_total
+            if pooled_control_total
+            else (metrics1["control_fp_rate"] + metrics2["control_fp_rate"]) / 2.0
+        )
+        avg_mean_cited_prob = (metrics1["mean_cited_prob"] + metrics2["mean_cited_prob"]) / 2.0
+        avg_mean_control_prob = (metrics1["mean_control_prob"] + metrics2["mean_control_prob"]) / 2.0
+        avg_actionable = (metrics1["is_actionable_safety"] + metrics2["is_actionable_safety"]) / 2.0
+        cited_total = metrics2["cited_total"]
         final_metrics = {
             **{k: v for k, v in metrics2.items() if k != "item_scores"},
+            "cited_matched": round(avg_cited * cited_total),
             "cited_match_rate": round(avg_cited, 4),
-            "control_fp_rate": round(avg_fp, 4),
-            "net_lift": round(avg_cited - avg_fp, 4),
+            "control_matched": pooled_control_matched,
+            "control_total": pooled_control_total,
+            "control_fp_rate": round(pooled_fp, 4),
+            "net_lift": round(avg_cited - pooled_fp, 4),
+            "mean_cited_prob": round(avg_mean_cited_prob, 4),
+            "mean_control_prob": round(avg_mean_control_prob, 4),
+            "is_actionable_safety": round(avg_actionable, 4),
             "precision_norm": round(avg_cited, 4),
         }
 
@@ -431,6 +527,12 @@ def main():
     parser.add_argument("--input", type=pathlib.Path, default=None)
     parser.add_argument("--output", type=pathlib.Path, default=None)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--max-chars",
+        type=int,
+        default=10_200_000,
+        help="Max corpus characters to include from tail (0 = no limit)",
+    )
     args = parser.parse_args()
 
     camp = args.campaign
@@ -438,8 +540,10 @@ def main():
     out_path = args.output or (ROOT / "results" / f"{camp}_snap_gates.json")
 
     data = parse_json_payload(resp_path.read_text(encoding="utf-8"))
+    raw_corpus = (ROOT / "data/cases" / camp / "corpus.txt").read_text(encoding="utf-8", errors="replace")
+    corpus = trim_recent_lines(raw_corpus, max_chars=args.max_chars)
     corpus_lines: dict[str, str] = {}
-    for line in (ROOT / "data/cases" / camp / "corpus.txt").read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in corpus.splitlines():
         if "|" in line:
             corpus_lines[line.split("|", 1)[0]] = line
     all_ids = list(corpus_lines.keys())
