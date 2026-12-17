@@ -2,6 +2,9 @@
 
 **Detecting latent car safety-defect clusters in raw NHTSA driver complaints *before* a recall or ODI investigation exists — discovery without a query.**
 
+- **Live Interactive Dashboard:** https://recallradar-seven.vercel.app
+- **Repository:** https://github.com/Danymarsan1/RecallRadar
+
 Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #contest`) using the full SubQ stack:
 - **`subq-savant-1.4` (`POST /v1/chat/completions`)** — single-pass zero-query discovery over **0.92M–3.66M real tokens** of anonymized owner complaints (no keyword filtering, no RAG, no ODI component codes).
 - **`subq-snap-1.3` (`POST /v1/systemone`)** — calibrated decision gates (`choice`, `score`, `noul`) testing each candidate cluster against random corpus controls with a sequential stopping rule (`CONFIRM_ALERT` / `WATCHLIST` / `REJECT_NOISE`).
