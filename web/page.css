@@ -156,10 +156,26 @@ h2 {
   #explorer { --h: 2; }
 }
 
+.rr-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: var(--s-4);
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .rr-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.rr-kpi { display: grid; gap: 3px; }
+.rr-kpi span { font: 500 12px/1.2 var(--font-text); color: var(--muted); }
+.rr-kpi strong { font: 500 14px/1.25 var(--font-mono); color: var(--ink); }
+
 .rr-controls {
   display: grid;
   gap: var(--s-3);
-  margin-top: var(--s-5);
+  margin-top: var(--s-4);
 }
 .rr-tabs {
   display: grid;

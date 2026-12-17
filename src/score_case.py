@@ -192,7 +192,11 @@ def score_one(
         "recall_date": recall_date,
         "lead_time_months_vs_recall": lead_vs_recall,
         "lead_time_months_vs_inv": lead_vs_inv,
-        "source_file": str(resp_path),
+        "source_file": (
+            resp_path.resolve().relative_to(ROOT).as_posix()
+            if resp_path.resolve().is_relative_to(ROOT)
+            else resp_path.name
+        ),
         "total_signals": len(signals_out),
         "nuisance_clusters_count": len(nuisance_names),
         "nuisance_clusters": nuisance_names,

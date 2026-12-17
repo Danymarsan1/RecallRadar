@@ -22,7 +22,7 @@
   "recall_date": "2025-10-30",
   "lead_time_months_vs_recall": 6.01,
   "lead_time_months_vs_inv": null,
-  "source_file": "C:\\Users\\danie\\RecallRadar\\results\\25V741000_savant_response.txt",
+  "source_file": "results/25V741000_savant_response.txt",
   "total_signals": 10,
   "nuisance_clusters_count": 7,
   "nuisance_clusters": [

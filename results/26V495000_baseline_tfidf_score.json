@@ -22,7 +22,7 @@
   "recall_date": "2026-07-30",
   "lead_time_months_vs_recall": 5.95,
   "lead_time_months_vs_inv": null,
-  "source_file": "C:\\Users\\danie\\RecallRadar\\results\\26V495000_baseline_tfidf.json",
+  "source_file": "results/26V495000_baseline_tfidf.json",
   "total_signals": 10,
   "nuisance_clusters_count": 8,
   "nuisance_clusters": [

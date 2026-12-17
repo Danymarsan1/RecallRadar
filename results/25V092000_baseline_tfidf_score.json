@@ -16,7 +16,7 @@
   "recall_date": "2025-02-14",
   "lead_time_months_vs_recall": 6.05,
   "lead_time_months_vs_inv": null,
-  "source_file": "C:\\Users\\danie\\RecallRadar\\results\\25V092000_baseline_tfidf.json",
+  "source_file": "results/25V092000_baseline_tfidf.json",
   "total_signals": 10,
   "nuisance_clusters_count": 8,
   "nuisance_clusters": [
