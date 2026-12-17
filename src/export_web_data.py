@@ -103,15 +103,22 @@ def _compact_score(score_obj: dict[str, Any] | None, snap_obj: dict[str, Any] | 
             fm = snap_cl.get("final_metrics", {})
             snap_payload = {
                 "verdict": snap_cl.get("verdict"),
-                "second_batch_triggered": bool(snap_cl.get("second_batch_triggered", False)),
+                "batches_run": int(snap_cl.get("batches_run", 1)),
+                "second_batch_triggered": int(snap_cl.get("batches_run", 1)) > 1,
                 "coherence": fm.get("coherence"),
-                "coherence_confidence": round(float(fm.get("coherence_confidence", 0.0)), 4),
-                "precision_norm": round(float(fm.get("precision_norm", 0.0)), 4),
-                "precision_raw_score": round(float(fm.get("precision_raw_score", 0.0)), 4),
+                "coherence_confidence": round(float(fm.get("coherence_confidence") or 0.0), 4),
+                "cited_matched": int(fm.get("cited_matched") or 0),
+                "cited_total": int(fm.get("cited_total") or 0),
+                "cited_match_rate": round(float(fm.get("cited_match_rate") or 0.0), 4),
+                "control_matched": int(fm.get("control_matched") or 0),
+                "control_total": int(fm.get("control_total") or 0),
+                "control_fp_rate": round(float(fm.get("control_fp_rate") or 0.0), 4),
+                "net_lift": round(float(fm.get("net_lift") or 0.0), 4),
+                "precision_norm": round(float(fm.get("precision_norm") or 0.0), 4),
                 "severity": fm.get("severity"),
-                "severity_confidence": round(float(fm.get("severity_confidence", 0.0)), 4),
-                "is_actionable_safety": round(float(fm.get("is_actionable_safety", 0.0)), 4),
-                "seconds": round(float(snap_cl.get("seconds", 0.0)), 3),
+                "severity_confidence": round(float(fm.get("severity_confidence") or 0.0), 4),
+                "is_actionable_safety": round(float(fm.get("is_actionable_safety") or 0.0), 4),
+                "seconds": round(float(snap_cl.get("seconds") or 0.0), 3),
             }
 
         signals_out.append(

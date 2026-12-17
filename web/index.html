@@ -71,7 +71,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">Find car defects before recalls</h1>
-        <p class="hero__lead">One 3M-token SubQ Savant pass across raw NHTSA complaints, verified by Snap 1.3.</p>
+        <p class="hero__lead">Caught 3 of 5 major NHTSA recalls (Tesla #1, Focus #2, Explorer #10) six months before action via Savant 1.4 and Snap 1.3.</p>
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="RecallRadar blind cluster card for Tesla steering loss, Snap 1.3 gate verdict, and freeze-date timeline">
         <div class="ly-collage__set is-on">
@@ -84,19 +84,19 @@
             <p>Rack connector moisture ingress or PCB overstress drops electric steering assist at low speeds.</p>
             <div class="pc-cluster__meta">
               <div><span>Est. cluster</span><strong>400</strong></div>
-              <div><span>ODI match</span><strong>100%</strong></div>
-              <div><span>Pre-freeze</span><strong>100%</strong></div>
+              <div><span>ODI match</span><strong>13/13</strong></div>
+              <div><span>Blind match</span><strong>13/13</strong></div>
             </div>
           </div>
           <div class="ly-piece pc-snap" style="left: 44%; top: 44%; width: 52%">
             <div class="pc-snap__head">
-              <span class="pc-snap__lbl">SNAP 1.3 GATE</span>
+              <span class="pc-snap__lbl">SNAP 1.3 BLIND GATE</span>
               <span class="pc-badge pc-badge--alert">CONFIRM_ALERT</span>
             </div>
             <div class="pc-snap__rows">
-              <div class="pc-snap__row"><span>Precision norm</span><strong>0.84</strong></div>
-              <div class="pc-snap__row"><span>Actionable safety</span><strong>99.9%</strong></div>
-              <div class="pc-snap__row"><span>Gate latency</span><strong>0.57 s</strong></div>
+              <div class="pc-snap__row"><span>Cited match</span><strong>13/13 (100%)</strong></div>
+              <div class="pc-snap__row"><span>Control FP</span><strong>8% (+0.92 lift)</strong></div>
+              <div class="pc-snap__row"><span>Gate latency</span><strong>0.94 s</strong></div>
             </div>
           </div>
           <div class="ly-piece pc-timeline" style="left: 6%; top: 68%; width: 58%">
@@ -217,37 +217,37 @@
                 <div><span>Cutoff</span><strong>T minus 6 months</strong></div>
                 <div><span>Identifiers</span><strong>PLATFORM alias</strong></div>
                 <div><span>ODI labels</span><strong>Removed</strong></div>
-                <div><span>Telltale scrub</span><strong>10,732 leaks removed</strong></div>
+                <div><span>Telltale scrub</span><strong>OEM &amp; TSB purged</strong></div>
               </div>
             </div>
           </div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Savant 1.4 defect discovery</h3>
-          <p>SubQ Savant 1.4 ingests up to 3M tokens without chunking and ranks shared physical failure modes.</p>
+          <p>SubQ Savant 1.4 ingests up to 3.66M tokens without chunking and ranks shared physical failure modes.</p>
           <div class="panel">
             <div class="rr-stage-card">
               <span class="rr-stage-step">STAGE 02 · SAVANT 1.4</span>
               <div class="rr-stage-rows">
-                <div><span>Context</span><strong>Up to 3.3M tokens</strong></div>
+                <div><span>Context</span><strong>Up to 3.66M tokens</strong></div>
                 <div><span>Indexing</span><strong>Zero-query</strong></div>
-                <div><span>Citations</span><strong>625 / 625 verified</strong></div>
-                <div><span>Recall hits</span><strong>3/3 complaint-led</strong></div>
+                <div><span>Pre-freeze IDs</span><strong>625 / 625 exist</strong></div>
+                <div><span>Backtest hits</span><strong>3/5 Top-10 (2/5 Top-3)</strong></div>
               </div>
             </div>
           </div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Snap 1.3 sequential gates</h3>
-          <p>SubQ Snap 1.3 tests each cluster against random corpus complaints using sequential stopping.</p>
+          <p>SubQ Snap 1.3 scores every cited complaint blind against shuffled random controls via per-item noul gates.</p>
           <div class="panel">
             <div class="rr-stage-card">
               <span class="rr-stage-step">STAGE 03 · SNAP 1.3</span>
               <div class="rr-stage-rows">
-                <div><span>Verdicts</span><strong>Alert / Watch</strong></div>
-                <div><span>Controls</span><strong>Random batch</strong></div>
+                <div><span>Verdicts</span><strong>36 Alert · 8 Watch · 2 Reject</strong></div>
+                <div><span>Protocol</span><strong>Blind per-item noul</strong></div>
                 <div><span>Endpoint</span><strong>/v1/systemone</strong></div>
-                <div><span>Latency</span><strong>0.4s - 1.2s / gate</strong></div>
+                <div><span>Latency</span><strong>0.34s - 0.94s / gate</strong></div>
               </div>
             </div>
           </div>

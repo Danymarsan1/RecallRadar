@@ -1,0 +1,6 @@
+# Core RecallRadar pipeline (build_cases.py, run_case.py, score_case.py, snap_gates.py, export_web_data.py)
+# uses Python 3.11+ standard library only (zero external runtime dependencies).
+#
+# Optional dependency for fast TF-IDF baseline clustering (baseline_chunked.py falls back
+# to pure-Python spherical k-means if scikit-learn is not installed):
+scikit-learn>=1.4.0

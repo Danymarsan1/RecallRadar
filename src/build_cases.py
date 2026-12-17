@@ -21,11 +21,28 @@ Investigation columns (0-based):
   0 ACTION_NO  1 MAKETXT  2 MODELTXT  3 YEARTXT  4 COMPNAME
   6 ODATE (open)  7 CDATE (close)  8 CAMPNO  9 SUBJECT
 """
-import json, re, zipfile, datetime, collections, pathlib
+import argparse, json, re, urllib.request, zipfile, datetime, collections, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CASES = ROOT / "data" / "cases"
+
+NHTSA_URLS = {
+    "FLAT_CMPL.zip": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
+    "FLAT_RCL_POST_2010.zip": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+    "FLAT_INV.zip": "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip",
+}
+
+def download_raw_files(force: bool = False):
+    RAW.mkdir(parents=True, exist_ok=True)
+    for fname, url in NHTSA_URLS.items():
+        dest = RAW / fname
+        if dest.exists() and not force:
+            print(f"[skip] {dest} already exists")
+            continue
+        print(f"[download] {url} -> {dest}", flush=True)
+        urllib.request.urlretrieve(url, dest)
+        print(f"  saved {dest.stat().st_size / 1e6:.1f} MB", flush=True)
 
 CASE_DEFS = [
     # campaign, make, models (corpus = whole model), platform alias
@@ -221,6 +238,18 @@ def build_case(camp, make, models, alias, recall_rows, inv):
     return gt
 
 def main():
+    parser = argparse.ArgumentParser(description="Build anonymized pre-freeze NHTSA backtest cases.")
+    parser.add_argument("--download", action="store_true", help="Download official NHTSA ODI flat-file ZIPs into data/raw/ first.")
+    parser.add_argument("--force-download", action="store_true", help="Re-download NHTSA ZIPs even if already present.")
+    args = parser.parse_args()
+    if args.download or args.force_download:
+        download_raw_files(force=args.force_download)
+    missing = [f for f in NHTSA_URLS if not (RAW / f).exists()]
+    if missing:
+        raise SystemExit(
+            f"Missing NHTSA flat files in {RAW}: {missing}\n"
+            "Run `python src/build_cases.py --download` to fetch them from static.nhtsa.gov/odi/ffdd/."
+        )
     recalls = load_recalls()
     inv = load_investigations()
     summary = []

@@ -1,141 +1,46 @@
 {
   "campaign": "26V495000",
   "model": "subq-snap-1.3",
-  "input_file": "C:\\Users\\danie\\RecallRadar\\results\\26V495000_savant_response.txt",
-  "total_seconds": 5.261,
-  "total_usage": {
-    "input_tokens": 72357,
-    "output_tokens": 0
-  },
-  "summary": {
-    "total_clusters": 10,
-    "CONFIRM_ALERT": 9,
-    "WATCHLIST": 1,
+  "endpoint": "https://api.subq.ai/v1/systemone",
+  "protocol": "blind_per_complaint_noul_with_random_controls",
+  "match_threshold": 0.5,
+  "total_clusters": 10,
+  "verdict_counts": {
+    "CONFIRM_ALERT": 8,
+    "WATCHLIST": 2,
     "REJECT_NOISE": 0
+  },
+  "total_seconds": 4.789,
+  "total_usage": {
+    "input_tokens": 88845,
+    "output_tokens": 0
   },
   "clusters": [
     {
       "rank": 1,
       "cluster": "Electric power steering (EPS) failure, intermittent lock-up, or complete loss of assist",
+      "mechanism_hypothesis": "Contaminated or internally shorted EPS control circuit/rack module causes intermittent or total loss of power-steering assist; some units seize or fight the driver.",
       "savant_severity_class": "BRAKE_STEERING",
       "cited_count": 11,
-      "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "verdict": "WATCHLIST",
+      "batches_run": 2,
+      "seconds": 0.742,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9956525961558024,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9967394471168518,
-          "UNRELATED": 0.0027412332128733397,
-          "CRASH_OR_USER_ERROR": 0.00028597601340152323,
-          "COSMETIC_NUISANCE": 0.00023337187303695828
-        },
-        "precision_raw_score": 3.345411639660597,
-        "precision_norm": 0.8364,
-        "precision_confidence": 0.45450968109071255,
+        "coherence_confidence": 0.9984614054361979,
         "severity": "BRAKE_STEERING",
-        "severity_confidence": 0.9988228934151786,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 6.281788955675438e-05,
-          "BRAKE_STEERING": 0.9989700317382812,
-          "RESTRAINT_AIRBAG": 4.0372116927755997e-05,
-          "LOSS_OF_MOTIVE_POWER": 0.0001833018468460068,
-          "DETACHMENT_ROAD_HAZARD": 2.372679955442436e-05,
-          "UNINTENDED_MOVEMENT": 7.45323850424029e-05,
-          "OTHER_SAFETY": 0.000620018457993865,
-          "NON_SAFETY": 2.5395975171704777e-05
-        },
-        "is_actionable_safety": 0.9986
-      },
-      "batches": [
-        {
-          "batch": 1,
-          "seed": 42,
-          "control_ids": [
-            "C10487",
-            "C01825",
-            "C00410",
-            "C04507",
-            "C04013",
-            "C03658",
-            "C02287",
-            "C01680",
-            "C08937",
-            "C01425",
-            "C09684"
-          ],
-          "seconds": 0.703,
-          "metrics": {
-            "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9956525961558024,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9967394471168518,
-              "UNRELATED": 0.0027412332128733397,
-              "CRASH_OR_USER_ERROR": 0.00028597601340152323,
-              "COSMETIC_NUISANCE": 0.00023337187303695828
-            },
-            "precision_raw_score": 3.345411639660597,
-            "precision_norm": 0.8364,
-            "precision_confidence": 0.45450968109071255,
-            "severity": "BRAKE_STEERING",
-            "severity_confidence": 0.9988228934151786,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 6.281788955675438e-05,
-              "BRAKE_STEERING": 0.9989700317382812,
-              "RESTRAINT_AIRBAG": 4.0372116927755997e-05,
-              "LOSS_OF_MOTIVE_POWER": 0.0001833018468460068,
-              "DETACHMENT_ROAD_HAZARD": 2.372679955442436e-05,
-              "UNINTENDED_MOVEMENT": 7.45323850424029e-05,
-              "OTHER_SAFETY": 0.000620018457993865,
-              "NON_SAFETY": 2.5395975171704777e-05
-            },
-            "is_actionable_safety": 0.9986
-          },
-          "stopping_rule": "CONFIRM_ALERT",
-          "usage": {
-            "input_tokens": 4541,
-            "output_tokens": 0
-          }
-        }
-      ],
-      "seconds": 0.703,
-      "usage": {
-        "input_tokens": 4541,
-        "output_tokens": 0
-      }
-    },
-    {
-      "rank": 2,
-      "cluster": "ABS / electronic brake module failure disabling ABS, ESC, traction control, and sometimes cruise",
-      "savant_severity_class": "BRAKE_STEERING",
-      "cited_count": 10,
-      "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
-      "final_metrics": {
-        "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9962503910064697,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9971877932548523,
-          "UNRELATED": 0.002433397341519594,
-          "CRASH_OR_USER_ERROR": 0.00013956437760498375,
-          "COSMETIC_NUISANCE": 0.00023923159460537136
-        },
-        "precision_raw_score": 3.207340239547193,
-        "precision_norm": 0.8018,
-        "precision_confidence": 0.535366646014154,
-        "severity": "BRAKE_STEERING",
-        "severity_confidence": 0.9746355329241071,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.0010059962514787912,
-          "BRAKE_STEERING": 0.9778060913085938,
-          "RESTRAINT_AIRBAG": 0.00048701875493861735,
-          "LOSS_OF_MOTIVE_POWER": 0.011572654359042645,
-          "DETACHMENT_ROAD_HAZARD": 0.00043751797056756914,
-          "UNINTENDED_MOVEMENT": 0.0010608265874907374,
-          "OTHER_SAFETY": 0.006252735387533903,
-          "NON_SAFETY": 0.0013773614773526788
-        },
-        "is_actionable_safety": 0.9881
+        "severity_confidence": 0.9993502071925572,
+        "is_actionable_safety": 0.999,
+        "cited_total": 11,
+        "cited_matched": 11,
+        "cited_match_rate": 1.0,
+        "control_total": 11,
+        "control_matched": 2,
+        "control_fp_rate": 0.2273,
+        "net_lift": 0.7728,
+        "mean_cited_prob": 0.9985,
+        "mean_control_prob": 0.182,
+        "precision_norm": 1.0
       },
       "batches": [
         {
@@ -145,957 +50,2777 @@
             "C00632",
             "C04688",
             "C02359",
-            "C07583",
+            "C07580",
             "C06061",
             "C01578",
-            "C07428",
+            "C07427",
             "C09820",
-            "C08170",
-            "C09988"
+            "C08165",
+            "C09987",
+            "C00314"
           ],
-          "seconds": 0.417,
+          "seconds": 0.406,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9962503910064697,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9971877932548523,
-              "UNRELATED": 0.002433397341519594,
-              "CRASH_OR_USER_ERROR": 0.00013956437760498375,
-              "COSMETIC_NUISANCE": 0.00023923159460537136
-            },
-            "precision_raw_score": 3.207340239547193,
-            "precision_norm": 0.8018,
-            "precision_confidence": 0.535366646014154,
+            "coherence_confidence": 0.999465545018514,
             "severity": "BRAKE_STEERING",
-            "severity_confidence": 0.9746355329241071,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.0010059962514787912,
-              "BRAKE_STEERING": 0.9778060913085938,
-              "RESTRAINT_AIRBAG": 0.00048701875493861735,
-              "LOSS_OF_MOTIVE_POWER": 0.011572654359042645,
-              "DETACHMENT_ROAD_HAZARD": 0.00043751797056756914,
-              "UNINTENDED_MOVEMENT": 0.0010608265874907374,
-              "OTHER_SAFETY": 0.006252735387533903,
-              "NON_SAFETY": 0.0013773614773526788
-            },
-            "is_actionable_safety": 0.9881
+            "severity_confidence": 0.9995566095624652,
+            "is_actionable_safety": 0.9996,
+            "cited_total": 11,
+            "cited_matched": 11,
+            "cited_match_rate": 1.0,
+            "control_total": 11,
+            "control_matched": 3,
+            "control_fp_rate": 0.2727,
+            "net_lift": 0.7273,
+            "mean_cited_prob": 0.9985,
+            "mean_control_prob": 0.2721,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C00314",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C10525",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09513",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C09357",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09656",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C09145",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C09223",
+                "is_cited": true,
+                "match_prob": 0.9984,
+                "matched": true
+              },
+              {
+                "id": "C10222",
+                "is_cited": true,
+                "match_prob": 0.9983,
+                "matched": true
+              },
+              {
+                "id": "C08165",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C07580",
+                "is_cited": false,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C09481",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C06061",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C09096",
+                "is_cited": true,
+                "match_prob": 0.999,
+                "matched": true
+              },
+              {
+                "id": "C07384",
+                "is_cited": true,
+                "match_prob": 0.9986,
+                "matched": true
+              },
+              {
+                "id": "C09101",
+                "is_cited": true,
+                "match_prob": 0.9924,
+                "matched": true
+              },
+              {
+                "id": "C04688",
+                "is_cited": false,
+                "match_prob": 0.992,
+                "matched": true
+              },
+              {
+                "id": "C09987",
+                "is_cited": false,
+                "match_prob": 0.9993,
+                "matched": true
+              },
+              {
+                "id": "C07427",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C00632",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C09820",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C02359",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C01578",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              }
+            ]
           },
-          "stopping_rule": "CONFIRM_ALERT",
+          "stopping_rule": "REQUEST_SECOND_BATCH",
           "usage": {
-            "input_tokens": 3379,
+            "input_tokens": 5705,
+            "output_tokens": 0
+          }
+        },
+        {
+          "batch": 2,
+          "seed": 10043,
+          "control_ids": [
+            "C01386",
+            "C05293",
+            "C03213",
+            "C07025",
+            "C04579",
+            "C04261",
+            "C09604",
+            "C08235",
+            "C07788",
+            "C06668",
+            "C03713"
+          ],
+          "seconds": 0.336,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9984614054361979,
+            "severity": "BRAKE_STEERING",
+            "severity_confidence": 0.9993502071925572,
+            "is_actionable_safety": 0.999,
+            "cited_total": 11,
+            "cited_matched": 11,
+            "cited_match_rate": 1.0,
+            "control_total": 11,
+            "control_matched": 2,
+            "control_fp_rate": 0.1818,
+            "net_lift": 0.8182,
+            "mean_cited_prob": 0.9985,
+            "mean_control_prob": 0.182,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C03213",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C07384",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C07788",
+                "is_cited": false,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C09481",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C10525",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09096",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09513",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C08235",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C01386",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C05293",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C09604",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C04579",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C07025",
+                "is_cited": false,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C10222",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C06668",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C09223",
+                "is_cited": true,
+                "match_prob": 0.9966,
+                "matched": true
+              },
+              {
+                "id": "C04261",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C09101",
+                "is_cited": true,
+                "match_prob": 0.9937,
+                "matched": true
+              },
+              {
+                "id": "C09656",
+                "is_cited": true,
+                "match_prob": 0.9979,
+                "matched": true
+              },
+              {
+                "id": "C09357",
+                "is_cited": true,
+                "match_prob": 0.9988,
+                "matched": true
+              },
+              {
+                "id": "C03713",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C09145",
+                "is_cited": true,
+                "match_prob": 0.9983,
+                "matched": true
+              }
+            ]
+          },
+          "stopping_rule": "WATCHLIST",
+          "usage": {
+            "input_tokens": 5501,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.417,
       "usage": {
-        "input_tokens": 3379,
+        "input_tokens": 11206,
         "output_tokens": 0
       }
     },
     {
-      "rank": 3,
-      "cluster": "Unexpected engine shutdown with automatic park / emergency-brake engagement",
-      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
-      "cited_count": 15,
+      "rank": 2,
+      "cluster": "ABS / electronic brake module failure disabling ABS, ESC, traction control, and sometimes cruise",
+      "mechanism_hypothesis": "ABS control module or hydraulic control unit internally fails; the system disables anti-lock braking and stability control, and can produce brake drag or unassisted braking.",
+      "savant_severity_class": "BRAKE_STEERING",
+      "cited_count": 10,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "batches_run": 1,
+      "seconds": 0.362,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.99603803952535,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9970285296440125,
-          "UNRELATED": 0.0027237622998654842,
-          "CRASH_OR_USER_ERROR": 0.00014379502681549639,
-          "COSMETIC_NUISANCE": 0.00010393471166025847
-        },
-        "precision_raw_score": 3.6101170196197927,
-        "precision_norm": 0.9025,
-        "precision_confidence": 0.675097558259343,
-        "severity": "LOSS_OF_MOTIVE_POWER",
-        "severity_confidence": 0.9336425917489188,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.003451497759670019,
-          "BRAKE_STEERING": 0.008526599034667015,
-          "RESTRAINT_AIRBAG": 0.0011889318702742457,
-          "LOSS_OF_MOTIVE_POWER": 0.941937267780304,
-          "DETACHMENT_ROAD_HAZARD": 0.0007315361872315407,
-          "UNINTENDED_MOVEMENT": 0.0362837091088295,
-          "OTHER_SAFETY": 0.006782820913940668,
-          "NON_SAFETY": 0.0010976659832522273
-        },
-        "is_actionable_safety": 0.999
+        "coherence_confidence": 0.9991828600565592,
+        "severity": "BRAKE_STEERING",
+        "severity_confidence": 0.9542577607291085,
+        "is_actionable_safety": 0.9968,
+        "cited_total": 10,
+        "cited_matched": 9,
+        "cited_match_rate": 0.9,
+        "control_total": 10,
+        "control_matched": 0,
+        "control_fp_rate": 0.0,
+        "net_lift": 0.9,
+        "mean_cited_prob": 0.8995,
+        "mean_control_prob": 0.0009,
+        "precision_norm": 0.9
       },
       "batches": [
         {
           "batch": 1,
           "seed": 44,
           "control_ids": [
-            "C06709",
-            "C08536",
-            "C08895",
+            "C06696",
+            "C08529",
+            "C08888",
             "C01912",
             "C02895",
-            "C06234",
+            "C06219",
             "C03690",
-            "C04752",
+            "C04745",
             "C00477",
-            "C03682",
-            "C09333",
-            "C00145",
-            "C01642",
-            "C02568",
-            "C08432"
+            "C03682"
           ],
-          "seconds": 0.369,
+          "seconds": 0.362,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.99603803952535,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9970285296440125,
-              "UNRELATED": 0.0027237622998654842,
-              "CRASH_OR_USER_ERROR": 0.00014379502681549639,
-              "COSMETIC_NUISANCE": 0.00010393471166025847
-            },
-            "precision_raw_score": 3.6101170196197927,
-            "precision_norm": 0.9025,
-            "precision_confidence": 0.675097558259343,
-            "severity": "LOSS_OF_MOTIVE_POWER",
-            "severity_confidence": 0.9336425917489188,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.003451497759670019,
-              "BRAKE_STEERING": 0.008526599034667015,
-              "RESTRAINT_AIRBAG": 0.0011889318702742457,
-              "LOSS_OF_MOTIVE_POWER": 0.941937267780304,
-              "DETACHMENT_ROAD_HAZARD": 0.0007315361872315407,
-              "UNINTENDED_MOVEMENT": 0.0362837091088295,
-              "OTHER_SAFETY": 0.006782820913940668,
-              "NON_SAFETY": 0.0010976659832522273
-            },
-            "is_actionable_safety": 0.999
+            "coherence_confidence": 0.9991828600565592,
+            "severity": "BRAKE_STEERING",
+            "severity_confidence": 0.9542577607291085,
+            "is_actionable_safety": 0.9968,
+            "cited_total": 10,
+            "cited_matched": 9,
+            "cited_match_rate": 0.9,
+            "control_total": 10,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 0.9,
+            "mean_cited_prob": 0.8995,
+            "mean_control_prob": 0.0009,
+            "precision_norm": 0.9,
+            "item_scores": [
+              {
+                "id": "C06370",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C08513",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C03690",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C02895",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C01912",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C04745",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C07451",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C06219",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C09931",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C08426",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C06696",
+                "is_cited": false,
+                "match_prob": 0.0035,
+                "matched": false
+              },
+              {
+                "id": "C07633",
+                "is_cited": true,
+                "match_prob": 0.999,
+                "matched": true
+              },
+              {
+                "id": "C08529",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C09684",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C08888",
+                "is_cited": false,
+                "match_prob": 0.0015,
+                "matched": false
+              },
+              {
+                "id": "C07836",
+                "is_cited": true,
+                "match_prob": 0.9987,
+                "matched": true
+              },
+              {
+                "id": "C03682",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C06369",
+                "is_cited": true,
+                "match_prob": 0.9987,
+                "matched": true
+              },
+              {
+                "id": "C00477",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C07509",
+                "is_cited": true,
+                "match_prob": 0.0009,
+                "matched": false
+              }
+            ]
           },
           "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 5293,
+            "input_tokens": 4901,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.369,
       "usage": {
-        "input_tokens": 5293,
+        "input_tokens": 4901,
         "output_tokens": 0
       }
     },
     {
-      "rank": 4,
-      "cluster": "EGR cooler cracking / coolant-to-intake failure with engine fire risk",
-      "savant_severity_class": "FIRE_THERMAL",
+      "rank": 3,
+      "cluster": "Unexpected engine shutdown with automatic park / emergency-brake engagement",
+      "mechanism_hypothesis": "Low-voltage or eTorque/48-volt control fault causes the PCM to shut the engine down and command park plus electronic parking brake, often during low-speed turns or stops.",
+      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
       "cited_count": 15,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": true,
+      "batches_run": 1,
+      "seconds": 0.388,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9987967809041342,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9990975856781006,
-          "UNRELATED": 0.0007329052314162254,
-          "CRASH_OR_USER_ERROR": 0.0001007083264994435,
-          "COSMETIC_NUISANCE": 6.876100087538362e-05
-        },
-        "precision_raw_score": 3.1674116696231067,
-        "precision_norm": 0.7919,
-        "precision_confidence": 0.5964893493025253,
-        "severity": "FIRE_THERMAL",
-        "severity_confidence": 0.9990427834647042,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.9991624355316162,
-          "BRAKE_STEERING": 3.0562630854547024e-05,
-          "RESTRAINT_AIRBAG": 3.098001252510585e-05,
-          "LOSS_OF_MOTIVE_POWER": 0.0006261850357986987,
-          "DETACHMENT_ROAD_HAZARD": 3.7727000744780526e-05,
-          "UNINTENDED_MOVEMENT": 2.0399487766553648e-05,
-          "OTHER_SAFETY": 7.701395952608436e-05,
-          "NON_SAFETY": 1.4793294212722685e-05
-        },
-        "is_actionable_safety": 0.9998
+        "coherence_confidence": 0.9989098707834879,
+        "severity": "LOSS_OF_MOTIVE_POWER",
+        "severity_confidence": 0.8914153235299247,
+        "is_actionable_safety": 0.9986,
+        "cited_total": 15,
+        "cited_matched": 15,
+        "cited_match_rate": 1.0,
+        "control_total": 15,
+        "control_matched": 1,
+        "control_fp_rate": 0.0667,
+        "net_lift": 0.9333,
+        "mean_cited_prob": 0.9893,
+        "mean_control_prob": 0.0594,
+        "precision_norm": 1.0
       },
       "batches": [
         {
           "batch": 1,
           "seed": 45,
           "control_ids": [
-            "C04470",
+            "C04457",
             "C06859",
             "C08011",
-            "C04237",
-            "C01343",
-            "C04983",
-            "C05565",
+            "C04223",
+            "C01342",
+            "C04977",
+            "C05562",
             "C00354",
-            "C01187",
+            "C01186",
             "C07950",
             "C00181",
-            "C01883",
-            "C04666",
-            "C01931",
-            "C05112"
+            "C01882",
+            "C04657",
+            "C01929",
+            "C05107"
           ],
-          "seconds": 0.386,
+          "seconds": 0.388,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9958271185557047,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9968703389167786,
-              "UNRELATED": 0.002767117228358984,
-              "CRASH_OR_USER_ERROR": 0.0002333005832042545,
-              "COSMETIC_NUISANCE": 0.00012929094373248518
-            },
-            "precision_raw_score": 3.072450083680451,
-            "precision_norm": 0.7681,
-            "precision_confidence": 0.6372977694651732,
-            "severity": "FIRE_THERMAL",
-            "severity_confidence": 0.9995215960911342,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.9995813965797424,
-              "BRAKE_STEERING": 1.2192091162432916e-05,
-              "RESTRAINT_AIRBAG": 1.3580678569269367e-05,
-              "LOSS_OF_MOTIVE_POWER": 0.00030525028705596924,
-              "DETACHMENT_ROAD_HAZARD": 1.713846722850576e-05,
-              "UNINTENDED_MOVEMENT": 2.0602399672497995e-05,
-              "OTHER_SAFETY": 4.252995131537318e-05,
-              "NON_SAFETY": 7.291382189578144e-06
-            },
-            "is_actionable_safety": 0.9998
+            "coherence_confidence": 0.9989098707834879,
+            "severity": "LOSS_OF_MOTIVE_POWER",
+            "severity_confidence": 0.8914153235299247,
+            "is_actionable_safety": 0.9986,
+            "cited_total": 15,
+            "cited_matched": 15,
+            "cited_match_rate": 1.0,
+            "control_total": 15,
+            "control_matched": 1,
+            "control_fp_rate": 0.0667,
+            "net_lift": 0.9333,
+            "mean_cited_prob": 0.9893,
+            "mean_control_prob": 0.0594,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C05168",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C05107",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C04834",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C05766",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C00354",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C08011",
+                "is_cited": false,
+                "match_prob": 0.8805,
+                "matched": true
+              },
+              {
+                "id": "C04585",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C04457",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C05075",
+                "is_cited": true,
+                "match_prob": 0.9987,
+                "matched": true
+              },
+              {
+                "id": "C05243",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C06859",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C04619",
+                "is_cited": true,
+                "match_prob": 0.9331,
+                "matched": true
+              },
+              {
+                "id": "C04223",
+                "is_cited": false,
+                "match_prob": 0.0009,
+                "matched": false
+              },
+              {
+                "id": "C04175",
+                "is_cited": true,
+                "match_prob": 0.9978,
+                "matched": true
+              },
+              {
+                "id": "C05900",
+                "is_cited": true,
+                "match_prob": 0.9263,
+                "matched": true
+              },
+              {
+                "id": "C01882",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C05562",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C00181",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C07950",
+                "is_cited": false,
+                "match_prob": 0.0015,
+                "matched": false
+              },
+              {
+                "id": "C05896",
+                "is_cited": true,
+                "match_prob": 0.9963,
+                "matched": true
+              },
+              {
+                "id": "C04712",
+                "is_cited": true,
+                "match_prob": 0.999,
+                "matched": true
+              },
+              {
+                "id": "C01929",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C04911",
+                "is_cited": true,
+                "match_prob": 0.9988,
+                "matched": true
+              },
+              {
+                "id": "C04601",
+                "is_cited": true,
+                "match_prob": 0.9965,
+                "matched": true
+              },
+              {
+                "id": "C04521",
+                "is_cited": true,
+                "match_prob": 0.9974,
+                "matched": true
+              },
+              {
+                "id": "C01342",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C04309",
+                "is_cited": true,
+                "match_prob": 0.9976,
+                "matched": true
+              },
+              {
+                "id": "C04977",
+                "is_cited": false,
+                "match_prob": 0.0027,
+                "matched": false
+              },
+              {
+                "id": "C01186",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C04657",
+                "is_cited": false,
+                "match_prob": 0.0009,
+                "matched": false
+              }
+            ]
           },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 7493,
-            "output_tokens": 0
-          }
-        },
-        {
-          "batch": 2,
-          "seed": 10045,
-          "control_ids": [
-            "C04533",
-            "C09988",
-            "C00311",
-            "C03865",
-            "C05951",
-            "C02222",
-            "C05358",
-            "C04168",
-            "C07269",
-            "C07228",
-            "C08335",
-            "C02396",
-            "C05573",
-            "C01314",
-            "C07251"
-          ],
-          "seconds": 0.421,
-          "metrics": {
-            "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9987967809041342,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9990975856781006,
-              "UNRELATED": 0.0007329052314162254,
-              "CRASH_OR_USER_ERROR": 0.0001007083264994435,
-              "COSMETIC_NUISANCE": 6.876100087538362e-05
-            },
-            "precision_raw_score": 3.1674116696231067,
-            "precision_norm": 0.7919,
-            "precision_confidence": 0.5964893493025253,
-            "severity": "FIRE_THERMAL",
-            "severity_confidence": 0.9990427834647042,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.9991624355316162,
-              "BRAKE_STEERING": 3.0562630854547024e-05,
-              "RESTRAINT_AIRBAG": 3.098001252510585e-05,
-              "LOSS_OF_MOTIVE_POWER": 0.0006261850357986987,
-              "DETACHMENT_ROAD_HAZARD": 3.7727000744780526e-05,
-              "UNINTENDED_MOVEMENT": 2.0399487766553648e-05,
-              "OTHER_SAFETY": 7.701395952608436e-05,
-              "NON_SAFETY": 1.4793294212722685e-05
-            },
-            "is_actionable_safety": 0.9998
-          },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
-          "usage": {
-            "input_tokens": 7760,
+            "input_tokens": 8057,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.808,
       "usage": {
-        "input_tokens": 15253,
+        "input_tokens": 8057,
         "output_tokens": 0
       }
     },
     {
-      "rank": 5,
-      "cluster": "High-pressure fuel pump failure causing loss of motive power",
-      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
-      "cited_count": 14,
+      "rank": 4,
+      "cluster": "EGR cooler cracking / coolant-to-intake failure with engine fire risk",
+      "mechanism_hypothesis": "Thermal fatigue cracks the EGR cooler; vaporized coolant enters the intake and can ignite with hydrocarbons or melt the intake manifold.",
+      "savant_severity_class": "FIRE_THERMAL",
+      "cited_count": 15,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "batches_run": 1,
+      "seconds": 0.468,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9965637524922689,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9974228143692017,
-          "UNRELATED": 0.0022624393459409475,
-          "CRASH_OR_USER_ERROR": 0.00017261288303416222,
-          "COSMETIC_NUISANCE": 0.00014207202184479684
-        },
-        "precision_raw_score": 3.286130606662482,
-        "precision_norm": 0.8215,
-        "precision_confidence": 0.5945417295054842,
-        "severity": "LOSS_OF_MOTIVE_POWER",
-        "severity_confidence": 0.9986952372959682,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.0005663311458192766,
-          "BRAKE_STEERING": 0.00018762236868496984,
-          "RESTRAINT_AIRBAG": 6.96675997460261e-05,
-          "LOSS_OF_MOTIVE_POWER": 0.9988583326339722,
-          "DETACHMENT_ROAD_HAZARD": 4.0191825974034145e-05,
-          "UNINTENDED_MOVEMENT": 7.855785224819556e-05,
-          "OTHER_SAFETY": 0.00013705568562727422,
-          "NON_SAFETY": 6.228487472981215e-05
-        },
-        "is_actionable_safety": 0.9998
+        "coherence_confidence": 0.9990687370300293,
+        "severity": "FIRE_THERMAL",
+        "severity_confidence": 0.9995018414088658,
+        "is_actionable_safety": 0.9999,
+        "cited_total": 15,
+        "cited_matched": 15,
+        "cited_match_rate": 1.0,
+        "control_total": 15,
+        "control_matched": 0,
+        "control_fp_rate": 0.0,
+        "net_lift": 1.0,
+        "mean_cited_prob": 0.9947,
+        "mean_control_prob": 0.0244,
+        "precision_norm": 1.0
       },
       "batches": [
         {
           "batch": 1,
           "seed": 46,
           "control_ids": [
-            "C01252",
-            "C06563",
+            "C01253",
+            "C06569",
             "C00655",
-            "C09658",
-            "C09630",
-            "C03746",
-            "C10411",
-            "C08464",
-            "C02491",
-            "C09578",
-            "C08830",
+            "C09659",
+            "C09631",
+            "C03760",
+            "C10412",
+            "C08465",
+            "C02492",
+            "C09579",
+            "C08831",
             "C00528",
             "C00498",
-            "C01130"
+            "C01130",
+            "C05260"
           ],
-          "seconds": 0.366,
+          "seconds": 0.468,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9965637524922689,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9974228143692017,
-              "UNRELATED": 0.0022624393459409475,
-              "CRASH_OR_USER_ERROR": 0.00017261288303416222,
-              "COSMETIC_NUISANCE": 0.00014207202184479684
-            },
-            "precision_raw_score": 3.286130606662482,
-            "precision_norm": 0.8215,
-            "precision_confidence": 0.5945417295054842,
-            "severity": "LOSS_OF_MOTIVE_POWER",
-            "severity_confidence": 0.9986952372959682,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.0005663311458192766,
-              "BRAKE_STEERING": 0.00018762236868496984,
-              "RESTRAINT_AIRBAG": 6.96675997460261e-05,
-              "LOSS_OF_MOTIVE_POWER": 0.9988583326339722,
-              "DETACHMENT_ROAD_HAZARD": 4.0191825974034145e-05,
-              "UNINTENDED_MOVEMENT": 7.855785224819556e-05,
-              "OTHER_SAFETY": 0.00013705568562727422,
-              "NON_SAFETY": 6.228487472981215e-05
-            },
-            "is_actionable_safety": 0.9998
+            "coherence_confidence": 0.9990687370300293,
+            "severity": "FIRE_THERMAL",
+            "severity_confidence": 0.9995018414088658,
+            "is_actionable_safety": 0.9999,
+            "cited_total": 15,
+            "cited_matched": 15,
+            "cited_match_rate": 1.0,
+            "control_total": 15,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 1.0,
+            "mean_cited_prob": 0.9947,
+            "mean_control_prob": 0.0244,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C08831",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C10412",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C02651",
+                "is_cited": true,
+                "match_prob": 0.9999,
+                "matched": true
+              },
+              {
+                "id": "C02545",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C02492",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C09631",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C05260",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C02751",
+                "is_cited": true,
+                "match_prob": 0.9963,
+                "matched": true
+              },
+              {
+                "id": "C09659",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C08465",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C03047",
+                "is_cited": true,
+                "match_prob": 0.9979,
+                "matched": true
+              },
+              {
+                "id": "C03342",
+                "is_cited": true,
+                "match_prob": 0.9999,
+                "matched": true
+              },
+              {
+                "id": "C00498",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C03353",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C02969",
+                "is_cited": true,
+                "match_prob": 0.9976,
+                "matched": true
+              },
+              {
+                "id": "C09579",
+                "is_cited": false,
+                "match_prob": 0.0053,
+                "matched": false
+              },
+              {
+                "id": "C03245",
+                "is_cited": true,
+                "match_prob": 0.9393,
+                "matched": true
+              },
+              {
+                "id": "C01253",
+                "is_cited": false,
+                "match_prob": 0.0014,
+                "matched": false
+              },
+              {
+                "id": "C03301",
+                "is_cited": true,
+                "match_prob": 0.9979,
+                "matched": true
+              },
+              {
+                "id": "C02504",
+                "is_cited": true,
+                "match_prob": 0.9989,
+                "matched": true
+              },
+              {
+                "id": "C03173",
+                "is_cited": true,
+                "match_prob": 0.9987,
+                "matched": true
+              },
+              {
+                "id": "C06569",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C03118",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C00655",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C02568",
+                "is_cited": true,
+                "match_prob": 0.9978,
+                "matched": true
+              },
+              {
+                "id": "C01174",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C01130",
+                "is_cited": false,
+                "match_prob": 0.3554,
+                "matched": false
+              },
+              {
+                "id": "C01896",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C00528",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C03760",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              }
+            ]
           },
           "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 5874,
+            "input_tokens": 10543,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.366,
       "usage": {
-        "input_tokens": 5874,
+        "input_tokens": 10543,
         "output_tokens": 0
       }
     },
     {
-      "rank": 6,
-      "cluster": "Crankshaft position tone-wheel delamination causing stall / no restart",
+      "rank": 5,
+      "cluster": "High-pressure fuel pump failure causing loss of motive power",
+      "mechanism_hypothesis": "High-pressure fuel pump mechanically fails and can send debris through the fuel system, leading to fuel starvation, stalling, and possible fire risk.",
       "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
-      "cited_count": 15,
+      "cited_count": 14,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "batches_run": 1,
+      "seconds": 0.405,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9962619145711263,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9971964359283447,
-          "UNRELATED": 0.002517032204195857,
-          "CRASH_OR_USER_ERROR": 0.0001364081253996119,
-          "COSMETIC_NUISANCE": 0.00015004105807747692
-        },
-        "precision_raw_score": 3.306770314928144,
-        "precision_norm": 0.8267,
-        "precision_confidence": 0.5978614980898176,
+        "coherence_confidence": 0.999243974685669,
         "severity": "LOSS_OF_MOTIVE_POWER",
-        "severity_confidence": 0.945720876966204,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.005597084295004606,
-          "BRAKE_STEERING": 0.03132924437522888,
-          "RESTRAINT_AIRBAG": 0.0012916912091895938,
-          "LOSS_OF_MOTIVE_POWER": 0.9525057673454285,
-          "DETACHMENT_ROAD_HAZARD": 0.002419444266706705,
-          "UNINTENDED_MOVEMENT": 0.0011556725949048996,
-          "OTHER_SAFETY": 0.004358770325779915,
-          "NON_SAFETY": 0.0013422922929748893
-        },
-        "is_actionable_safety": 0.9991
+        "severity_confidence": 0.9988596098763602,
+        "is_actionable_safety": 0.9999,
+        "cited_total": 14,
+        "cited_matched": 14,
+        "cited_match_rate": 1.0,
+        "control_total": 14,
+        "control_matched": 2,
+        "control_fp_rate": 0.1429,
+        "net_lift": 0.8571,
+        "mean_cited_prob": 0.9983,
+        "mean_control_prob": 0.0851,
+        "precision_norm": 1.0
       },
       "batches": [
         {
           "batch": 1,
           "seed": 47,
           "control_ids": [
-            "C05768",
+            "C05770",
             "C01025",
-            "C07055",
-            "C09080",
-            "C07440",
-            "C09362",
-            "C05631",
+            "C07062",
+            "C09085",
+            "C07447",
+            "C09366",
+            "C05632",
             "C04219",
-            "C08404",
-            "C06338",
-            "C06434",
-            "C10096",
+            "C08410",
+            "C06342",
+            "C06438",
+            "C10100",
             "C00671",
-            "C06864",
-            "C00388"
+            "C06870"
           ],
-          "seconds": 0.373,
+          "seconds": 0.405,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9962619145711263,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9971964359283447,
-              "UNRELATED": 0.002517032204195857,
-              "CRASH_OR_USER_ERROR": 0.0001364081253996119,
-              "COSMETIC_NUISANCE": 0.00015004105807747692
-            },
-            "precision_raw_score": 3.306770314928144,
-            "precision_norm": 0.8267,
-            "precision_confidence": 0.5978614980898176,
+            "coherence_confidence": 0.999243974685669,
             "severity": "LOSS_OF_MOTIVE_POWER",
-            "severity_confidence": 0.945720876966204,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.005597084295004606,
-              "BRAKE_STEERING": 0.03132924437522888,
-              "RESTRAINT_AIRBAG": 0.0012916912091895938,
-              "LOSS_OF_MOTIVE_POWER": 0.9525057673454285,
-              "DETACHMENT_ROAD_HAZARD": 0.002419444266706705,
-              "UNINTENDED_MOVEMENT": 0.0011556725949048996,
-              "OTHER_SAFETY": 0.004358770325779915,
-              "NON_SAFETY": 0.0013422922929748893
-            },
-            "is_actionable_safety": 0.9991
+            "severity_confidence": 0.9988596098763602,
+            "is_actionable_safety": 0.9999,
+            "cited_total": 14,
+            "cited_matched": 14,
+            "cited_match_rate": 1.0,
+            "control_total": 14,
+            "control_matched": 2,
+            "control_fp_rate": 0.1429,
+            "net_lift": 0.8571,
+            "mean_cited_prob": 0.9983,
+            "mean_control_prob": 0.0851,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C04308",
+                "is_cited": true,
+                "match_prob": 0.9999,
+                "matched": true
+              },
+              {
+                "id": "C06601",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C09366",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C05764",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C05011",
+                "is_cited": true,
+                "match_prob": 0.9954,
+                "matched": true
+              },
+              {
+                "id": "C06145",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C06706",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C06947",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C06870",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C05632",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C10100",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C08410",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C05883",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C05770",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C06342",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C07062",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C06257",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C07101",
+                "is_cited": true,
+                "match_prob": 0.9873,
+                "matched": true
+              },
+              {
+                "id": "C07447",
+                "is_cited": false,
+                "match_prob": 0.6555,
+                "matched": true
+              },
+              {
+                "id": "C06624",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C06438",
+                "is_cited": false,
+                "match_prob": 0.5279,
+                "matched": true
+              },
+              {
+                "id": "C09085",
+                "is_cited": false,
+                "match_prob": 0.0016,
+                "matched": false
+              },
+              {
+                "id": "C01025",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C06443",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C00671",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C05570",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C02382",
+                "is_cited": true,
+                "match_prob": 0.9979,
+                "matched": true
+              },
+              {
+                "id": "C04219",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              }
+            ]
           },
           "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 6523,
+            "input_tokens": 7223,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.373,
       "usage": {
-        "input_tokens": 6523,
+        "input_tokens": 7223,
         "output_tokens": 0
       }
     },
     {
-      "rank": 7,
-      "cluster": "eTorque MGU / generator failure with long backorder and vehicle immobilization",
+      "rank": 6,
+      "cluster": "Crankshaft position tone-wheel delamination causing stall / no restart",
+      "mechanism_hypothesis": "Magnetic material on the crankshaft tone wheel delaminates, the crank sensor loses signal, and the engine stalls or refuses to restart; the software remedy may not restore full function.",
       "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
-      "cited_count": 12,
+      "cited_count": 15,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "batches_run": 1,
+      "seconds": 0.425,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9974439938863119,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9980829954147339,
-          "UNRELATED": 0.0017371941357851028,
-          "CRASH_OR_USER_ERROR": 7.940929208416492e-05,
-          "COSMETIC_NUISANCE": 0.00010031222336692736
-        },
-        "precision_raw_score": 3.73745931009762,
-        "precision_norm": 0.9344,
-        "precision_confidence": 0.781215891901714,
+        "coherence_confidence": 0.9992565313975016,
         "severity": "LOSS_OF_MOTIVE_POWER",
-        "severity_confidence": 0.9976131575448173,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.0006770092877559364,
-          "BRAKE_STEERING": 0.00014077812375035137,
-          "RESTRAINT_AIRBAG": 8.32124351290986e-05,
-          "LOSS_OF_MOTIVE_POWER": 0.9979115128517151,
-          "DETACHMENT_ROAD_HAZARD": 0.00014154154632706195,
-          "UNINTENDED_MOVEMENT": 0.00018586400256026536,
-          "OTHER_SAFETY": 0.0007357143913395703,
-          "NON_SAFETY": 0.0001244289451278746
-        },
-        "is_actionable_safety": 0.9997
+        "severity_confidence": 0.9801310811723981,
+        "is_actionable_safety": 0.9994,
+        "cited_total": 15,
+        "cited_matched": 13,
+        "cited_match_rate": 0.8667,
+        "control_total": 15,
+        "control_matched": 1,
+        "control_fp_rate": 0.0667,
+        "net_lift": 0.8,
+        "mean_cited_prob": 0.8656,
+        "mean_control_prob": 0.0685,
+        "precision_norm": 0.8667
       },
       "batches": [
         {
           "batch": 1,
           "seed": 48,
           "control_ids": [
-            "C08986",
-            "C05169",
+            "C08991",
+            "C05171",
             "C02161",
-            "C09129",
-            "C08766",
-            "C04953",
-            "C08281",
+            "C09134",
+            "C08771",
+            "C04955",
+            "C08288",
             "C03158",
-            "C07143",
+            "C07148",
             "C02714",
             "C02534",
-            "C01762"
+            "C01762",
+            "C08087",
+            "C03612",
+            "C03573"
           ],
-          "seconds": 0.396,
+          "seconds": 0.425,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9974439938863119,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9980829954147339,
-              "UNRELATED": 0.0017371941357851028,
-              "CRASH_OR_USER_ERROR": 7.940929208416492e-05,
-              "COSMETIC_NUISANCE": 0.00010031222336692736
-            },
-            "precision_raw_score": 3.73745931009762,
-            "precision_norm": 0.9344,
-            "precision_confidence": 0.781215891901714,
+            "coherence_confidence": 0.9992565313975016,
             "severity": "LOSS_OF_MOTIVE_POWER",
-            "severity_confidence": 0.9976131575448173,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.0006770092877559364,
-              "BRAKE_STEERING": 0.00014077812375035137,
-              "RESTRAINT_AIRBAG": 8.32124351290986e-05,
-              "LOSS_OF_MOTIVE_POWER": 0.9979115128517151,
-              "DETACHMENT_ROAD_HAZARD": 0.00014154154632706195,
-              "UNINTENDED_MOVEMENT": 0.00018586400256026536,
-              "OTHER_SAFETY": 0.0007357143913395703,
-              "NON_SAFETY": 0.0001244289451278746
-            },
-            "is_actionable_safety": 0.9997
+            "severity_confidence": 0.9801310811723981,
+            "is_actionable_safety": 0.9994,
+            "cited_total": 15,
+            "cited_matched": 13,
+            "cited_match_rate": 0.8667,
+            "control_total": 15,
+            "control_matched": 1,
+            "control_fp_rate": 0.0667,
+            "net_lift": 0.8,
+            "mean_cited_prob": 0.8656,
+            "mean_control_prob": 0.0685,
+            "precision_norm": 0.8667,
+            "item_scores": [
+              {
+                "id": "C10249",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C04955",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C07581",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09144",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C10519",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C07148",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C08771",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C05855",
+                "is_cited": true,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C04440",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C10180",
+                "is_cited": true,
+                "match_prob": 0.9982,
+                "matched": true
+              },
+              {
+                "id": "C01762",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C08087",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C08411",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C10207",
+                "is_cited": true,
+                "match_prob": 0.9973,
+                "matched": true
+              },
+              {
+                "id": "C03158",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C09134",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C06807",
+                "is_cited": true,
+                "match_prob": 0.9982,
+                "matched": true
+              },
+              {
+                "id": "C03573",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C02534",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C08288",
+                "is_cited": false,
+                "match_prob": 0.0067,
+                "matched": false
+              },
+              {
+                "id": "C10442",
+                "is_cited": true,
+                "match_prob": 0.9952,
+                "matched": true
+              },
+              {
+                "id": "C05459",
+                "is_cited": true,
+                "match_prob": 0.0019,
+                "matched": false
+              },
+              {
+                "id": "C03651",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C07319",
+                "is_cited": true,
+                "match_prob": 0.9988,
+                "matched": true
+              },
+              {
+                "id": "C08991",
+                "is_cited": false,
+                "match_prob": 0.9989,
+                "matched": true
+              },
+              {
+                "id": "C06729",
+                "is_cited": true,
+                "match_prob": 0.9973,
+                "matched": true
+              },
+              {
+                "id": "C03612",
+                "is_cited": false,
+                "match_prob": 0.0032,
+                "matched": false
+              },
+              {
+                "id": "C02161",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C05171",
+                "is_cited": false,
+                "match_prob": 0.0118,
+                "matched": false
+              },
+              {
+                "id": "C02714",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              }
+            ]
           },
           "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 5253,
+            "input_tokens": 9255,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.396,
       "usage": {
-        "input_tokens": 5253,
+        "input_tokens": 9255,
         "output_tokens": 0
       }
     },
     {
-      "rank": 8,
-      "cluster": "Exhaust manifold bolt/crack leak allowing exhaust into engine bay and cabin",
-      "savant_severity_class": "OTHER_SAFETY",
-      "cited_count": 15,
-      "verdict": "WATCHLIST",
-      "second_batch_triggered": true,
+      "rank": 7,
+      "cluster": "eTorque MGU / generator failure with long backorder and vehicle immobilization",
+      "mechanism_hypothesis": "Motor-generator unit bearing or internal electrical failure stops charging and can shut down the vehicle; replacement units are scarce.",
+      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
+      "cited_count": 12,
+      "verdict": "CONFIRM_ALERT",
+      "batches_run": 1,
+      "seconds": 0.379,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.995521068572998,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9966408014297485,
-          "UNRELATED": 0.002480145310983062,
-          "CRASH_OR_USER_ERROR": 0.00036099652061238885,
-          "COSMETIC_NUISANCE": 0.0005180814769119024
-        },
-        "precision_raw_score": 3.441880260594189,
-        "precision_norm": 0.8605,
-        "precision_confidence": 0.534900295548141,
-        "severity": "OTHER_SAFETY",
-        "severity_confidence": 0.940629141671317,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.02157597430050373,
-          "BRAKE_STEERING": 0.0015924349427223206,
-          "RESTRAINT_AIRBAG": 0.0013605939457193017,
-          "LOSS_OF_MOTIVE_POWER": 0.006628531031310558,
-          "DETACHMENT_ROAD_HAZARD": 0.0028491478879004717,
-          "UNINTENDED_MOVEMENT": 0.0013707611942663789,
-          "OTHER_SAFETY": 0.9480504989624023,
-          "NON_SAFETY": 0.016572069376707077
-        },
-        "is_actionable_safety": 0.9964
+        "coherence_confidence": 0.9990822474161783,
+        "severity": "LOSS_OF_MOTIVE_POWER",
+        "severity_confidence": 0.9983673095703125,
+        "is_actionable_safety": 0.9996,
+        "cited_total": 12,
+        "cited_matched": 10,
+        "cited_match_rate": 0.8333,
+        "control_total": 12,
+        "control_matched": 0,
+        "control_fp_rate": 0.0,
+        "net_lift": 0.8333,
+        "mean_cited_prob": 0.8421,
+        "mean_control_prob": 0.0285,
+        "precision_norm": 0.8333
       },
       "batches": [
         {
           "batch": 1,
           "seed": 49,
           "control_ids": [
-            "C01097",
-            "C05657",
-            "C06786",
-            "C01819",
-            "C05316",
-            "C09098",
-            "C08392",
+            "C01096",
+            "C05642",
+            "C06771",
+            "C01811",
+            "C05301",
+            "C09087",
+            "C08378",
             "C00814",
             "C00735",
-            "C04536",
-            "C02540",
-            "C07467",
-            "C00744",
-            "C10345",
-            "C08963"
+            "C04521",
+            "C02529",
+            "C07453"
           ],
-          "seconds": 0.334,
+          "seconds": 0.379,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9975446859995524,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9981585144996643,
-              "UNRELATED": 0.0014520986005663872,
-              "CRASH_OR_USER_ERROR": 0.0001865356753114611,
-              "COSMETIC_NUISANCE": 0.0002027772570727393
-            },
-            "precision_raw_score": 3.5566257014870644,
-            "precision_norm": 0.8892,
-            "precision_confidence": 0.6305213581460217,
-            "severity": "OTHER_SAFETY",
-            "severity_confidence": 0.9253777095249721,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.024294639006257057,
-              "BRAKE_STEERING": 0.0014603011077269912,
-              "RESTRAINT_AIRBAG": 0.00192815822083503,
-              "LOSS_OF_MOTIVE_POWER": 0.015948288142681122,
-              "DETACHMENT_ROAD_HAZARD": 0.0028431699611246586,
-              "UNINTENDED_MOVEMENT": 0.0016338492278009653,
-              "OTHER_SAFETY": 0.9347054958343506,
-              "NON_SAFETY": 0.017186125740408897
-            },
-            "is_actionable_safety": 0.994
+            "coherence_confidence": 0.9990822474161783,
+            "severity": "LOSS_OF_MOTIVE_POWER",
+            "severity_confidence": 0.9983673095703125,
+            "is_actionable_safety": 0.9996,
+            "cited_total": 12,
+            "cited_matched": 10,
+            "cited_match_rate": 0.8333,
+            "control_total": 12,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 0.8333,
+            "mean_cited_prob": 0.8421,
+            "mean_control_prob": 0.0285,
+            "precision_norm": 0.8333,
+            "item_scores": [
+              {
+                "id": "C10392",
+                "is_cited": true,
+                "match_prob": 0.9999,
+                "matched": true
+              },
+              {
+                "id": "C06771",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C09137",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C05642",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C08378",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C01811",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C09710",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C09507",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C04521",
+                "is_cited": false,
+                "match_prob": 0.1781,
+                "matched": false
+              },
+              {
+                "id": "C09579",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C02529",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C08600",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C00814",
+                "is_cited": false,
+                "match_prob": 0.0012,
+                "matched": false
+              },
+              {
+                "id": "C08608",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C07118",
+                "is_cited": true,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C01096",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C10511",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C09945",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C09613",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C05301",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C09087",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C00735",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C08403",
+                "is_cited": true,
+                "match_prob": 0.1077,
+                "matched": false
+              },
+              {
+                "id": "C07453",
+                "is_cited": false,
+                "match_prob": 0.1575,
+                "matched": false
+              }
+            ]
           },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 5559,
-            "output_tokens": 0
-          }
-        },
-        {
-          "batch": 2,
-          "seed": 10049,
-          "control_ids": [
-            "C00113",
-            "C07383",
-            "C07313",
-            "C07343",
-            "C09618",
-            "C02625",
-            "C01245",
-            "C06214",
-            "C07140",
-            "C07039",
-            "C07070",
-            "C05683",
-            "C09665",
-            "C07086",
-            "C03924"
-          ],
-          "seconds": 0.373,
-          "metrics": {
-            "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.995521068572998,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9966408014297485,
-              "UNRELATED": 0.002480145310983062,
-              "CRASH_OR_USER_ERROR": 0.00036099652061238885,
-              "COSMETIC_NUISANCE": 0.0005180814769119024
-            },
-            "precision_raw_score": 3.441880260594189,
-            "precision_norm": 0.8605,
-            "precision_confidence": 0.534900295548141,
-            "severity": "OTHER_SAFETY",
-            "severity_confidence": 0.940629141671317,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.02157597430050373,
-              "BRAKE_STEERING": 0.0015924349427223206,
-              "RESTRAINT_AIRBAG": 0.0013605939457193017,
-              "LOSS_OF_MOTIVE_POWER": 0.006628531031310558,
-              "DETACHMENT_ROAD_HAZARD": 0.0028491478879004717,
-              "UNINTENDED_MOVEMENT": 0.0013707611942663789,
-              "OTHER_SAFETY": 0.9480504989624023,
-              "NON_SAFETY": 0.016572069376707077
-            },
-            "is_actionable_safety": 0.9964
-          },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
-          "usage": {
-            "input_tokens": 5261,
+            "input_tokens": 7143,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.707,
       "usage": {
-        "input_tokens": 10820,
+        "input_tokens": 7143,
         "output_tokens": 0
       }
     },
     {
-      "rank": 9,
-      "cluster": "Fuel-tank strap/frame corrosion allowing fuel tank to drop",
-      "savant_severity_class": "DETACHMENT_ROAD_HAZARD",
-      "cited_count": 14,
-      "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": false,
+      "rank": 8,
+      "cluster": "Exhaust manifold bolt/crack leak allowing exhaust into engine bay and cabin",
+      "mechanism_hypothesis": "Exhaust manifold warps or bolts shear; hot exhaust leaks into the engine compartment and can be drawn into the cabin through HVAC, with carbon-monoxide exposure risk.",
+      "savant_severity_class": "OTHER_SAFETY",
+      "cited_count": 15,
+      "verdict": "WATCHLIST",
+      "batches_run": 2,
+      "seconds": 0.827,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9962601661682129,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9971951246261597,
-          "UNRELATED": 0.0016579083167016506,
-          "CRASH_OR_USER_ERROR": 0.0009771425975486636,
-          "COSMETIC_NUISANCE": 0.00016972907178569585
-        },
-        "precision_raw_score": 3.3221122436225414,
-        "precision_norm": 0.8305,
-        "precision_confidence": 0.43509351617346204,
-        "severity": "DETACHMENT_ROAD_HAZARD",
-        "severity_confidence": 0.36225455147879465,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.2823181450366974,
-          "BRAKE_STEERING": 0.009130016900599003,
-          "RESTRAINT_AIRBAG": 0.007063744124025106,
-          "LOSS_OF_MOTIVE_POWER": 0.0244064349681139,
-          "DETACHMENT_ROAD_HAZARD": 0.4419727325439453,
-          "UNINTENDED_MOVEMENT": 0.009531527757644653,
-          "OTHER_SAFETY": 0.2013801783323288,
-          "NON_SAFETY": 0.024197202175855637
-        },
-        "is_actionable_safety": 0.9989
+        "coherence_confidence": 0.999577522277832,
+        "severity": "OTHER_SAFETY",
+        "severity_confidence": 0.9851739747183663,
+        "is_actionable_safety": 0.9987,
+        "cited_total": 15,
+        "cited_matched": 15,
+        "cited_match_rate": 1.0,
+        "control_total": 15,
+        "control_matched": 0,
+        "control_fp_rate": 0.0,
+        "net_lift": 1.0,
+        "mean_cited_prob": 0.9993,
+        "mean_control_prob": 0.0004,
+        "precision_norm": 1.0
       },
       "batches": [
         {
           "batch": 1,
           "seed": 50,
           "control_ids": [
-            "C08166",
-            "C04362",
-            "C05979",
-            "C10458",
-            "C03974",
-            "C07767",
-            "C05417",
-            "C01396",
-            "C08837",
-            "C05207",
-            "C03678",
-            "C09135",
-            "C01397",
-            "C02512"
+            "C08167",
+            "C04376",
+            "C05981",
+            "C10459",
+            "C03988",
+            "C07768",
+            "C05423",
+            "C01400",
+            "C08838",
+            "C05215",
+            "C03692",
+            "C09136",
+            "C01401",
+            "C02523",
+            "C05704"
           ],
-          "seconds": 0.365,
+          "seconds": 0.411,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9962601661682129,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9971951246261597,
-              "UNRELATED": 0.0016579083167016506,
-              "CRASH_OR_USER_ERROR": 0.0009771425975486636,
-              "COSMETIC_NUISANCE": 0.00016972907178569585
-            },
-            "precision_raw_score": 3.3221122436225414,
-            "precision_norm": 0.8305,
-            "precision_confidence": 0.43509351617346204,
-            "severity": "DETACHMENT_ROAD_HAZARD",
-            "severity_confidence": 0.36225455147879465,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.2823181450366974,
-              "BRAKE_STEERING": 0.009130016900599003,
-              "RESTRAINT_AIRBAG": 0.007063744124025106,
-              "LOSS_OF_MOTIVE_POWER": 0.0244064349681139,
-              "DETACHMENT_ROAD_HAZARD": 0.4419727325439453,
-              "UNINTENDED_MOVEMENT": 0.009531527757644653,
-              "OTHER_SAFETY": 0.2013801783323288,
-              "NON_SAFETY": 0.024197202175855637
-            },
-            "is_actionable_safety": 0.9989
+            "coherence_confidence": 0.9990795453389486,
+            "severity": "OTHER_SAFETY",
+            "severity_confidence": 0.9771346364702497,
+            "is_actionable_safety": 0.9976,
+            "cited_total": 15,
+            "cited_matched": 15,
+            "cited_match_rate": 1.0,
+            "control_total": 15,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 1.0,
+            "mean_cited_prob": 0.9992,
+            "mean_control_prob": 0.0007,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C04376",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C02268",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C03044",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C01874",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C01401",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C02842",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C05981",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C03692",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C08167",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C01140",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C05215",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C01446",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C01522",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C02523",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C00830",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C07768",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C01400",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C10459",
+                "is_cited": false,
+                "match_prob": 0.0012,
+                "matched": false
+              },
+              {
+                "id": "C08838",
+                "is_cited": false,
+                "match_prob": 0.002,
+                "matched": false
+              },
+              {
+                "id": "C02995",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C05423",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C03988",
+                "is_cited": false,
+                "match_prob": 0.0016,
+                "matched": false
+              },
+              {
+                "id": "C05704",
+                "is_cited": false,
+                "match_prob": 0.001,
+                "matched": false
+              },
+              {
+                "id": "C01212",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C01663",
+                "is_cited": true,
+                "match_prob": 0.9993,
+                "matched": true
+              },
+              {
+                "id": "C01726",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C02419",
+                "is_cited": true,
+                "match_prob": 0.9946,
+                "matched": true
+              },
+              {
+                "id": "C02541",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C01331",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C09136",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              }
+            ]
           },
-          "stopping_rule": "CONFIRM_ALERT",
+          "stopping_rule": "REQUEST_SECOND_BATCH",
           "usage": {
-            "input_tokens": 4705,
+            "input_tokens": 7549,
+            "output_tokens": 0
+          }
+        },
+        {
+          "batch": 2,
+          "seed": 10050,
+          "control_ids": [
+            "C03089",
+            "C05144",
+            "C09013",
+            "C06353",
+            "C02257",
+            "C01254",
+            "C06923",
+            "C02227",
+            "C05430",
+            "C03668",
+            "C08006",
+            "C08717",
+            "C02893",
+            "C00716",
+            "C02784"
+          ],
+          "seconds": 0.416,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.999577522277832,
+            "severity": "OTHER_SAFETY",
+            "severity_confidence": 0.9851739747183663,
+            "is_actionable_safety": 0.9987,
+            "cited_total": 15,
+            "cited_matched": 15,
+            "cited_match_rate": 1.0,
+            "control_total": 15,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 1.0,
+            "mean_cited_prob": 0.9993,
+            "mean_control_prob": 0.0004,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C00830",
+                "is_cited": true,
+                "match_prob": 0.9999,
+                "matched": true
+              },
+              {
+                "id": "C00716",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C02257",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C02995",
+                "is_cited": true,
+                "match_prob": 0.9998,
+                "matched": true
+              },
+              {
+                "id": "C06923",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C05144",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C06353",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C02842",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C05430",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C01140",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C01522",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C01446",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C03668",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C02541",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C02419",
+                "is_cited": true,
+                "match_prob": 0.9952,
+                "matched": true
+              },
+              {
+                "id": "C08006",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C09013",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C01212",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C02893",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C01726",
+                "is_cited": true,
+                "match_prob": 0.9997,
+                "matched": true
+              },
+              {
+                "id": "C03089",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C03044",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C08717",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C01663",
+                "is_cited": true,
+                "match_prob": 0.9993,
+                "matched": true
+              },
+              {
+                "id": "C02268",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C01874",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C01254",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C01331",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C02784",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C02227",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              }
+            ]
+          },
+          "stopping_rule": "WATCHLIST",
+          "usage": {
+            "input_tokens": 8474,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.365,
       "usage": {
-        "input_tokens": 4705,
+        "input_tokens": 16023,
         "output_tokens": 0
       }
     },
     {
-      "rank": 10,
-      "cluster": "Rear window/backlite frame crack and water intrusion damaging RF hub/electrical systems",
-      "savant_severity_class": "OTHER_SAFETY",
-      "cited_count": 15,
+      "rank": 9,
+      "cluster": "Fuel-tank strap/frame corrosion allowing fuel tank to drop",
+      "mechanism_hypothesis": "The frame-mounted T-slot bracket for the front fuel-tank strap corrodes through; the tank drops and can contact the driveshaft or road.",
+      "savant_severity_class": "DETACHMENT_ROAD_HAZARD",
+      "cited_count": 14,
       "verdict": "CONFIRM_ALERT",
-      "second_batch_triggered": true,
+      "batches_run": 1,
+      "seconds": 0.368,
       "final_metrics": {
         "coherence": "SYSTEMIC_MECHANISM",
-        "coherence_confidence": 0.9812387625376383,
-        "coherence_probabilities": {
-          "SYSTEMIC_MECHANISM": 0.9859290719032288,
-          "UNRELATED": 0.007816973142325878,
-          "CRASH_OR_USER_ERROR": 0.0008085430599749088,
-          "COSMETIC_NUISANCE": 0.005445430055260658
-        },
-        "precision_raw_score": 3.0560779236257076,
-        "precision_norm": 0.764,
-        "precision_confidence": 0.6451849606819451,
-        "severity": "RESTRAINT_AIRBAG",
-        "severity_confidence": 0.23567676544189453,
-        "severity_probabilities": {
-          "FIRE_THERMAL": 0.16464491188526154,
-          "BRAKE_STEERING": 0.037852942943573,
-          "RESTRAINT_AIRBAG": 0.3312171697616577,
-          "LOSS_OF_MOTIVE_POWER": 0.1612967848777771,
-          "DETACHMENT_ROAD_HAZARD": 0.01588813215494156,
-          "UNINTENDED_MOVEMENT": 0.016497520729899406,
-          "OTHER_SAFETY": 0.137556254863739,
-          "NON_SAFETY": 0.13504628837108612
-        },
-        "is_actionable_safety": 0.811
+        "coherence_confidence": 0.999410072962443,
+        "severity": "DETACHMENT_ROAD_HAZARD",
+        "severity_confidence": 0.3531232901981899,
+        "is_actionable_safety": 0.9994,
+        "cited_total": 14,
+        "cited_matched": 14,
+        "cited_match_rate": 1.0,
+        "control_total": 14,
+        "control_matched": 0,
+        "control_fp_rate": 0.0,
+        "net_lift": 1.0,
+        "mean_cited_prob": 0.9986,
+        "mean_control_prob": 0.0014,
+        "precision_norm": 1.0
       },
       "batches": [
         {
           "batch": 1,
           "seed": 51,
           "control_ids": [
-            "C04005",
-            "C08244",
+            "C03991",
+            "C08243",
+            "C09063",
+            "C02654",
+            "C04033",
+            "C03793",
             "C09064",
-            "C02663",
-            "C04047",
-            "C03807",
-            "C09065",
-            "C04207",
-            "C06526",
-            "C08999",
-            "C07611",
-            "C08996",
-            "C08593",
-            "C10320",
-            "C05626"
+            "C04193",
+            "C06525",
+            "C08998",
+            "C07610",
+            "C08995",
+            "C08592",
+            "C10319"
           ],
-          "seconds": 0.375,
+          "seconds": 0.368,
           "metrics": {
             "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9913280804951986,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9934960603713989,
-              "UNRELATED": 0.004489690065383911,
-              "CRASH_OR_USER_ERROR": 0.00032781035406515,
-              "COSMETIC_NUISANCE": 0.0016863903729245067
-            },
-            "precision_raw_score": 3.1311296899802983,
-            "precision_norm": 0.7828,
-            "precision_confidence": 0.5941408269573003,
-            "severity": "RESTRAINT_AIRBAG",
-            "severity_confidence": 0.22105377061026438,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.18260276317596436,
-              "BRAKE_STEERING": 0.016721690073609352,
-              "RESTRAINT_AIRBAG": 0.3184220492839813,
-              "LOSS_OF_MOTIVE_POWER": 0.2227417528629303,
-              "DETACHMENT_ROAD_HAZARD": 0.01177365891635418,
-              "UNINTENDED_MOVEMENT": 0.019178105518221855,
-              "OTHER_SAFETY": 0.14708001911640167,
-              "NON_SAFETY": 0.08147993683815002
-            },
-            "is_actionable_safety": 0.949
+            "coherence_confidence": 0.999410072962443,
+            "severity": "DETACHMENT_ROAD_HAZARD",
+            "severity_confidence": 0.3531232901981899,
+            "is_actionable_safety": 0.9994,
+            "cited_total": 14,
+            "cited_matched": 14,
+            "cited_match_rate": 1.0,
+            "control_total": 14,
+            "control_matched": 0,
+            "control_fp_rate": 0.0,
+            "net_lift": 1.0,
+            "mean_cited_prob": 0.9986,
+            "mean_control_prob": 0.0014,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C08995",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C03793",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C06128",
+                "is_cited": true,
+                "match_prob": 0.9927,
+                "matched": true
+              },
+              {
+                "id": "C08592",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C08243",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C09063",
+                "is_cited": false,
+                "match_prob": 0.0007,
+                "matched": false
+              },
+              {
+                "id": "C04915",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C03991",
+                "is_cited": false,
+                "match_prob": 0.0024,
+                "matched": false
+              },
+              {
+                "id": "C07610",
+                "is_cited": false,
+                "match_prob": 0.0015,
+                "matched": false
+              },
+              {
+                "id": "C04858",
+                "is_cited": true,
+                "match_prob": 0.9993,
+                "matched": true
+              },
+              {
+                "id": "C05421",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C04876",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C04515",
+                "is_cited": true,
+                "match_prob": 0.999,
+                "matched": true
+              },
+              {
+                "id": "C10319",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C05231",
+                "is_cited": true,
+                "match_prob": 0.9996,
+                "matched": true
+              },
+              {
+                "id": "C04436",
+                "is_cited": true,
+                "match_prob": 0.9988,
+                "matched": true
+              },
+              {
+                "id": "C06525",
+                "is_cited": false,
+                "match_prob": 0.0013,
+                "matched": false
+              },
+              {
+                "id": "C02654",
+                "is_cited": false,
+                "match_prob": 0.0025,
+                "matched": false
+              },
+              {
+                "id": "C09064",
+                "is_cited": false,
+                "match_prob": 0.0017,
+                "matched": false
+              },
+              {
+                "id": "C04534",
+                "is_cited": true,
+                "match_prob": 0.9992,
+                "matched": true
+              },
+              {
+                "id": "C03304",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C08998",
+                "is_cited": false,
+                "match_prob": 0.0017,
+                "matched": false
+              },
+              {
+                "id": "C05292",
+                "is_cited": true,
+                "match_prob": 0.9987,
+                "matched": true
+              },
+              {
+                "id": "C05850",
+                "is_cited": true,
+                "match_prob": 0.9986,
+                "matched": true
+              },
+              {
+                "id": "C05686",
+                "is_cited": true,
+                "match_prob": 0.9984,
+                "matched": true
+              },
+              {
+                "id": "C04193",
+                "is_cited": false,
+                "match_prob": 0.0038,
+                "matched": false
+              },
+              {
+                "id": "C04033",
+                "is_cited": false,
+                "match_prob": 0.0022,
+                "matched": false
+              },
+              {
+                "id": "C05541",
+                "is_cited": true,
+                "match_prob": 0.9985,
+                "matched": true
+              }
+            ]
           },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "stopping_rule": "CONFIRM_ALERT",
           "usage": {
-            "input_tokens": 4824,
-            "output_tokens": 0
-          }
-        },
-        {
-          "batch": 2,
-          "seed": 10051,
-          "control_ids": [
-            "C05949",
-            "C10277",
-            "C07388",
-            "C05097",
-            "C07997",
-            "C08935",
-            "C06866",
-            "C04027",
-            "C08359",
-            "C00341",
-            "C06176",
-            "C06658",
-            "C02178",
-            "C10085",
-            "C04372"
-          ],
-          "seconds": 0.334,
-          "metrics": {
-            "coherence": "SYSTEMIC_MECHANISM",
-            "coherence_confidence": 0.9812387625376383,
-            "coherence_probabilities": {
-              "SYSTEMIC_MECHANISM": 0.9859290719032288,
-              "UNRELATED": 0.007816973142325878,
-              "CRASH_OR_USER_ERROR": 0.0008085430599749088,
-              "COSMETIC_NUISANCE": 0.005445430055260658
-            },
-            "precision_raw_score": 3.0560779236257076,
-            "precision_norm": 0.764,
-            "precision_confidence": 0.6451849606819451,
-            "severity": "RESTRAINT_AIRBAG",
-            "severity_confidence": 0.23567676544189453,
-            "severity_probabilities": {
-              "FIRE_THERMAL": 0.16464491188526154,
-              "BRAKE_STEERING": 0.037852942943573,
-              "RESTRAINT_AIRBAG": 0.3312171697616577,
-              "LOSS_OF_MOTIVE_POWER": 0.1612967848777771,
-              "DETACHMENT_ROAD_HAZARD": 0.01588813215494156,
-              "UNINTENDED_MOVEMENT": 0.016497520729899406,
-              "OTHER_SAFETY": 0.137556254863739,
-              "NON_SAFETY": 0.13504628837108612
-            },
-            "is_actionable_safety": 0.811
-          },
-          "stopping_rule": "REQUEST_SECOND_BATCH",
-          "usage": {
-            "input_tokens": 5892,
+            "input_tokens": 6371,
             "output_tokens": 0
           }
         }
       ],
-      "seconds": 0.708,
       "usage": {
-        "input_tokens": 10716,
+        "input_tokens": 6371,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 10,
+      "cluster": "Rear window/backlite frame crack and water intrusion damaging RF hub/electrical systems",
+      "mechanism_hypothesis": "The plastic rear-window frame cracks, rain enters the cab, and water reaches the RF hub or other electronics, causing no-start, shutdown, mold, and airbag-area concerns.",
+      "savant_severity_class": "OTHER_SAFETY",
+      "cited_count": 15,
+      "verdict": "CONFIRM_ALERT",
+      "batches_run": 1,
+      "seconds": 0.38,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.9968862533569336,
+        "severity": "RESTRAINT_AIRBAG",
+        "severity_confidence": 0.5164155960083008,
+        "is_actionable_safety": 0.8459,
+        "cited_total": 15,
+        "cited_matched": 15,
+        "cited_match_rate": 1.0,
+        "control_total": 15,
+        "control_matched": 1,
+        "control_fp_rate": 0.0667,
+        "net_lift": 0.9333,
+        "mean_cited_prob": 0.9872,
+        "mean_control_prob": 0.0622,
+        "precision_norm": 1.0
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 52,
+          "control_ids": [
+            "C04412",
+            "C00898",
+            "C08414",
+            "C07943",
+            "C06094",
+            "C06681",
+            "C00559",
+            "C02308",
+            "C02617",
+            "C06782",
+            "C03010",
+            "C05686",
+            "C07217",
+            "C10350",
+            "C00019"
+          ],
+          "seconds": 0.38,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9968862533569336,
+            "severity": "RESTRAINT_AIRBAG",
+            "severity_confidence": 0.5164155960083008,
+            "is_actionable_safety": 0.8459,
+            "cited_total": 15,
+            "cited_matched": 15,
+            "cited_match_rate": 1.0,
+            "control_total": 15,
+            "control_matched": 1,
+            "control_fp_rate": 0.0667,
+            "net_lift": 0.9333,
+            "mean_cited_prob": 0.9872,
+            "mean_control_prob": 0.0622,
+            "precision_norm": 1.0,
+            "item_scores": [
+              {
+                "id": "C07943",
+                "is_cited": false,
+                "match_prob": 0.0001,
+                "matched": false
+              },
+              {
+                "id": "C07217",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C02617",
+                "is_cited": false,
+                "match_prob": 0.0002,
+                "matched": false
+              },
+              {
+                "id": "C00832",
+                "is_cited": true,
+                "match_prob": 0.9943,
+                "matched": true
+              },
+              {
+                "id": "C06094",
+                "is_cited": false,
+                "match_prob": 0.9265,
+                "matched": true
+              },
+              {
+                "id": "C03519",
+                "is_cited": true,
+                "match_prob": 0.9995,
+                "matched": true
+              },
+              {
+                "id": "C01098",
+                "is_cited": true,
+                "match_prob": 0.9848,
+                "matched": true
+              },
+              {
+                "id": "C00559",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C03516",
+                "is_cited": true,
+                "match_prob": 0.999,
+                "matched": true
+              },
+              {
+                "id": "C05686",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C01276",
+                "is_cited": true,
+                "match_prob": 0.8493,
+                "matched": true
+              },
+              {
+                "id": "C03512",
+                "is_cited": true,
+                "match_prob": 0.9957,
+                "matched": true
+              },
+              {
+                "id": "C03010",
+                "is_cited": false,
+                "match_prob": 0.0003,
+                "matched": false
+              },
+              {
+                "id": "C00898",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C00019",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C03542",
+                "is_cited": true,
+                "match_prob": 0.9994,
+                "matched": true
+              },
+              {
+                "id": "C10350",
+                "is_cited": false,
+                "match_prob": 0.0006,
+                "matched": false
+              },
+              {
+                "id": "C06681",
+                "is_cited": false,
+                "match_prob": 0.0011,
+                "matched": false
+              },
+              {
+                "id": "C01702",
+                "is_cited": true,
+                "match_prob": 0.9982,
+                "matched": true
+              },
+              {
+                "id": "C06782",
+                "is_cited": false,
+                "match_prob": 0.0004,
+                "matched": false
+              },
+              {
+                "id": "C04412",
+                "is_cited": false,
+                "match_prob": 0.0005,
+                "matched": false
+              },
+              {
+                "id": "C02308",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C01123",
+                "is_cited": true,
+                "match_prob": 0.9993,
+                "matched": true
+              },
+              {
+                "id": "C00723",
+                "is_cited": true,
+                "match_prob": 0.9991,
+                "matched": true
+              },
+              {
+                "id": "C01550",
+                "is_cited": true,
+                "match_prob": 0.997,
+                "matched": true
+              },
+              {
+                "id": "C00443",
+                "is_cited": true,
+                "match_prob": 0.9978,
+                "matched": true
+              },
+              {
+                "id": "C03544",
+                "is_cited": true,
+                "match_prob": 0.9989,
+                "matched": true
+              },
+              {
+                "id": "C03525",
+                "is_cited": true,
+                "match_prob": 0.9983,
+                "matched": true
+              },
+              {
+                "id": "C08414",
+                "is_cited": false,
+                "match_prob": 0.0008,
+                "matched": false
+              },
+              {
+                "id": "C00671",
+                "is_cited": true,
+                "match_prob": 0.9977,
+                "matched": true
+              }
+            ]
+          },
+          "stopping_rule": "CONFIRM_ALERT",
+          "usage": {
+            "input_tokens": 8123,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 8123,
         "output_tokens": 0
       }
     }

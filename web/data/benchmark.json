@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T19:04:21Z",
+  "generated_at": "2026-12-17T19:18:52Z",
   "cases": [
     {
       "campaign": "25V092000",
@@ -40,14 +40,9 @@
       },
       "snap_run": {
         "model": "subq-snap-1.3",
-        "total_seconds": 8.23,
-        "input_tokens": 92869,
-        "summary": {
-          "total_clusters": 10,
-          "CONFIRM_ALERT": 8,
-          "WATCHLIST": 2,
-          "REJECT_NOISE": 0
-        }
+        "total_seconds": 5.54,
+        "input_tokens": 96801,
+        "summary": {}
       },
       "savant": {
         "total_signals": 10,
@@ -235,15 +230,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9979,
-              "precision_norm": 0.8369,
-              "precision_raw_score": 3.3478,
+              "coherence_confidence": 0.9996,
+              "cited_matched": 13,
+              "cited_total": 13,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 13,
+              "control_fp_rate": 0.0769,
+              "net_lift": 0.9231,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9985,
-              "is_actionable_safety": 0.9993,
-              "seconds": 0.57
+              "severity_confidence": 0.9987,
+              "is_actionable_safety": 0.9995,
+              "seconds": 0.945
             }
           },
           {
@@ -394,15 +396,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9967,
-              "precision_norm": 0.77,
-              "precision_raw_score": 3.0798,
+              "coherence_confidence": 0.9987,
+              "cited_matched": 11,
+              "cited_total": 12,
+              "cited_match_rate": 0.9167,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9167,
+              "precision_norm": 0.9167,
               "severity": "DETACHMENT_ROAD_HAZARD",
-              "severity_confidence": 0.7509,
-              "is_actionable_safety": 0.9988,
-              "seconds": 1.01
+              "severity_confidence": 0.8092,
+              "is_actionable_safety": 0.9994,
+              "seconds": 0.395
             }
           },
           {
@@ -552,16 +561,23 @@
               }
             ],
             "snap": {
-              "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "verdict": "WATCHLIST",
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9986,
-              "precision_norm": 0.9065,
-              "precision_raw_score": 3.6259,
+              "coherence_confidence": 0.9996,
+              "cited_matched": 12,
+              "cited_total": 12,
+              "cited_match_rate": 1.0,
+              "control_matched": 6,
+              "control_total": 12,
+              "control_fp_rate": 0.5416,
+              "net_lift": 0.4584,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.3068,
-              "is_actionable_safety": 0.9878,
-              "seconds": 0.614
+              "severity_confidence": 0.3632,
+              "is_actionable_safety": 0.9932,
+              "seconds": 0.752
             }
           },
           {
@@ -734,15 +750,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.998,
-              "precision_norm": 0.8438,
-              "precision_raw_score": 3.3751,
+              "coherence_confidence": 0.9977,
+              "cited_matched": 13,
+              "cited_total": 14,
+              "cited_match_rate": 0.9286,
+              "control_matched": 1,
+              "control_total": 14,
+              "control_fp_rate": 0.0714,
+              "net_lift": 0.8571,
+              "precision_norm": 0.9286,
               "severity": "UNINTENDED_MOVEMENT",
-              "severity_confidence": 0.9696,
-              "is_actionable_safety": 0.9994,
-              "seconds": 1.195
+              "severity_confidence": 0.8679,
+              "is_actionable_safety": 0.9993,
+              "seconds": 0.434
             }
           },
           {
@@ -904,15 +927,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9941,
-              "precision_norm": 0.7621,
-              "precision_raw_score": 3.0484,
+              "coherence_confidence": 0.9991,
+              "cited_matched": 13,
+              "cited_total": 13,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 13,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9045,
-              "is_actionable_safety": 0.9989,
-              "seconds": 1.212
+              "severity_confidence": 0.9288,
+              "is_actionable_safety": 0.999,
+              "seconds": 0.433
             }
           },
           {
@@ -1062,16 +1092,23 @@
               }
             ],
             "snap": {
-              "verdict": "WATCHLIST",
-              "second_batch_triggered": true,
+              "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9544,
-              "precision_norm": 0.6005,
-              "precision_raw_score": 2.402,
+              "coherence_confidence": 0.9535,
+              "cited_matched": 10,
+              "cited_total": 12,
+              "cited_match_rate": 0.8333,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.8333,
+              "precision_norm": 0.8333,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9311,
-              "is_actionable_safety": 0.9914,
-              "seconds": 0.728
+              "severity_confidence": 0.9027,
+              "is_actionable_safety": 0.9876,
+              "seconds": 0.394
             }
           },
           {
@@ -1222,15 +1259,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.7426,
-              "precision_norm": 0.6638,
-              "precision_raw_score": 2.6553,
+              "coherence_confidence": 0.9881,
+              "cited_matched": 12,
+              "cited_total": 12,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.9954,
-              "is_actionable_safety": 0.9912,
-              "seconds": 0.678
+              "severity_confidence": 0.9995,
+              "is_actionable_safety": 0.9995,
+              "seconds": 0.363
             }
           },
           {
@@ -1392,15 +1436,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9919,
-              "precision_norm": 0.7966,
-              "precision_raw_score": 3.1865,
+              "coherence_confidence": 0.9947,
+              "cited_matched": 13,
+              "cited_total": 13,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 13,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "FIRE_THERMAL",
               "severity_confidence": 0.9997,
-              "is_actionable_safety": 0.9996,
-              "seconds": 0.906
+              "is_actionable_safety": 0.9998,
+              "seconds": 0.385
             }
           },
           {
@@ -1495,16 +1546,23 @@
               }
             ],
             "snap": {
-              "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "verdict": "WATCHLIST",
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.994,
-              "precision_norm": 0.8582,
-              "precision_raw_score": 3.4328,
-              "severity": "DETACHMENT_ROAD_HAZARD",
-              "severity_confidence": 0.555,
-              "is_actionable_safety": 0.9993,
-              "seconds": 0.383
+              "coherence_confidence": 0.9988,
+              "cited_matched": 7,
+              "cited_total": 7,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 7,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
+              "severity": "OTHER_SAFETY",
+              "severity_confidence": 0.5773,
+              "is_actionable_safety": 0.9992,
+              "seconds": 0.672
             }
           },
           {
@@ -1655,15 +1713,22 @@
             ],
             "snap": {
               "verdict": "WATCHLIST",
+              "batches_run": 2,
               "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9975,
-              "precision_norm": 0.8025,
-              "precision_raw_score": 3.2102,
+              "coherence_confidence": 0.9992,
+              "cited_matched": 12,
+              "cited_total": 12,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "OTHER_SAFETY",
-              "severity_confidence": 0.9507,
-              "is_actionable_safety": 0.9964,
-              "seconds": 0.906
+              "severity_confidence": 0.973,
+              "is_actionable_safety": 0.9996,
+              "seconds": 0.738
             }
           }
         ]
@@ -7792,14 +7857,9 @@
       },
       "snap_run": {
         "model": "subq-snap-1.3",
-        "total_seconds": 6.67,
-        "input_tokens": 89671,
-        "summary": {
-          "total_clusters": 10,
-          "CONFIRM_ALERT": 10,
-          "WATCHLIST": 0,
-          "REJECT_NOISE": 0
-        }
+        "total_seconds": 4.19,
+        "input_tokens": 82818,
+        "summary": {}
       },
       "savant": {
         "total_signals": 10,
@@ -7997,15 +8057,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.997,
-              "precision_norm": 0.9149,
-              "precision_raw_score": 3.6598,
+              "coherence_confidence": 0.999,
+              "cited_matched": 14,
+              "cited_total": 14,
+              "cited_match_rate": 1.0,
+              "control_matched": 1,
+              "control_total": 14,
+              "control_fp_rate": 0.0714,
+              "net_lift": 0.9286,
+              "precision_norm": 1.0,
               "severity": "UNINTENDED_MOVEMENT",
-              "severity_confidence": 0.9996,
-              "is_actionable_safety": 0.9998,
-              "seconds": 0.585
+              "severity_confidence": 0.9997,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.474
             }
           },
           {
@@ -8189,15 +8256,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9978,
-              "precision_norm": 0.8981,
-              "precision_raw_score": 3.5925,
+              "coherence_confidence": 0.9997,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "FIRE_THERMAL",
-              "severity_confidence": 0.9979,
-              "is_actionable_safety": 0.9997,
-              "seconds": 1.918
+              "severity_confidence": 0.9994,
+              "is_actionable_safety": 0.9998,
+              "seconds": 0.421
             }
           },
           {
@@ -8381,15 +8455,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9961,
-              "precision_norm": 0.7232,
-              "precision_raw_score": 2.8927,
+              "coherence_confidence": 0.9996,
+              "cited_matched": 14,
+              "cited_total": 15,
+              "cited_match_rate": 0.9333,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9333,
+              "precision_norm": 0.9333,
               "severity": "FIRE_THERMAL",
-              "severity_confidence": 0.955,
-              "is_actionable_safety": 0.9991,
-              "seconds": 0.691
+              "severity_confidence": 0.981,
+              "is_actionable_safety": 0.9997,
+              "seconds": 0.409
             }
           },
           {
@@ -8573,15 +8654,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9975,
-              "precision_norm": 0.833,
-              "precision_raw_score": 3.3319,
+              "coherence_confidence": 0.9989,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9972,
-              "is_actionable_safety": 0.9989,
-              "seconds": 0.361
+              "severity_confidence": 0.9954,
+              "is_actionable_safety": 0.9985,
+              "seconds": 0.412
             }
           },
           {
@@ -8765,15 +8853,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9948,
-              "precision_norm": 0.7379,
-              "precision_raw_score": 2.9517,
+              "coherence_confidence": 0.9981,
+              "cited_matched": 14,
+              "cited_total": 15,
+              "cited_match_rate": 0.9333,
+              "control_matched": 2,
+              "control_total": 15,
+              "control_fp_rate": 0.1333,
+              "net_lift": 0.8,
+              "precision_norm": 0.9333,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.8724,
-              "is_actionable_safety": 0.9951,
-              "seconds": 0.741
+              "severity_confidence": 0.9409,
+              "is_actionable_safety": 0.9938,
+              "seconds": 0.411
             }
           },
           {
@@ -8957,15 +9052,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9985,
-              "precision_norm": 0.843,
-              "precision_raw_score": 3.372,
+              "coherence_confidence": 0.9984,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 2,
+              "control_total": 15,
+              "control_fp_rate": 0.1333,
+              "net_lift": 0.8667,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.6034,
-              "is_actionable_safety": 0.9987,
-              "seconds": 0.707
+              "severity_confidence": 0.4629,
+              "is_actionable_safety": 0.995,
+              "seconds": 0.399
             }
           },
           {
@@ -9149,15 +9251,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
               "coherence_confidence": 0.9968,
-              "precision_norm": 0.8445,
-              "precision_raw_score": 3.3779,
+              "cited_matched": 14,
+              "cited_total": 15,
+              "cited_match_rate": 0.9333,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9333,
+              "precision_norm": 0.9333,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9882,
-              "is_actionable_safety": 0.9976,
-              "seconds": 0.358
+              "severity_confidence": 0.9876,
+              "is_actionable_safety": 0.9955,
+              "seconds": 0.427
             }
           },
           {
@@ -9341,15 +9450,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.998,
-              "precision_norm": 0.8467,
-              "precision_raw_score": 3.3867,
+              "coherence_confidence": 0.9995,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.6735,
-              "is_actionable_safety": 0.9975,
-              "seconds": 0.333
+              "severity_confidence": 0.6583,
+              "is_actionable_safety": 0.998,
+              "seconds": 0.423
             }
           },
           {
@@ -9533,15 +9649,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9981,
-              "precision_norm": 0.9016,
-              "precision_raw_score": 3.6065,
+              "coherence_confidence": 0.9996,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 1,
+              "control_total": 15,
+              "control_fp_rate": 0.0667,
+              "net_lift": 0.9333,
+              "precision_norm": 1.0,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.9997,
-              "is_actionable_safety": 0.9997,
-              "seconds": 0.409
+              "severity_confidence": 0.9996,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.39
             }
           },
           {
@@ -9725,15 +9848,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9973,
-              "precision_norm": 0.8261,
-              "precision_raw_score": 3.3043,
+              "coherence_confidence": 0.9994,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 2,
+              "control_total": 15,
+              "control_fp_rate": 0.1333,
+              "net_lift": 0.8667,
+              "precision_norm": 1.0,
               "severity": "DETACHMENT_ROAD_HAZARD",
-              "severity_confidence": 0.6798,
-              "is_actionable_safety": 0.9989,
-              "seconds": 0.482
+              "severity_confidence": 0.8235,
+              "is_actionable_safety": 0.9994,
+              "seconds": 0.393
             }
           }
         ]
@@ -13461,14 +13591,9 @@
       },
       "snap_run": {
         "model": "subq-snap-1.3",
-        "total_seconds": 4.86,
-        "input_tokens": 72266,
-        "summary": {
-          "total_clusters": 10,
-          "CONFIRM_ALERT": 8,
-          "WATCHLIST": 2,
-          "REJECT_NOISE": 0
-        }
+        "total_seconds": 4.23,
+        "input_tokens": 77758,
+        "summary": {}
       },
       "savant": {
         "total_signals": 10,
@@ -13665,15 +13790,22 @@
             ],
             "snap": {
               "verdict": "WATCHLIST",
+              "batches_run": 2,
               "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9926,
-              "precision_norm": 0.8313,
-              "precision_raw_score": 3.3253,
+              "coherence_confidence": 0.9994,
+              "cited_matched": 14,
+              "cited_total": 14,
+              "cited_match_rate": 1.0,
+              "control_matched": 1,
+              "control_total": 14,
+              "control_fp_rate": 0.0714,
+              "net_lift": 0.9286,
+              "precision_norm": 1.0,
               "severity": "OTHER_SAFETY",
-              "severity_confidence": 0.9434,
-              "is_actionable_safety": 0.9953,
-              "seconds": 0.806
+              "severity_confidence": 0.9868,
+              "is_actionable_safety": 0.9964,
+              "seconds": 0.79
             }
           },
           {
@@ -13857,15 +13989,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9924,
-              "precision_norm": 0.8466,
-              "precision_raw_score": 3.3864,
+              "coherence_confidence": 0.9995,
+              "cited_matched": 13,
+              "cited_total": 15,
+              "cited_match_rate": 0.8667,
+              "control_matched": 2,
+              "control_total": 15,
+              "control_fp_rate": 0.1333,
+              "net_lift": 0.7333,
+              "precision_norm": 0.8667,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9973,
-              "is_actionable_safety": 0.9982,
-              "seconds": 0.65
+              "severity_confidence": 0.9992,
+              "is_actionable_safety": 0.9989,
+              "seconds": 0.406
             }
           },
           {
@@ -13994,15 +14133,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9986,
-              "precision_norm": 0.9053,
-              "precision_raw_score": 3.6213,
+              "coherence_confidence": 0.9989,
+              "cited_matched": 10,
+              "cited_total": 10,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 10,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.7888,
-              "is_actionable_safety": 0.9987,
-              "seconds": 0.319
+              "severity_confidence": 0.7819,
+              "is_actionable_safety": 0.9978,
+              "seconds": 0.336
             }
           },
           {
@@ -14186,15 +14332,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9978,
-              "precision_norm": 0.8451,
-              "precision_raw_score": 3.3804,
+              "coherence_confidence": 0.9995,
+              "cited_matched": 14,
+              "cited_total": 15,
+              "cited_match_rate": 0.9333,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9333,
+              "precision_norm": 0.9333,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9651,
-              "is_actionable_safety": 0.999,
-              "seconds": 0.316
+              "severity_confidence": 0.9996,
+              "is_actionable_safety": 0.9998,
+              "seconds": 0.37
             }
           },
           {
@@ -14378,15 +14531,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9982,
-              "precision_norm": 0.8864,
-              "precision_raw_score": 3.5458,
+              "coherence_confidence": 0.9995,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.5278,
-              "is_actionable_safety": 0.9924,
-              "seconds": 0.303
+              "severity_confidence": 0.4373,
+              "is_actionable_safety": 0.9987,
+              "seconds": 0.373
             }
           },
           {
@@ -14569,16 +14729,23 @@
               }
             ],
             "snap": {
-              "verdict": "WATCHLIST",
-              "second_batch_triggered": true,
+              "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9961,
-              "precision_norm": 0.8075,
-              "precision_raw_score": 3.2299,
-              "severity": "OTHER_SAFETY",
-              "severity_confidence": 0.4812,
-              "is_actionable_safety": 0.998,
-              "seconds": 0.676
+              "coherence_confidence": 0.9994,
+              "cited_matched": 13,
+              "cited_total": 15,
+              "cited_match_rate": 0.8667,
+              "control_matched": 2,
+              "control_total": 15,
+              "control_fp_rate": 0.1333,
+              "net_lift": 0.7333,
+              "precision_norm": 0.8667,
+              "severity": "DETACHMENT_ROAD_HAZARD",
+              "severity_confidence": 0.652,
+              "is_actionable_safety": 0.9995,
+              "seconds": 0.386
             }
           },
           {
@@ -14762,15 +14929,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.996,
-              "precision_norm": 0.8097,
-              "precision_raw_score": 3.2387,
+              "coherence_confidence": 0.9991,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.4729,
-              "is_actionable_safety": 0.9953,
-              "seconds": 0.3
+              "severity_confidence": 0.5176,
+              "is_actionable_safety": 0.9929,
+              "seconds": 0.38
             }
           },
           {
@@ -14921,15 +15095,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9953,
-              "precision_norm": 0.7785,
-              "precision_raw_score": 3.1138,
+              "coherence_confidence": 0.9997,
+              "cited_matched": 10,
+              "cited_total": 12,
+              "cited_match_rate": 0.8333,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.8333,
+              "precision_norm": 0.8333,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9996,
-              "is_actionable_safety": 0.9998,
-              "seconds": 0.704
+              "severity_confidence": 0.9998,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.368
             }
           },
           {
@@ -15113,15 +15294,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.998,
-              "precision_norm": 0.9174,
-              "precision_raw_score": 3.6697,
+              "coherence_confidence": 0.9994,
+              "cited_matched": 14,
+              "cited_total": 15,
+              "cited_match_rate": 0.9333,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9333,
+              "precision_norm": 0.9333,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.9994,
-              "is_actionable_safety": 0.9996,
-              "seconds": 0.34
+              "severity_confidence": 0.9999,
+              "is_actionable_safety": 0.9998,
+              "seconds": 0.362
             }
           },
           {
@@ -15272,15 +15460,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9972,
-              "precision_norm": 0.9189,
-              "precision_raw_score": 3.6758,
+              "coherence_confidence": 0.999,
+              "cited_matched": 12,
+              "cited_total": 12,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "DETACHMENT_ROAD_HAZARD",
-              "severity_confidence": 0.9995,
-              "is_actionable_safety": 0.9997,
-              "seconds": 0.325
+              "severity_confidence": 0.9997,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.394
             }
           }
         ]
@@ -18977,14 +19172,9 @@
       },
       "snap_run": {
         "model": "subq-snap-1.3",
-        "total_seconds": 4.38,
-        "input_tokens": 51414,
-        "summary": {
-          "total_clusters": 6,
-          "CONFIRM_ALERT": 4,
-          "WATCHLIST": 1,
-          "REJECT_NOISE": 1
-        }
+        "total_seconds": 3.31,
+        "input_tokens": 60375,
+        "summary": {}
       },
       "savant": {
         "total_signals": 6,
@@ -19194,15 +19384,22 @@
             ],
             "snap": {
               "verdict": "REJECT_NOISE",
+              "batches_run": 1,
               "second_batch_triggered": false,
-              "coherence": "UNRELATED",
-              "coherence_confidence": 0.8236,
-              "precision_norm": 0.3887,
-              "precision_raw_score": 1.5547,
+              "coherence": "SYSTEMIC_MECHANISM",
+              "coherence_confidence": 0.935,
+              "cited_matched": 1,
+              "cited_total": 15,
+              "cited_match_rate": 0.0667,
+              "control_matched": 6,
+              "control_total": 15,
+              "control_fp_rate": 0.4,
+              "net_lift": -0.3333,
+              "precision_norm": 0.0667,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9547,
-              "is_actionable_safety": 0.3855,
-              "seconds": 0.536
+              "severity_confidence": 0.9317,
+              "is_actionable_safety": 0.988,
+              "seconds": 0.457
             }
           },
           {
@@ -19386,15 +19583,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9946,
-              "precision_norm": 0.8252,
-              "precision_raw_score": 3.3008,
+              "coherence_confidence": 0.9986,
+              "cited_matched": 13,
+              "cited_total": 15,
+              "cited_match_rate": 0.8667,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.8667,
+              "precision_norm": 0.8667,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.8411,
-              "is_actionable_safety": 0.9993,
-              "seconds": 0.978
+              "severity_confidence": 0.9734,
+              "is_actionable_safety": 0.9998,
+              "seconds": 0.528
             }
           },
           {
@@ -19566,16 +19770,23 @@
               }
             ],
             "snap": {
-              "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "verdict": "WATCHLIST",
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9977,
-              "precision_norm": 0.8845,
-              "precision_raw_score": 3.538,
+              "coherence_confidence": 0.9993,
+              "cited_matched": 13,
+              "cited_total": 14,
+              "cited_match_rate": 0.9286,
+              "control_matched": 2,
+              "control_total": 14,
+              "control_fp_rate": 0.2143,
+              "net_lift": 0.7143,
+              "precision_norm": 0.9286,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9985,
-              "is_actionable_safety": 0.999,
-              "seconds": 0.562
+              "severity_confidence": 0.9991,
+              "is_actionable_safety": 0.9995,
+              "seconds": 0.747
             }
           },
           {
@@ -19704,15 +19915,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9903,
-              "precision_norm": 0.7208,
-              "precision_raw_score": 2.883,
+              "coherence_confidence": 0.9982,
+              "cited_matched": 8,
+              "cited_total": 10,
+              "cited_match_rate": 0.8,
+              "control_matched": 1,
+              "control_total": 10,
+              "control_fp_rate": 0.1,
+              "net_lift": 0.7,
+              "precision_norm": 0.8,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.997,
-              "is_actionable_safety": 0.9973,
-              "seconds": 0.896
+              "severity_confidence": 0.9984,
+              "is_actionable_safety": 0.9996,
+              "seconds": 0.344
             }
           },
           {
@@ -19895,16 +20113,23 @@
               }
             ],
             "snap": {
-              "verdict": "WATCHLIST",
-              "second_batch_triggered": true,
+              "verdict": "REJECT_NOISE",
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9625,
-              "precision_norm": 0.6791,
-              "precision_raw_score": 2.7164,
+              "coherence_confidence": 0.9928,
+              "cited_matched": 6,
+              "cited_total": 15,
+              "cited_match_rate": 0.4,
+              "control_matched": 1,
+              "control_total": 15,
+              "control_fp_rate": 0.0667,
+              "net_lift": 0.3333,
+              "precision_norm": 0.4,
               "severity": "OTHER_SAFETY",
-              "severity_confidence": 0.579,
-              "is_actionable_safety": 0.9901,
-              "seconds": 1.039
+              "severity_confidence": 0.6754,
+              "is_actionable_safety": 0.993,
+              "seconds": 0.406
             }
           },
           {
@@ -20065,16 +20290,23 @@
               }
             ],
             "snap": {
-              "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "verdict": "WATCHLIST",
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.968,
-              "precision_norm": 0.8267,
-              "precision_raw_score": 3.3069,
+              "coherence_confidence": 0.9721,
+              "cited_matched": 9,
+              "cited_total": 13,
+              "cited_match_rate": 0.6923,
+              "control_matched": 1,
+              "control_total": 13,
+              "control_fp_rate": 0.1153,
+              "net_lift": 0.577,
+              "precision_norm": 0.6923,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.9978,
-              "is_actionable_safety": 0.9981,
-              "seconds": 0.327
+              "severity_confidence": 0.9996,
+              "is_actionable_safety": 0.9995,
+              "seconds": 0.775
             }
           }
         ]
@@ -23237,14 +23469,9 @@
       },
       "snap_run": {
         "model": "subq-snap-1.3",
-        "total_seconds": 5.26,
-        "input_tokens": 72357,
-        "summary": {
-          "total_clusters": 10,
-          "CONFIRM_ALERT": 9,
-          "WATCHLIST": 1,
-          "REJECT_NOISE": 0
-        }
+        "total_seconds": 4.79,
+        "input_tokens": 88845,
+        "summary": {}
       },
       "savant": {
         "total_signals": 10,
@@ -23409,16 +23636,23 @@
               }
             ],
             "snap": {
-              "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": false,
+              "verdict": "WATCHLIST",
+              "batches_run": 2,
+              "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9957,
-              "precision_norm": 0.8364,
-              "precision_raw_score": 3.3454,
+              "coherence_confidence": 0.9985,
+              "cited_matched": 11,
+              "cited_total": 11,
+              "cited_match_rate": 1.0,
+              "control_matched": 2,
+              "control_total": 11,
+              "control_fp_rate": 0.2273,
+              "net_lift": 0.7728,
+              "precision_norm": 1.0,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9988,
-              "is_actionable_safety": 0.9986,
-              "seconds": 0.703
+              "severity_confidence": 0.9994,
+              "is_actionable_safety": 0.999,
+              "seconds": 0.742
             }
           },
           {
@@ -23547,15 +23781,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9963,
-              "precision_norm": 0.8018,
-              "precision_raw_score": 3.2073,
+              "coherence_confidence": 0.9992,
+              "cited_matched": 9,
+              "cited_total": 10,
+              "cited_match_rate": 0.9,
+              "control_matched": 0,
+              "control_total": 10,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.9,
+              "precision_norm": 0.9,
               "severity": "BRAKE_STEERING",
-              "severity_confidence": 0.9746,
-              "is_actionable_safety": 0.9881,
-              "seconds": 0.417
+              "severity_confidence": 0.9543,
+              "is_actionable_safety": 0.9968,
+              "seconds": 0.362
             }
           },
           {
@@ -23739,15 +23980,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.996,
-              "precision_norm": 0.9025,
-              "precision_raw_score": 3.6101,
+              "coherence_confidence": 0.9989,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 1,
+              "control_total": 15,
+              "control_fp_rate": 0.0667,
+              "net_lift": 0.9333,
+              "precision_norm": 1.0,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9336,
-              "is_actionable_safety": 0.999,
-              "seconds": 0.369
+              "severity_confidence": 0.8914,
+              "is_actionable_safety": 0.9986,
+              "seconds": 0.388
             }
           },
           {
@@ -23931,15 +24179,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9988,
-              "precision_norm": 0.7919,
-              "precision_raw_score": 3.1674,
+              "coherence_confidence": 0.9991,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "FIRE_THERMAL",
-              "severity_confidence": 0.999,
-              "is_actionable_safety": 0.9998,
-              "seconds": 0.808
+              "severity_confidence": 0.9995,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.468
             }
           },
           {
@@ -24112,15 +24367,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9966,
-              "precision_norm": 0.8215,
-              "precision_raw_score": 3.2861,
+              "coherence_confidence": 0.9992,
+              "cited_matched": 14,
+              "cited_total": 14,
+              "cited_match_rate": 1.0,
+              "control_matched": 2,
+              "control_total": 14,
+              "control_fp_rate": 0.1429,
+              "net_lift": 0.8571,
+              "precision_norm": 1.0,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9987,
-              "is_actionable_safety": 0.9998,
-              "seconds": 0.366
+              "severity_confidence": 0.9989,
+              "is_actionable_safety": 0.9999,
+              "seconds": 0.405
             }
           },
           {
@@ -24304,15 +24566,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9963,
-              "precision_norm": 0.8267,
-              "precision_raw_score": 3.3068,
+              "coherence_confidence": 0.9993,
+              "cited_matched": 13,
+              "cited_total": 15,
+              "cited_match_rate": 0.8667,
+              "control_matched": 1,
+              "control_total": 15,
+              "control_fp_rate": 0.0667,
+              "net_lift": 0.8,
+              "precision_norm": 0.8667,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9457,
-              "is_actionable_safety": 0.9991,
-              "seconds": 0.373
+              "severity_confidence": 0.9801,
+              "is_actionable_safety": 0.9994,
+              "seconds": 0.425
             }
           },
           {
@@ -24463,15 +24732,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9974,
-              "precision_norm": 0.9344,
-              "precision_raw_score": 3.7375,
+              "coherence_confidence": 0.9991,
+              "cited_matched": 10,
+              "cited_total": 12,
+              "cited_match_rate": 0.8333,
+              "control_matched": 0,
+              "control_total": 12,
+              "control_fp_rate": 0.0,
+              "net_lift": 0.8333,
+              "precision_norm": 0.8333,
               "severity": "LOSS_OF_MOTIVE_POWER",
-              "severity_confidence": 0.9976,
-              "is_actionable_safety": 0.9997,
-              "seconds": 0.396
+              "severity_confidence": 0.9984,
+              "is_actionable_safety": 0.9996,
+              "seconds": 0.379
             }
           },
           {
@@ -24655,15 +24931,22 @@
             ],
             "snap": {
               "verdict": "WATCHLIST",
+              "batches_run": 2,
               "second_batch_triggered": true,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9955,
-              "precision_norm": 0.8605,
-              "precision_raw_score": 3.4419,
+              "coherence_confidence": 0.9996,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 15,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "OTHER_SAFETY",
-              "severity_confidence": 0.9406,
-              "is_actionable_safety": 0.9964,
-              "seconds": 0.707
+              "severity_confidence": 0.9852,
+              "is_actionable_safety": 0.9987,
+              "seconds": 0.827
             }
           },
           {
@@ -24836,15 +25119,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
+              "batches_run": 1,
               "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9963,
-              "precision_norm": 0.8305,
-              "precision_raw_score": 3.3221,
+              "coherence_confidence": 0.9994,
+              "cited_matched": 14,
+              "cited_total": 14,
+              "cited_match_rate": 1.0,
+              "control_matched": 0,
+              "control_total": 14,
+              "control_fp_rate": 0.0,
+              "net_lift": 1.0,
+              "precision_norm": 1.0,
               "severity": "DETACHMENT_ROAD_HAZARD",
-              "severity_confidence": 0.3623,
-              "is_actionable_safety": 0.9989,
-              "seconds": 0.365
+              "severity_confidence": 0.3531,
+              "is_actionable_safety": 0.9994,
+              "seconds": 0.368
             }
           },
           {
@@ -25028,15 +25318,22 @@
             ],
             "snap": {
               "verdict": "CONFIRM_ALERT",
-              "second_batch_triggered": true,
+              "batches_run": 1,
+              "second_batch_triggered": false,
               "coherence": "SYSTEMIC_MECHANISM",
-              "coherence_confidence": 0.9812,
-              "precision_norm": 0.764,
-              "precision_raw_score": 3.0561,
+              "coherence_confidence": 0.9969,
+              "cited_matched": 15,
+              "cited_total": 15,
+              "cited_match_rate": 1.0,
+              "control_matched": 1,
+              "control_total": 15,
+              "control_fp_rate": 0.0667,
+              "net_lift": 0.9333,
+              "precision_norm": 1.0,
               "severity": "RESTRAINT_AIRBAG",
-              "severity_confidence": 0.2357,
-              "is_actionable_safety": 0.811,
-              "seconds": 0.708
+              "severity_confidence": 0.5164,
+              "is_actionable_safety": 0.8459,
+              "seconds": 0.38
             }
           }
         ]

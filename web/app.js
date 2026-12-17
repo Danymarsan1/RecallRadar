@@ -168,18 +168,21 @@
     }
 
     const snap = sig.snap;
+    const odiFrac = `${sig.top_component_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.top_component_rate)})`;
+    const affFrac = `${sig.affected_year_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.affected_year_rate)})`;
+    const preFrac = `${sig.pre_freeze_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.pre_freeze_rate)})`;
     const snapCard = snap
       ? `<div class="rr-metrics-grid">
-          <div class="rr-metric-box"><span>Snap 1.3 verdict</span><strong>${esc(snap.verdict)}</strong></div>
-          <div class="rr-metric-box"><span>Precision score</span><strong>${snap.precision_norm.toFixed(2)}</strong></div>
-          <div class="rr-metric-box"><span>Actionable safety</span><strong>${(snap.is_actionable_safety * 100).toFixed(1)}%</strong></div>
-          <div class="rr-metric-box"><span>ODI component match</span><strong>${fmtPct(sig.top_component_rate)}</strong></div>
+          <div class="rr-metric-box"><span>Blind cited match</span><strong>${snap.cited_matched}/${snap.cited_total} (${fmtPct(snap.cited_match_rate)})</strong></div>
+          <div class="rr-metric-box"><span>Control FP rate</span><strong>${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)})</strong></div>
+          <div class="rr-metric-box"><span>Blind net lift</span><strong>${snap.net_lift >= 0 ? "+" : ""}${snap.net_lift.toFixed(2)}</strong></div>
+          <div class="rr-metric-box"><span>ODI component</span><strong>${odiFrac}</strong></div>
         </div>`
       : `<div class="rr-metrics-grid">
           <div class="rr-metric-box"><span>Severity class</span><strong>${esc(sig.severity_class)}</strong></div>
-          <div class="rr-metric-box"><span>ODI component match</span><strong>${fmtPct(sig.top_component_rate)}</strong></div>
-          <div class="rr-metric-box"><span>Affected MY match</span><strong>${fmtPct(sig.affected_year_rate)}</strong></div>
-          <div class="rr-metric-box"><span>Pre-freeze valid</span><strong>${fmtPct(sig.pre_freeze_rate)}</strong></div>
+          <div class="rr-metric-box"><span>ODI component</span><strong>${odiFrac}</strong></div>
+          <div class="rr-metric-box"><span>Affected MYs</span><strong>${affFrac}</strong></div>
+          <div class="rr-metric-box"><span>Pre-freeze IDs</span><strong>${preFrac}</strong></div>
         </div>`;
 
     const chipsHtml = cited
@@ -193,6 +196,7 @@
     if (activeComplaintId) {
       const meta = cited.find((x) => x.id === activeComplaintId) || {};
       const excerpt = (c.complaints && c.complaints[activeComplaintId]) || {};
+      const nhtsaUrl = `https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(c.campaign)}`;
       complaintHtml = `
         <div class="rr-complaint">
           <div class="rr-complaint__meta">
@@ -201,6 +205,7 @@
             <span>Filed ${esc(meta.datea || "—")}</span>
             <span>${esc(meta.model || "")} MY${esc(meta.year || "")}</span>
             <span>${esc(excerpt.mileage || "")}</span>
+            <a href="${nhtsaUrl}" target="_blank" rel="noopener">NHTSA ${esc(c.campaign)}</a>
           </div>
           <p class="rr-complaint__text">${esc(excerpt.narrative || "Narrative excerpt unavailable.")}</p>
         </div>
