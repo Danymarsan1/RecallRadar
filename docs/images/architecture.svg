@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" width="1160" height="320" role="img" aria-label="RecallRadar four-stage blind discovery and verification architecture">
+  <defs>
+    <style>
+      .bg { fill: #eef0f3; }
+      .card { fill: #ffffff; stroke: #c9cfd8; stroke-width: 1.5; }
+      .card-accent { fill: #ffffff; stroke: #1f2de6; stroke-width: 2; }
+      .card-dark { fill: #0b0c0e; stroke: #0b0c0e; stroke-width: 1.5; }
+      .tag { font: 600 11px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; fill: #1f2de6; }
+      .tag-inv { font: 600 11px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; fill: #8ea2ff; }
+      .title { font: 700 16px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0b0c0e; }
+      .title-inv { font: 700 16px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #eef0f3; }
+      .body { font: 400 12.5px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #424852; }
+      .body-inv { font: 400 12.5px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #c4c8cf; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0b0c0e; }
+      .mono-inv { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #eef0f3; }
+      .mono-blue { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2de6; }
+      .arrow { stroke: #1f2de6; stroke-width: 2.2; fill: none; }
+      .arrow-head { fill: #1f2de6; }
+      .divider { stroke: #e2e5ea; stroke-width: 1; }
+      .divider-inv { stroke: #272a30; stroke-width: 1; }
+      .header { font: 700 18px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0b0c0e; }
+      .sub { font: 400 13px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #5d6470; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1160" height="320" rx="8"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="header">RecallRadar Architecture — Zero-Query Discovery + Blind Per-Complaint Verification</text>
+  <text x="32" y="58" class="sub">No keyword filters · No RAG · No ODI component labels in model input · Every citation checked programmatically against pre-freeze NHTSA records</text>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="80" width="244" height="208" rx="4" class="card"/>
+  <text x="48" y="106" class="tag">STAGE 01 · BLIND CORPUS</text>
+  <text x="48" y="130" class="title">Frozen NHTSA Filings</text>
+  <text x="48" y="152" class="body">Freeze 6.0 mo before first NHTSA</text>
+  <text x="48" y="169" class="body">action (recall or ODI open).</text>
+  <line x1="48" y1="184" x2="260" y2="184" class="divider"/>
+  <text x="48" y="206" class="mono">• OEM/model → PLATFORM</text>
+  <text x="48" y="226" class="mono">• Purge recall/ODI/TSB terms</text>
+  <text x="48" y="246" class="mono">• Strip ODI COMPDESC field</text>
+  <text x="48" y="268" class="mono-blue">5.7K – 27K complaints / platform</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="276" y1="184" x2="310" y2="184" class="arrow"/>
+  <polygon points="316,184 306,178 306,190" class="arrow-head"/>
+
+  <!-- Stage 2 -->
+  <rect x="316" y="80" width="244" height="208" rx="4" class="card-accent"/>
+  <text x="332" y="106" class="tag">STAGE 02 · SUBQ SAVANT 1.4</text>
+  <text x="332" y="130" class="title">Single-Pass Discovery</text>
+  <text x="332" y="152" class="body">Reads full platform history in one</text>
+  <text x="332" y="169" class="body">request without chunking or RAG.</text>
+  <line x1="332" y1="184" x2="544" y2="184" class="divider"/>
+  <text x="332" y="206" class="mono">• 0.92M – 3.66M real tokens</text>
+  <text x="332" y="226" class="mono">• Cross-year + T- trend + flags</text>
+  <text x="332" y="246" class="mono">• Ranks top safety mechanisms</text>
+  <text x="332" y="268" class="mono-blue">$0.11 – $0.40 / platform pass</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="560" y1="184" x2="594" y2="184" class="arrow"/>
+  <polygon points="600,184 590,178 590,190" class="arrow-head"/>
+
+  <!-- Stage 3 -->
+  <rect x="600" y="80" width="244" height="208" rx="4" class="card-dark"/>
+  <text x="616" y="106" class="tag-inv">STAGE 03 · SUBQ SNAP 1.3</text>
+  <text x="616" y="130" class="title-inv">Blind Per-Complaint Gate</text>
+  <text x="616" y="152" class="body-inv">Shuffles cited + random controls</text>
+  <text x="616" y="169" class="body-inv">into unlabeled ITEM_01..N slots.</text>
+  <line x1="616" y1="184" x2="828" y2="184" class="divider-inv"/>
+  <text x="616" y="206" class="mono-inv">• 1 noul gate per complaint</text>
+  <text x="616" y="226" class="mono-inv">• lift = cited_match - ctrl_FP</text>
+  <text x="616" y="246" class="mono-inv">• Sequential 2nd-batch rule</text>
+  <text x="616" y="268" class="tag-inv">0.34s – 0.94s · $0.003 / cluster</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="844" y1="184" x2="878" y2="184" class="arrow"/>
+  <polygon points="884,184 874,178 874,190" class="arrow-head"/>
+
+  <!-- Stage 4 -->
+  <rect x="884" y="80" width="244" height="208" rx="4" class="card"/>
+  <text x="900" y="106" class="tag">STAGE 04 · GROUND TRUTH</text>
+  <text x="900" y="130" class="title">Programmatic Audit</text>
+  <text x="900" y="152" class="body">Deterministic Python scorer joins</text>
+  <text x="900" y="169" class="body">C00xxx IDs to held-out NHTSA.</text>
+  <line x1="900" y1="184" x2="1112" y2="184" class="divider"/>
+  <text x="900" y="206" class="mono">• 625/625 valid pre-freeze IDs</text>
+  <text x="900" y="226" class="mono">• Held-out ODI COMPDESC match</text>
+  <text x="900" y="246" class="mono">• Official recall ODINO proof</text>
+  <text x="900" y="268" class="mono-blue">3/5 Top-10 · 2/5 Top-3 hits</text>
+</svg>

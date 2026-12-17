@@ -6,6 +6,8 @@
 - **Repository:** https://github.com/Danymarsan1/RecallRadar
 - **License:** [MIT](LICENSE)
 
+![RecallRadar interactive dashboard — Tesla Model 3/Y 25V092000 blind hit #1](docs/images/demo-tesla.png)
+
 Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #contest`) using both SubQ models:
 - **`subq-savant-1.4` (`POST /v1/chat/completions`)** — single-pass zero-query discovery over **0.92M–3.66M real tokens** of anonymized NHTSA owner complaints (no keyword filtering, no RAG, no ODI component coding).
 - **`subq-snap-1.3` (`POST /v1/systemone`)** — blind per-complaint `noul` verification over shuffled cited complaints + random corpus controls (unlabeled `ITEM_01..ITEM_N`), computing programmatic `cited_match_rate`, `control_fp_rate`, and `net_lift` with a sequential stopping rule (`CONFIRM_ALERT` / `WATCHLIST` / `REJECT_NOISE`).
@@ -26,7 +28,15 @@ Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #cont
 
 ---
 
+## Architecture
+
+![RecallRadar four-stage blind discovery and verification architecture](docs/images/architecture.svg)
+
+---
+
 ## Blind Backtest Results (3/5 Top-10, 2/5 Top-3, 13.0M Real Tokens)
+
+![RecallRadar blind backtest benchmark and context-window ablation chart](docs/images/benchmark-chart.png)
 
 ### Explicit Hit Criterion & Anti-Leakage Protocol
 - **Hit criterion:** A campaign is counted as a **hit** only if Savant's output contains a cluster whose `mechanism_hypothesis` matches the official NHTSA recall's physical failure mechanism (scored strictly against the post-freeze `ground_truth.json`).

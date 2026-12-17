@@ -168,13 +168,20 @@
     }
 
     const snap = sig.snap;
-    const odiFrac = `${sig.top_component_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.top_component_rate)})`;
-    const affFrac = `${sig.affected_year_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.affected_year_rate)})`;
-    const preFrac = `${sig.pre_freeze_count ?? 0}/${sig.cited_count ?? 0} (${fmtPct(sig.pre_freeze_rate)})`;
+    const nCited = sig.cited_count ?? cited.length ?? 0;
+    const odiCnt = sig.top_component_count ?? Math.round((sig.top_component_rate ?? 0) * nCited);
+    const affCnt = sig.affected_year_count ?? Math.round((sig.affected_year_rate ?? 0) * nCited);
+    const preCnt = sig.pre_freeze_count ?? Math.round((sig.pre_freeze_rate ?? 0) * nCited);
+    const odiFrac = `${odiCnt}/${nCited} (${fmtPct(sig.top_component_rate)})`;
+    const affFrac = `${affCnt}/${nCited} (${fmtPct(sig.affected_year_rate)})`;
+    const preFrac = `${preCnt}/${nCited} (${fmtPct(sig.pre_freeze_rate)})`;
+    const ctrlLabel = snap && snap.batches_run > 1
+      ? `${fmtPct(snap.control_fp_rate)} avg (${snap.batches_run} batches)`
+      : (snap ? `${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)})` : "—");
     const snapCard = snap
       ? `<div class="rr-metrics-grid">
           <div class="rr-metric-box"><span>Blind cited match</span><strong>${snap.cited_matched}/${snap.cited_total} (${fmtPct(snap.cited_match_rate)})</strong></div>
-          <div class="rr-metric-box"><span>Control FP rate</span><strong>${snap.control_matched}/${snap.control_total} (${fmtPct(snap.control_fp_rate)})</strong></div>
+          <div class="rr-metric-box"><span>Control FP rate</span><strong>${ctrlLabel}</strong></div>
           <div class="rr-metric-box"><span>Blind net lift</span><strong>${snap.net_lift >= 0 ? "+" : ""}${snap.net_lift.toFixed(2)}</strong></div>
           <div class="rr-metric-box"><span>ODI component</span><strong>${odiFrac}</strong></div>
         </div>`
