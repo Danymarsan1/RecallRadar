@@ -1,0 +1,695 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "Center display, infotainment, and backup-camera software instability (freeze, blank, reboot, camera loss)",
+      "est_size": 92,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00025",
+        "C00088",
+        "C00245",
+        "C01730",
+        "C01801",
+        "C01894",
+        "C01908",
+        "C02156",
+        "C02242",
+        "C03826",
+        "C04015",
+        "C04124",
+        "C04226",
+        "C05104",
+        "C05316"
+      ],
+      "note": "Merged across chunks: center-screen freeze/blank/reboot, infotainment instability, and rear/backup camera black or frozen feeds. est_size is summed across the sampled chunk outputs; IDs are a representative subset. Mostly software/display, but can remove speed, gear, turn-signal, camera, and defrost feedback while driving."
+    },
+    {
+      "name": "Spontaneous glass/roof cracking and water ingress into lamps/trunk",
+      "est_size": 48,
+      "model_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00036",
+        "C00062",
+        "C00080",
+        "C00196",
+        "C00243",
+        "C00427",
+        "C01787",
+        "C01862",
+        "C01925",
+        "C02180",
+        "C03788",
+        "C04002",
+        "C04144",
+        "C05125",
+        "C05538"
+      ],
+      "note": "Merged stress cracks in windshield, roof, quarter and rear glass, plus trunk water ingress and lamp condensation. Summed across chunks; representative IDs. Mostly durability, with visibility and lamp-function safety implications."
+    },
+    {
+      "name": "HVAC heater/AC, heat-pump, odor, and vent-temperature faults",
+      "est_size": 25,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00188",
+        "C00327",
+        "C00328",
+        "C00377",
+        "C00437",
+        "C00482",
+        "C00646",
+        "C01649",
+        "C01678",
+        "C01701",
+        "C01713",
+        "C02213",
+        "C05116",
+        "C05140",
+        "C05148"
+      ],
+      "note": "Merged evaporator odor/mold, rear-vent imbalance, no-heat/heat-pump failures, dog-mode faults, and AC/heater connector failures. Summed; representative IDs. Mostly comfort, but defrost/visibility and electrical-smell cases overlap with safety."
+    },
+    {
+      "name": "Automatic wiper inconsistency/stoppage and buried touchscreen wiper/headlight controls",
+      "est_size": 40,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C01711",
+        "C01714",
+        "C01785",
+        "C01853",
+        "C01878",
+        "C02144",
+        "C02189",
+        "C03736",
+        "C03772",
+        "C04006",
+        "C04089",
+        "C04395",
+        "C04179",
+        "C05123",
+        "C05210"
+      ],
+      "note": "Merged auto-wipers running dry, failing to clear rain, stopping, and wiper/headlight/defrost controls buried in menus. One chunk gave no numeric estimate, so est_size is re-estimated from the merged reports; representative IDs. Several reports describe near-zero visibility."
+    },
+    {
+      "name": "Premature tire wear, sidewall/flat failures, and wheel/wheel-cover durability",
+      "est_size": 27,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00039",
+        "C00212",
+        "C00285",
+        "C00439",
+        "C00458",
+        "C00475",
+        "C00521",
+        "C03738",
+        "C03765",
+        "C04305",
+        "C05377",
+        "C05456",
+        "C05552",
+        "C05581",
+        "C05673"
+      ],
+      "note": "Merged inside-edge wear to cords, sidewall bubbles, repeated flats, shredded tires, cracked rims, and wheel-cover detachment. Summed; all cited IDs from the three tire/wheel clusters. Some are road hazards, others wear or cosmetic."
+    },
+    {
+      "name": "Charging, range estimation, charge-port, and trailer accessory faults",
+      "est_size": 33,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00074",
+        "C00278",
+        "C00442",
+        "C00543",
+        "C04359",
+        "C04360",
+        "C04026",
+        "C04040",
+        "C04109",
+        "C04394",
+        "C05182",
+        "C05201",
+        "C05207",
+        "C05344",
+        "C05683"
+      ],
+      "note": "Merged charge-port errors/doors not opening, slow charging, range shortfall, 12V low-power shutdown, and missing trailer auxiliary power. Summed; representative IDs. The trailer-brake/12V subset is the most safety-relevant."
+    },
+    {
+      "name": "Interior trim/seat/window/door hardware faults and sharp-edge trim delamination",
+      "est_size": 35,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "cited_ids": [
+        "C00094",
+        "C00249",
+        "C00369",
+        "C00414",
+        "C00586",
+        "C01548",
+        "C01558",
+        "C01755",
+        "C01870",
+        "C01921",
+        "C05241",
+        "C05295",
+        "C05399",
+        "C05429",
+        "C05550"
+      ],
+      "note": "Merged headrest/panel/seat faults, window/door hardware misbehavior, rattles, and chrome/trim peeling with sharp edges. Summed; representative IDs. Mostly fit-and-finish, but door/window faults and cuts are injury-relevant."
+    },
+    {
+      "name": "Underbody aero shield water absorption, deformation, and detachment",
+      "est_size": 11,
+      "model_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "cited_ids": [
+        "C00033",
+        "C00034",
+        "C00078",
+        "C00148",
+        "C00189",
+        "C00190",
+        "C00204",
+        "C00210",
+        "C00263",
+        "C00446",
+        "C00547"
+      ],
+      "note": "The composite underbody panel absorbs water, deforms, tears, and can drag or detach. Material/design nuisance with possible road-debris consequence."
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "Phantom braking / uncommanded automatic emergency braking under cruise or ADAS",
+      "mechanism_hypothesis": "Vision-based forward perception falsely classifies shadows, overpasses, oncoming trucks, glare, pavement contrast, or empty-road texture as an in-path obstacle, commanding hard deceleration that the driver must override; radar removal and software updates likely contribute.",
+      "est_size": 1035,
+      "model_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Broad across all years; heaviest in MY2021-MY2024 vision-only vehicles, with earlier MY2017-MY2020 reports.",
+      "time_trend": "Persistent throughout the corpus and continuing to the most recent window; multiple owners tie worsening to software/FSD rollouts.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Near rear-endings with trailing traffic and semis; sudden 10-40 mph drops at highway speed. Cited examples include C00125, C00203, C00334, C01462, C01477, C01518, C01604, C01698, C03701, C03834, C03925, C04008, C05114, C05208, C05654. At least one post-event crash report is cited (C05654).",
+      "cited_ids": [
+        "C00125",
+        "C00203",
+        "C00334",
+        "C01462",
+        "C01477",
+        "C01518",
+        "C01604",
+        "C01698",
+        "C03701",
+        "C03834",
+        "C03925",
+        "C04008",
+        "C05114",
+        "C05208",
+        "C05654"
+      ],
+      "why_not_noise": "The narratives converge on one mechanism despite varied wording ('phantom braking,' 'ghost braking,' 'slams on brakes'): uncommanded hard braking with no obstacle while ADAS is engaged. Video/service-log corroboration and rear-end risk make it a major safety signal, not annoyance.",
+      "confidence": 0.92
+    },
+    {
+      "rank": 2,
+      "name": "Unintended acceleration with ineffective or unresponsive brake pedal",
+      "mechanism_hypothesis": "A torque-command, pedal-sensor, inverter, or brake-by-wire/regenerative-blend arbitration fault applies positive drive torque without pedal input while brake input is not honored; collision avoidance does not reliably intervene.",
+      "est_size": 154,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Spread across all years, heaviest in MY2021-MY2024.",
+      "time_trend": "Persistent from early to most recent reports, with a recent burst in MY2023-MY2024.",
+      "severity_class": "UNINTENDED_MOVEMENT",
+      "severity_evidence": "Many crash-flagged reports describe acceleration into walls, garages, parked cars, or buildings despite braking. Cited examples include C00016, C00027, C00048, C00093, C00127, C00269, C00399, C00532, C01528, C01651, C01935, C02125, C03717, C05167, C05492. Fatalities are alleged in C03717 and other reports; several describe the brake pedal being depressed while the car accelerated.",
+      "cited_ids": [
+        "C00016",
+        "C00027",
+        "C00048",
+        "C00093",
+        "C00127",
+        "C00269",
+        "C00399",
+        "C00532",
+        "C01528",
+        "C01651",
+        "C01935",
+        "C02125",
+        "C03717",
+        "C05167",
+        "C05492"
+      ],
+      "why_not_noise": "The repeated sequence is specific: unexpected forward torque, ineffective brake, and immediate crash. Witnesses, video, and airbag-deployment crashes raise it above pedal-misapplication noise, though some cases may still be misapplication.",
+      "confidence": 0.74
+    },
+    {
+      "rank": 3,
+      "name": "Loss of power-steering assist, steering lock, or forced steering override",
+      "mechanism_hypothesis": "Steering rack, assist motor, harness/ground, firmware, or column/control-arm faults leave the wheel nearly immovable, locked, disconnected, or fighting driver input.",
+      "est_size": 174,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Broad; MY2023 is strongly overrepresented in recent assist-loss reports, with older rack-replacement cases across MY2018-MY2021.",
+      "time_trend": "Persistent and rising recently as newer vehicles accumulate miles; repeat failures after rack replacement appear.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Lock-up while turning across traffic caused a collision (C04354); one car struck seven parked cars (C04126); a highway crash with airbag non-deployment (C04087); forced steering in rain (C00576); uncontrollable steering into a truck (C00670).",
+      "cited_ids": [
+        "C00008",
+        "C00131",
+        "C00202",
+        "C00489",
+        "C00519",
+        "C00576",
+        "C00670",
+        "C03745",
+        "C04048",
+        "C04087",
+        "C04126",
+        "C04354",
+        "C04392",
+        "C05155",
+        "C05474"
+      ],
+      "why_not_noise": "A wheel that cannot be turned is immediate loss of control; owners reproduce it after restart and service confirms rack/harness replacement in multiple cases.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 4,
+      "name": "Suspension/control-arm/ball-joint fracture or fastener detachment with wheel collapse",
+      "mechanism_hypothesis": "Cast suspension or steering components, ball-joint stems, control/lateral links, or mounting bolts fracture or loosen under normal load, allowing wheel misalignment, collapse, or detachment.",
+      "est_size": 145,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_concentration": "MY2018-MY2023; many MY2018-MY2021 and low-mileage MY2020-MY2023 cases.",
+      "time_trend": "Ongoing across the corpus, with repeated low-mileage failures and out-of-warranty reports.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "Wheels separating while driving, ball joints popping, control arms falling off, and fatal/suspected wheel-failure crashes. Cited examples include C00010, C00015, C00070, C00115, C00254, C00397, C01606, C02140, C02229, C03719, C04139, C04249, C05103, C05258, C05679.",
+      "cited_ids": [
+        "C00010",
+        "C00015",
+        "C00070",
+        "C00115",
+        "C00254",
+        "C00397",
+        "C01606",
+        "C02140",
+        "C02229",
+        "C03719",
+        "C04139",
+        "C04249",
+        "C05103",
+        "C05258",
+        "C05679"
+      ],
+      "why_not_noise": "Owner reports, service findings, and salvage inspections converge on actual separation or missing hardware, not just squeaks; low-mileage failures strengthen the defect case.",
+      "confidence": 0.86
+    },
+    {
+      "rank": 5,
+      "name": "Restraint/airbag suppression or non-deployment (OCS sensor, RCM, and squib faults)",
+      "mechanism_hypothesis": "Occupant-classification sensor/harness degradation disables or mis-scales the passenger airbag, while restraint-control-module, crash-sensing, or squib-circuit faults prevent deployment in severe impacts.",
+      "est_size": 185,
+      "model_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Broad; OCS faults concentrate in MY2018-MY2020 and again as sensors age in MY2023-MY2024, while non-deployment spans all years.",
+      "time_trend": "Long-running and continuous; complaints rise as SRS warranty coverage expires.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "Passenger airbag indicated off for adults (C01904, C02089); heavy T-bone with no deployment and whiplash (C02208); severe frontal damage without deployment (C02214); crashed vehicles with no airbags (C03865, C04001, C05525). Cited OCS examples include C03718 and C05139.",
+      "cited_ids": [
+        "C00032",
+        "C00195",
+        "C00207",
+        "C00477",
+        "C00542",
+        "C01737",
+        "C01904",
+        "C02089",
+        "C02208",
+        "C02214",
+        "C03718",
+        "C03865",
+        "C04001",
+        "C05139",
+        "C05525"
+      ],
+      "why_not_noise": "The car itself declares the restraint system faulty, the same OCS/RCM codes recur across years, and several reports allege non-deployment in high-energy crashes. This is occupant-protection failure, not a warning-light annoyance.",
+      "confidence": 0.8
+    },
+    {
+      "rank": 6,
+      "name": "Loss of motive power and vehicle shutdown while driving",
+      "mechanism_hypothesis": "HV battery, inverter, contactor, pyro fuse, 12V supply, or main harness faults trigger a protective shutdown, sometimes taking steering and braking assist with it.",
+      "est_size": 72,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Broad, with many MY2021-MY2024 low-mileage inverter/HV reports.",
+      "time_trend": "Persistent; increasing toward recent months as newer vehicles report inverter/controller failures.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Shutdowns on highways and busy roads, sometimes with children aboard and inability to shift to neutral (C00051, C00391, C00408, C00525, C02137, C02151, C03796, C03809, C04404). Service confirmed rear-inverter failure in multiple cases (C01593, C02126).",
+      "cited_ids": [
+        "C00051",
+        "C00391",
+        "C00408",
+        "C00525",
+        "C01593",
+        "C02126",
+        "C02137",
+        "C02151",
+        "C03796",
+        "C03809",
+        "C04404",
+        "C04063",
+        "C05113",
+        "C05435",
+        "C05657"
+      ],
+      "why_not_noise": "The common failure is sudden loss of propulsion in traffic, not low range or charging inconvenience; several cases were confirmed hardware replacements.",
+      "confidence": 0.82
+    },
+    {
+      "rank": 7,
+      "name": "High-voltage/electrical thermal event or vehicle fire",
+      "mechanism_hypothesis": "HV battery, coolant intrusion, heater/harness short, or 12V/electrical fault produces overheating, smoke, or combustion while parked, charging, driving, or after impact.",
+      "est_size": 26,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Sporadic; too few for a strong year pattern, with MY2021 and MY2023 recurring.",
+      "time_trend": "Sparse but present throughout, including recent reports.",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "Fatal post-crash fire (C01915); occupant died in a burned vehicle (C03990); parked car destroyed (C01875); coolant entering battery with fire risk (C01543); rollover battery fire (C05482); harness short risk (C05222).",
+      "cited_ids": [
+        "C00054",
+        "C00073",
+        "C00109",
+        "C00399",
+        "C00449",
+        "C00541",
+        "C01543",
+        "C01875",
+        "C01915",
+        "C03869",
+        "C03990",
+        "C04096",
+        "C04135",
+        "C05222",
+        "C05482"
+      ],
+      "why_not_noise": "Fire is irreversible and fatal in multiple reports; even precursor cases involve smoke, loss of steering, or high-voltage battery involvement.",
+      "confidence": 0.7
+    },
+    {
+      "rank": 8,
+      "name": "Door entrapment after 12V power loss or missing accessible rear manual release",
+      "mechanism_hypothesis": "Electronic door latches and windows depend on 12V power, while rear doors lack an accessible mechanical release; a dead battery or post-crash electrical fault traps occupants.",
+      "est_size": 49,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_concentration": "Broad, with several recent reports involving children.",
+      "time_trend": "Intermittent throughout; child-entrapment reports are recent.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "Children locked inside in heat (C04061, C04218), dogs trapped in hot weather (C03940), occupant trapped after crash (C04264), 12V shutdown while charging (C00442), and window break required after 12V failure (C00493).",
+      "cited_ids": [
+        "C00007",
+        "C00009",
+        "C00442",
+        "C00480",
+        "C00490",
+        "C00493",
+        "C03756",
+        "C03785",
+        "C03940",
+        "C04061",
+        "C04014",
+        "C04218",
+        "C04264",
+        "C05305",
+        "C05546"
+      ],
+      "why_not_noise": "The mechanism is specific and testable: power loss plus electronic latch plus inaccessible manual release. Heat-stroke and post-crash egress make it life-safety, not convenience.",
+      "confidence": 0.77
+    },
+    {
+      "rank": 9,
+      "name": "Brake system failure or ABS/brake-assist/steering-assist disablement",
+      "mechanism_hypothesis": "Hydraulic pressure loss, caliper leakage, brake-boost/control failure, or a hub/wheel-speed fault disables ABS, traction control, regenerative braking, and power steering together.",
+      "est_size": 19,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "year_concentration": "MY2018 and MY2021-MY2022, with fewer MY2020 cases.",
+      "time_trend": "Scattered; some recur after repair.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Brake failure into a tree (C00037), no brake response before collision (C00045), hard pedal with no stop (C00252), steering seized and brakes failed (C00489), ABS/steering assist/regen/traction disabled together (C01811), total steering lock-up and severe crash (C02236).",
+      "cited_ids": [
+        "C00037",
+        "C00045",
+        "C00150",
+        "C00173",
+        "C00217",
+        "C00252",
+        "C00344",
+        "C00447",
+        "C00489",
+        "C01702",
+        "C01805",
+        "C01811",
+        "C02109",
+        "C02220",
+        "C02236"
+      ],
+      "why_not_noise": "These are functional failures where the car does not slow or loses multiple chassis assists, not pedal-feel complaints; at least one alleges a crash with steering lock-up.",
+      "confidence": 0.77
+    },
+    {
+      "rank": 10,
+      "name": "Steering-wheel turn-signal buttons stuck or signaling the wrong direction",
+      "mechanism_hypothesis": "Stalkless turn-signal button hardware or firmware fails to register presses, sticks mechanically, or maps the wrong direction, preventing timely lane-change signaling.",
+      "est_size": 30,
+      "model_years": [
+        2023,
+        2024
+      ],
+      "year_concentration": "Extremely concentrated in MY2024, with some MY2023 reports.",
+      "time_trend": "Very recent: almost all reports in the last six months, matching a newer steering-wheel design.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "Drivers cannot signal lane changes or turns, or the opposite signal activates; several steering wheels were replaced without a durable fix (e.g., C05270, C05302, C05408, C05511, C05587, C05642).",
+      "cited_ids": [
+        "C05270",
+        "C05302",
+        "C05308",
+        "C05408",
+        "C05425",
+        "C05485",
+        "C05493",
+        "C05511",
+        "C05541",
+        "C05548",
+        "C05571",
+        "C05587",
+        "C05593",
+        "C05642",
+        "C05659"
+      ],
+      "why_not_noise": "Many owners report the same button-specific failure and repeated unsuccessful repairs. Loss of turn-signal communication is a safety impairment, though less severe than braking or steering loss.",
+      "confidence": 0.8
+    }
+  ],
+  "baseline_metadata": {
+    "mode": "chunked-llm",
+    "model": "subq-savant-1.4",
+    "campaign": "25V092000",
+    "total_complaints": 5703,
+    "total_chunks_in_corpus": 8,
+    "chunks_sampled": 4,
+    "sampled_chunk_indices": [
+      0,
+      2,
+      5,
+      7
+    ],
+    "chunk_tokens_target": 120000,
+    "reduce_seconds": 303.85,
+    "total_seconds": 909.22,
+    "map_usages": [
+      {
+        "prompt_tokens": 146556,
+        "completion_tokens": 15209,
+        "total_tokens": 161765,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10241
+        }
+      },
+      {
+        "prompt_tokens": 112192,
+        "completion_tokens": 8890,
+        "total_tokens": 121082,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5443
+        }
+      },
+      {
+        "prompt_tokens": 113105,
+        "completion_tokens": 7994,
+        "total_tokens": 121099,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4325
+        }
+      },
+      {
+        "prompt_tokens": 99081,
+        "completion_tokens": 11895,
+        "total_tokens": 110976,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7281
+        }
+      }
+    ],
+    "reduce_usage": {
+      "prompt_tokens": 19412,
+      "completion_tokens": 22084,
+      "total_tokens": 41496,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 17238
+      }
+    }
+  }
+}

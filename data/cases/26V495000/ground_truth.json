@@ -1,0 +1,37 @@
+{
+ "campaign": "26V495000",
+ "make": "RAM",
+ "models": [
+  "1500"
+ ],
+ "alias": "PLATFORM_B",
+ "affected_years": [
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "component": [
+  "SEAT BELTS:REAR/OTHER:ANCHORAGE"
+ ],
+ "units": 1271294,
+ "recall_date": "2026-07-30",
+ "earliest_related_investigation_open": null,
+ "related_investigations": [],
+ "freeze_date": "2026-01-30",
+ "defect_description": "Chrysler (FCA US, LLC) is recalling certain 2019-2026 Ram 1500 vehicles. The second-row center and left-side seat belt buckle anchors may have been improperly installed. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 210, \"Seat Belt Assembly Anchorages.\"",
+ "consequence": "An improperly installed seat belt buckle anchor may fail to properly restrain occupants, increasing the risk of injury during a crash.",
+ "complaints_unique_pre_freeze": 10531,
+ "complaints_in_corpus": 10531,
+ "corpus_date_range": [
+  "2013-02-02",
+  "2026-01-30"
+ ],
+ "corpus_est_tokens": 1585469,
+ "in_corpus_affected_years": 3428,
+ "in_corpus_top_component_scoring_only": 127
+}

@@ -1,0 +1,31 @@
+{
+ "campaign": "25V092000",
+ "make": "TESLA",
+ "models": [
+  "MODEL 3",
+  "MODEL Y"
+ ],
+ "alias": "PLATFORM_D",
+ "affected_years": [
+  "2023"
+ ],
+ "component": [
+  "STEERING:ELECTRIC POWER ASSIST SYSTEM"
+ ],
+ "units": 376241,
+ "recall_date": "2025-02-14",
+ "earliest_related_investigation_open": null,
+ "related_investigations": [],
+ "freeze_date": "2024-08-14",
+ "defect_description": "Tesla, Inc. (Tesla) is recalling certain 2023 Model 3 and Model Y vehicles operating software prior to 2023.38.4.  The printed circuit board for the electronic power steering assist may experience an overstress condition, causing a loss of power steering assist when the vehicle reaches a stop and then accelerates again. ",
+ "consequence": "A loss of power steering assist can require greater steering effort, especially at low speeds, increasing the risk of a crash. ",
+ "complaints_unique_pre_freeze": 5703,
+ "complaints_in_corpus": 5703,
+ "corpus_date_range": [
+  "2018-05-04",
+  "2024-08-14"
+ ],
+ "corpus_est_tokens": 945447,
+ "in_corpus_affected_years": 1033,
+ "in_corpus_top_component_scoring_only": 476
+}

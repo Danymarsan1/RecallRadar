@@ -1,0 +1,202 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "Center display freezes, blacks out or reboots while driving",
+      "est_size": 200,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023],
+      "cited_ids": ["C00209", "C00325", "C00503", "C00506", "C00548", "C01730", "C01838", "C02156", "C03404", "C04548", "C05363", "C05556"],
+      "note": "The single screen carries speed, gear, turn-signal state, defrost and camera functions, so a reboot removes the driver's entire instrument panel. Estimated by counting complaints that describe the display blanking, freezing or rebooting; roughly a third say it happened while moving."
+    },
+    {
+      "name": "Automatic wipers unreliable and forced on whenever cruise/Autopilot is used",
+      "est_size": 200,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "cited_ids": ["C00529", "C01853", "C02888", "C03060", "C03512", "C04395", "C04750", "C05003", "C05101", "C05210", "C05458", "C05634"],
+      "note": "Wipers run on a dry windshield and fail in heavy rain, and the driver cannot disable auto mode while cruise is engaged; manual control lives in the touchscreen. Estimated from the large run of complaints that mention wiper behaviour, many of which are filed as part of a rain-visibility incident."
+    },
+    {
+      "name": "Side-repeater (blind-spot) camera washed out by the turn signal at night",
+      "est_size": 100,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023],
+      "cited_ids": ["C00743", "C00820", "C00866", "C01032", "C01086", "C01101", "C01427", "C01515", "C01747", "C01858", "C02294", "C02764"],
+      "note": "Light from the turn signal bleeds through the camera housing, blanking the blind-spot image exactly when it is needed. Estimated by counting complaints that describe this specific night-time washout; the manufacturer has redesigned the part in newer cars but treats the older one as a 'characteristic'."
+    },
+    {
+      "name": "Tail-light and headlight condensation",
+      "est_size": 50,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "cited_ids": ["C00186", "C00205", "C00385", "C00424", "C00451", "C03398", "C04871", "C05062", "C05078", "C05291", "C05439"],
+      "note": "Water inside the lamp assemblies dims the brake/turn lamps and is repeatedly described as 'normal' by service. Estimated by counting explicit condensation complaints; likely under-reported because the driver cannot see the lamps while driving."
+    },
+    {
+      "name": "Undercarriage aero shield tears off in rain",
+      "est_size": 100,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023],
+      "cited_ids": ["C00033", "C00034", "C00148", "C00189", "C00190", "C00204", "C00210", "C00263", "C00446", "C00732", "C01929", "C04251", "C05478"],
+      "note": "The composite tray absorbs water, drops and drags. Estimated by counting complaints naming the underbody/aero shield, rear bumper or diffuser detaching after wet driving; several owners report a service bulletin exists but they are still charged."
+    },
+    {
+      "name": "Software update buries defrost, wiper and seat controls in sub-menus",
+      "est_size": 150,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022],
+      "cited_ids": ["C00680", "C00682", "C00689", "C00696", "C00701", "C00710", "C00718", "C00729", "C00771", "C01074", "C01556", "C03271"],
+      "note": "A single interface change moved one-tap safety controls several levels deep. Estimated by counting complaints that name the version-11 style interface change; they span almost every model year that received it."
+    },
+    {
+      "name": "Backup camera blank, frozen or lagging",
+      "est_size": 250,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "cited_ids": ["C00025", "C00353", "C00549", "C01107", "C01188", "C01819", "C02195", "C03530", "C03780", "C04949", "C05006", "C05496"],
+      "note": "The rear view is delayed or missing, and several complaints (C01837, C03395, C04949) describe low-speed crashes into poles or parked cars. Estimated by counting camera-specific complaints; likely the largest single hardware-visibility complaint group."
+    },
+    {
+      "name": "A/C evaporator odour and rear vents blowing hot air",
+      "est_size": 30,
+      "model_years": [2018, 2019, 2020, 2021, 2022],
+      "cited_ids": ["C00188", "C00327", "C00328", "C00377", "C00437", "C00482", "C00646"],
+      "note": "Wet evaporator mould smell and rear-zone over-heating. Estimated by counting complaints that specifically describe smell or rear-vent heat; small because most owners file only when the smell is severe."
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "Loss of power-steering assist / steering wheel lock while driving",
+      "mechanism_hypothesis": "Steering-rack or steering-gear internal failure, water ingress at the rack connector, or a harness fault causes the electric power steering to drop out; the wheel can become fully or nearly locked and only recovers after a power cycle, sometimes not at all.",
+      "est_size": 400,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Heavily MY2023 and MY2024 (new deliveries), with a secondary MY2018–MY2022 tail of out-of-warranty rack or harness replacements.",
+      "time_trend": "Mostly T-14m or later, matching recent production; an older tail sits at T-40m to T-70m where owners were charged for rack replacement.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Multiple crashes: C04126 struck seven parked cars in a garage when the wheel locked; C04679 had a rack replaced and then crashed; C05567 hit two restaurant signs. Several owners describe losing steering at highway speed.",
+      "cited_ids": ["C04049", "C04067", "C04126", "C04166", "C04168", "C04354", "C04514", "C04679", "C05169", "C05190", "C05433", "C05567", "C05635"],
+      "why_not_noise": "Steering lock is not a preference or a wear item; dozens of unrelated owners describe the same sequence (warning message, then wheel lock) and service invoices confirm steering-rack replacement.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 2,
+      "name": "Front suspension ball-joint / lateral-link separation and wheel detachment",
+      "mechanism_hypothesis": "Upper or lower ball-joint stems snap, cast aluminium lateral/compliance links fracture, or their fasteners back out, allowing the wheel to splay or detach; in many reports the wheel and tyre are undamaged, indicating a self-initiated failure rather than crash damage.",
+      "est_size": 250,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Spread over MY2018–MY2024, with a strong MY2018–MY2021 tail and 2023–2024 cars appearing with under 500 miles.",
+      "time_trend": "Fairly steady across the band; the earliest entries (T-75m) are 2018 cars and new cars keep appearing at T-0.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "C00010 alleges a rollover with injury; C00397 is a rollover; C00254 describes a mangled car with biohazard markings and a popped ball joint; several reports show airbags not deploying.",
+      "cited_ids": ["C00010", "C00115", "C00129", "C00254", "C00338", "C00354", "C00381", "C00397", "C04619", "C04675", "C05258", "C05679"],
+      "why_not_noise": "The mechanism is physically specific (ball-joint stem snap, cast-arm fracture, loose fasteners), the affected wheel is usually intact, and the reports span independent owners as well as salvage-yard inspections.",
+      "confidence": 0.8
+    },
+    {
+      "rank": 3,
+      "name": "Phantom braking: unintended automatic emergency braking during cruise/Autopilot",
+      "mechanism_hypothesis": "Camera-only forward perception (radar removed or disabled) misclassifies oncoming trucks, shadows, overpasses, hill crests, heat mirage and pavement changes as in-lane obstacles, commanding hard deceleration through traffic-aware cruise control or automatic emergency braking; there is no plain cruise-control fallback.",
+      "est_size": 1300,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Broad, but densest in MY2021–MY2023, the cars delivered after radar was dropped; MY2018–MY2020 reports also increase after radar was disabled by software.",
+      "time_trend": "Present from T-75m but exploding from roughly T-30m onward, consistent with a fleet-wide software change rather than one model-year build issue.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Repeated 10–40 mph unintended decelerations at highway speed with following traffic; several complaints carry injury flags from the deceleration itself (C00979, C02626, C02878).",
+      "cited_ids": ["C01822", "C01843", "C02585", "C02774", "C02789", "C03461", "C03482", "C03576", "C04091", "C04224", "C04920", "C05595"],
+      "why_not_noise": "The car is commanding its own brakes at speed. Owners use incompatible vocabulary ('phantom', 'ghost', 'sudden slowdown', 'emergency stop') but describe the same false-object-detection mechanism on open, straight roads, and it recurs across many model years.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 4,
+      "name": "Unintended acceleration at low speed or from a stop",
+      "mechanism_hypothesis": "The car commands torque without driver input, often while the brake is depressed, driving it over kerbs and into buildings; possible causes include inverter/voltage transients, pedal-signal conflicts, or a drive-mode logic error, with AEB and parking warnings frequently failing to intervene.",
+      "est_size": 250,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Spread, with clusters in MY2021–MY2024 and a substantial MY2018–MY2020 group.",
+      "time_trend": "Steady across the whole band; no single software window explains all reports.",
+      "severity_class": "UNINTENDED_MOVEMENT",
+      "severity_evidence": "C00214 struck a pedestrian leaving a business; C02512 broke the driver's backbone; C03013 produced spinal compression fractures; C04277 involved several cars and fractured ribs; C04275 has a home camera video.",
+      "cited_ids": ["C00016", "C00199", "C00214", "C00269", "C00350", "C00399", "C01288", "C01881", "C02512", "C02569", "C03013", "C03132", "C03310", "C04277"],
+      "why_not_noise": "The manufacturer attributes many cases to pedal misapplication, but a substantial subset describe brake-pedal depression with continued acceleration, brake-to-the-floor, and simultaneous warnings (e.g. C04102, C04686, C05584), which is a distinct mechanism from simple driver error and is repeated by independent owners.",
+      "confidence": 0.7
+    },
+    {
+      "rank": 5,
+      "name": "Sudden loss of drive power / vehicle shutdown while moving",
+      "mechanism_hypothesis": "Rear or front drive-unit inverter, high-voltage controller, pyro fuse or power-conversion-system failure produces 'Unable to drive / Pull over safely' and an immediate loss of propulsion, power steering and sometimes brake assist; the low-voltage battery can also die and lock the car.",
+      "est_size": 250,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Broad; MY2021–MY2024 dominate recent entries, with a MY2018–MY2019 tail around power-conversion-system and 12V failures.",
+      "time_trend": "Continuous across the band, but denser from T-30m as 2022–2023 cars accumulated mileage.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "C03208 shut down on a highway with a wife and children aboard; C02137 died on Interstate 5 at night with a child; C05495 lost steering and brake power at 40k miles; C04639 stopped in an interstate lane.",
+      "cited_ids": ["C00391", "C00408", "C00777", "C01593", "C02137", "C02669", "C03208", "C04343", "C04431", "C04530", "C04907", "C05356", "C05495"],
+      "why_not_noise": "The failure is sudden, total and safety-critical; the same warning sequence appears across models and years and service invoices confirm drive-unit/inverter replacement.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 6,
+      "name": "Hydraulic brake failure / pedal to the floor",
+      "mechanism_hypothesis": "Loss of hydraulic pressure from a failed hydraulic control unit, chafed brake hose, or missing caliper hardware, sometimes paired with an acceleration event; the pedal goes soft or to the floor with no braking force.",
+      "est_size": 70,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "No strong year concentration; both early and recent cars.",
+      "time_trend": "Scattered across the whole band.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "C00037 and C00045 are brake-failure crashes with injury; C05347 describes the pedal going to the floor twice on public roads; C00217 drove through a garage door with a locked pedal.",
+      "cited_ids": ["C00037", "C00045", "C00173", "C00217", "C00823", "C02641", "C02869", "C04442", "C05347", "C05373", "C05435", "C05585"],
+      "why_not_noise": "Brake loss is not a wear-item complaint, and several cases are documented by service findings of missing or chafed hardware.",
+      "confidence": 0.7
+    },
+    {
+      "rank": 7,
+      "name": "Restraint system fault: passenger airbag disabled and airbags not deploying",
+      "mechanism_hypothesis": "Front-passenger occupant weight sensor or seat harness faults misclassify or disable the airbag, and the manufacturer's remedy pairs a new sensor with a redesigned airbag; separately, seat-belt buckles fail to latch and airbags do not deploy in severe impacts.",
+      "est_size": 450,
+      "model_years": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "The occupant-classification/seat-harness fault is widest in MY2017–MY2020; latching and post-delivery faults dominate MY2021–MY2024.",
+      "time_trend": "Present throughout; occupant-sensor reports increase toward the end as cars age out of warranty and owners are quoted for the repair.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "C02982 side-curtain airbags failed in a school-bus T-bone with head trauma; C05525 no airbags in a 60–65 mph head-on with TBI and fractures; C05637 airbags did not deploy with head injury; C03507 describes an adult's airbag staying off.",
+      "cited_ids": ["C00003", "C00032", "C00207", "C00488", "C02208", "C02554", "C02837", "C02982", "C03266", "C03532", "C05525", "C05637"],
+      "why_not_noise": "This is a life-safety system reported by hundreds of owners with the same part-level diagnosis (occupant sensor, seat harness, airbag), and the manufacturer's own invoices show the component-level repair.",
+      "confidence": 0.8
+    },
+    {
+      "rank": 8,
+      "name": "Thermal events: fires while parked, charging, driving or after crash",
+      "mechanism_hypothesis": "High-voltage battery or low-voltage/inverter electrical overheating leading to fire: garage fires while charging or parked, drive-unit and window-module overheating, and post-crash battery fires.",
+      "est_size": 50,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "No tight concentration; both early and late cars.",
+      "time_trend": "Scattered through the band.",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "C00449 frunk fire while parked in a driveway; C01875 car destroyed by fire; C01915 fatal crash with fire and death by thermal injury and smoke inhalation; C04995 passenger died after a crash fire; C05482 rollover with battery fire and severe injuries.",
+      "cited_ids": ["C00184", "C00355", "C00449", "C00492", "C00541", "C01875", "C01915", "C04096", "C04317", "C04672", "C04712", "C04995", "C05482"],
+      "why_not_noise": "A fire is self-evidently severe, and the reports describe independent, plausible electrical origins rather than crash-only fires.",
+      "confidence": 0.75
+    },
+    {
+      "rank": 9,
+      "name": "Front trunk / hood opening while driving",
+      "mechanism_hypothesis": "The front-trunk latch or its secondary catch releases in motion, letting the hood fly up and block the windshield; possible latch-sensor logic defect and insufficient secondary retention.",
+      "est_size": 25,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Sparse and spread across MY2018–MY2024.",
+      "time_trend": "Scattered, with several recent entries after a latch-logic software update.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "C02334 hood smashed the windshield on a 202-mile car with over $4,000 damage; C02205 broke the windshield; C02553 opened while the car was on a transport truck.",
+      "cited_ids": ["C00219", "C02205", "C02334", "C02553", "C03922", "C05389", "C05651"],
+      "why_not_noise": "The consequence is immediate total loss of forward visibility at speed, the mechanism is specific to the latch, and multiple independent owners describe it.",
+      "confidence": 0.7
+    },
+    {
+      "rank": 10,
+      "name": "Cabin heater / defrost failure in cold weather",
+      "mechanism_hypothesis": "PTC heater, heat pump, supermanifold or sensor failure disables cabin heating and windshield defrost, allowing the glass to ice over from the inside in sub-freezing weather; often only reproducible when cold.",
+      "est_size": 180,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "year_concentration": "Densest in MY2020–MY2024 heat-pump cars, with a MY2018–MY2019 PTC-heater tail.",
+      "time_trend": "Clustered in the later, winter-season entries from about T-30m to T-0.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "C00339 owner reached frostbite and hypothermia symptoms; C02365 seven hours at 15F with heat failing; C02860 infant taken to hospital in a 30F car; C00342 windshield iced over while driving.",
+      "cited_ids": ["C00339", "C00342", "C00751", "C00817", "C02365", "C02860", "C02892", "C02984", "C03249", "C04487", "C04921", "C05187"],
+      "why_not_noise": "Without heat there is no defrost and the windshield ices from the inside; the service diagnoses point to the same hardware (PTC heater, supermanifold, heat pump), so this is a visibility failure, not a comfort complaint.",
+      "confidence": 0.8
+    }
+  ]
+}

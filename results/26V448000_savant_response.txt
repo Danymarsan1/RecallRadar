@@ -1,0 +1,188 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "Rear liftgate applique/panel cracking",
+      "est_size": 600,
+      "model_years": [2002, 2003, 2004, 2005, 2006, 2011, 2012, 2013, 2014, 2015, 2016],
+      "cited_ids": ["C13000", "C13006", "C13007", "C13062", "C13121", "C13124", "C13167", "C13169", "C13184", "C13185", "C13205", "C13226", "C13228", "C13240", "C13248"],
+      "note": "Mostly a cosmetic/structural nuisance: a vertical crack develops below the rear glass, often around the emblem. A minority progress to loose glass or liftgate detachment."
+    },
+    {
+      "name": "Hood paint bubbling and corrosion",
+      "est_size": 450,
+      "model_years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018],
+      "cited_ids": ["C14671", "C15087", "C15533", "C16405", "C16577", "C17087", "C17117", "C19537", "C19712", "C20010", "C20020", "C20042", "C20126", "C20148", "C20152"],
+      "note": "Paint blistering/peeling at the hood edge, usually over aluminum. Cosmetic in most reports but can expose bare metal and is frequently denied as warranty."
+    },
+    {
+      "name": "APIM/SYNC infotainment blackout or lock-up",
+      "est_size": 250,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "cited_ids": ["C21578", "C22778", "C22786", "C23819", "C23972", "C25267", "C25271", "C25570", "C26139", "C26335", "C26541", "C26842", "C26893"],
+      "note": "Screen goes blank, freezes, or reboots; often takes backup camera and climate controls with it. Mostly infotainment nuisance, but camera loss has safety implications."
+    },
+    {
+      "name": "Interior door-panel delamination",
+      "est_size": 120,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "cited_ids": ["C23889", "C24744", "C25414", "C25851", "C26898", "C27035"],
+      "note": "Vinyl/armrest material separates from the door panel. Cosmetic and inconvenient, though a loosely hanging panel can obstruct controls."
+    },
+    {
+      "name": "Sun-visor mounting bracket fracture",
+      "est_size": 80,
+      "model_years": [2004, 2005, 2007, 2008, 2010, 2012, 2013, 2014, 2015, 2016, 2017],
+      "cited_ids": ["C16527", "C16528", "C18228", "C18646", "C19691"],
+      "note": "Plastic mounting bracket cracks and the visor drops. Usually nuisance; can obstruct the driver’s view if it falls while driving."
+    },
+    {
+      "name": "Rear windshield wiper motor/switch failure",
+      "est_size": 100,
+      "model_years": [1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019],
+      "cited_ids": ["C08028", "C08443", "C10150", "C10914", "C13017"],
+      "note": "Rear wiper becomes inoperable or operates intermittently. Nuisance in dry use, but a visibility problem in rain/snow."
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "Exhaust/carbon-monoxide intrusion into passenger cabin under load",
+      "mechanism_hypothesis": "Exhaust gas is drawn into the cabin through rear body vents/seams and the HVAC intake, especially during acceleration, uphill driving, rear HVAC use, or recirculation. Sulfur/rotten-egg odor plus CO exposure causes headache, nausea, dizziness, and in some reports loss of consciousness or crashes.",
+      "est_size": 850,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "year_concentration": "Heavily concentrated in 2011-2017; also reported on 2018-2020.",
+      "time_trend": "Present throughout the corpus, but complaint volume rises sharply in the last 24 months of the freeze window as owners began testing with CO detectors.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "Narratives describe CO detector alarms, headaches, nausea, dizziness, passing out, and crashes; multiple owners report symptoms recurring after dealer repairs.",
+      "cited_ids": ["C21066", "C21077", "C21082", "C21108", "C21120", "C21228", "C21258", "C21301", "C24536", "C24739", "C24757", "C26357", "C26391", "C26458"],
+      "why_not_noise": "The odor is corroborated by CO alarms and systemic symptoms; independent reports point to rear vents, HVAC behavior, and exhaust leakage rather than a single cosmetic odor.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 2,
+      "name": "Electric power-steering assist loss or lock-up",
+      "mechanism_hypothesis": "The electric power steering control module/motor-position sensor or the rack-mounted assist motor fails, disabling or locking steering. Failure can occur at speed and may reset only after ignition cycling.",
+      "est_size": 1200,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "year_concentration": "Dense in 2011-2013 and 2015-2017; also reported for 2014 and 2018-2020.",
+      "time_trend": "Persistent across the corpus; complaints continue through T-0m.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Owners report the steering wheel seizing or becoming nearly impossible to turn while driving, near-collisions, and dealer quotes of roughly $2,000+ for rack replacement.",
+      "cited_ids": ["C23001", "C25183", "C25185", "C25186", "C25194", "C25195", "C25202", "C25207", "C25212", "C25225", "C25230", "C25238", "C25255", "C25265", "C25270"],
+      "why_not_noise": "Repeated across many VINs and model years, with a plausible common failure in the electric steering hardware and documented loss of control risk.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 3,
+      "name": "Rear suspension toe-link fracture causing loss of directional control",
+      "mechanism_hypothesis": "The rear toe link or its weld/bushing fractures, allowing the rear wheel to steer independently. The vehicle can fishtail, spin, or roll over, especially at highway speed.",
+      "est_size": 350,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017],
+      "year_concentration": "Mostly 2013-2017, with 2011-2012 reports also present.",
+      "time_trend": "Increases in the later half of the corpus after repeated replacement campaigns; some replacement parts also failed.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Reports describe the rear toe link snapping at speed, violent fishtailing across lanes, and crashes; some owners had the part replaced more than once.",
+      "cited_ids": ["C25171", "C25198", "C25200", "C25297", "C25944", "C26007", "C26135", "C26308", "C26565", "C26928"],
+      "why_not_noise": "A specific suspension part is identified as fractured or detached; the consequence is loss of steering control, not just noise or alignment drift.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 4,
+      "name": "Internal water-pump failure leading to coolant/oil mixing and engine seizure",
+      "mechanism_hypothesis": "The water pump is mounted inside the engine. Seal or bearing failure leaks coolant into the oiling system, causing overheating and catastrophic engine damage, often without prior warning.",
+      "est_size": 450,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017],
+      "year_concentration": "Concentrated in the 2011-2017 V6 engine applications.",
+      "time_trend": "Steady across the corpus, with a growing number of late complaints about coolant loss and seized engines.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Narratives describe coolant loss, overheating, engine seizure, and repair estimates ranging from roughly $3,000 to $8,000.",
+      "cited_ids": ["C25167", "C25261", "C25268", "C26755", "C26790", "C26820", "C26838", "C26847", "C26947", "C26962", "C26963", "C27007", "C27008", "C27029", "C27031"],
+      "why_not_noise": "The failure is a sealed internal component that can destroy the engine; owners report sudden overheating and no warning, not a cosmetic coolant drip.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 5,
+      "name": "Front seat-back recliner bolt/pin fracture",
+      "mechanism_hypothesis": "The upper seat-back recliner bolt or pivot pin fractures under normal loading. The seat back collapses rearward, pulling the driver from the steering wheel and pedals and injuring rear occupants.",
+      "est_size": 180,
+      "model_years": [1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+      "year_concentration": "Widespread across older and newer generations; many reports in 1990s-2000s and again in the 2010s.",
+      "time_trend": "No narrow time window; the same failure mode recurs over decades.",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "Drivers report the seat collapsing while driving, having to grab the steering wheel, and rear-seat passengers being struck; some injuries are reported.",
+      "cited_ids": ["C08905", "C09365", "C09554", "C10056", "C10057", "C10062", "C10064", "C10068", "C10148", "C10209", "C10226", "C10260", "C10299", "C10318", "C10323"],
+      "why_not_noise": "The failure removes driver support and control; multiple reported injuries and a consistent broken-bolt mechanism distinguish it from seat comfort complaints.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 6,
+      "name": "Rear liftgate glass hinge/strut separation",
+      "mechanism_hypothesis": "Hinge pins or ball-stud brackets corrode or fatigue, allowing the gas struts to detach and the heavy glass panel to fall. The glass can shatter or strike occupants.",
+      "est_size": 250,
+      "model_years": [1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+      "year_concentration": "Strong in 2002-2005 and again in 2011-2016.",
+      "time_trend": "Persistent; many late complaints say prior hinge repairs did not last.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "Owners describe the glass falling on their heads or hands, exploding into the vehicle, and hinge repairs recurring.",
+      "cited_ids": ["C12891", "C14789", "C15037", "C16580", "C16636", "C16651", "C16703", "C16705", "C17126", "C17127", "C17128", "C17494", "C17495", "C17614", "C17616"],
+      "why_not_noise": "A supported glass assembly detaches and breaks; the mechanism is mechanical fatigue/corrosion, not misuse.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 7,
+      "name": "Automatic transmission internal failure with hard shift or loss of drive",
+      "mechanism_hypothesis": "Valve body, solenoid, bearing, band, or torque-converter wear causes harsh engagement, slipping, and loss of forward or reverse drive, sometimes suddenly at speed.",
+      "est_size": 1000,
+      "model_years": [2002, 2003, 2004, 2005, 2006, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "year_concentration": "Two dense bands: 2002-2006 and 2014-2020.",
+      "time_trend": "Recurs throughout the corpus and continues to the freeze date.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Owners report sudden loss of drive, violent slamming into gear, and rebuild or replacement costs of roughly $2,000-$5,000.",
+      "cited_ids": ["C14008", "C14010", "C14011", "C14017", "C14029", "C14030", "C14039", "C14041", "C14048", "C14058", "C14059", "C14062", "C14079", "C14086", "C14094"],
+      "why_not_noise": "The transmission stops transmitting torque or engages violently; multiple independent shops identify internal failure rather than normal wear.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 8,
+      "name": "Electronic throttle-body failure causing limp mode or sudden stall",
+      "mechanism_hypothesis": "The electronic throttle actuator, motor, or position sensor fails, commanding reduced power or stalling. The accelerator can become unresponsive or the throttle can stick.",
+      "est_size": 600,
+      "model_years": [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "year_concentration": "Dense in 2011-2020, with earlier reports on the same electronic throttle family.",
+      "time_trend": "Persistent and increasingly reported near T-0m, with parts back-orders mentioned.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Owners report the wrench light appearing while the vehicle loses acceleration on highways or in intersections; some describe near-misses.",
+      "cited_ids": ["C20230", "C20234", "C20242", "C20243", "C20245", "C20250", "C20252", "C20258", "C20270", "C20277", "C20280", "C20286"],
+      "why_not_noise": "The failure cuts motive power without warning and has a concrete electronic-throttle mechanism repeated across many vehicles.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 9,
+      "name": "Seat-belt buckle/latch and rear inflatable-belt restraint failures",
+      "mechanism_hypothesis": "Buckle springs or latches fail, leaving belts unable to latch or unlatch, or the rear inflatable seat-belt connector/harness fails and disables the restraint system.",
+      "est_size": 300,
+      "model_years": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020],
+      "year_concentration": "Older vehicles dominate buckle failures; 2011-2016 vehicles dominate rear inflatable-belt/SRS faults.",
+      "time_trend": "Continuous across the corpus.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "Owners had to cut belts to free occupants, report belts unlatching while driving, and note airbag-light faults that disable the SRS system.",
+      "cited_ids": ["C09073", "C10016", "C10145", "C10190", "C10919", "C11674", "C12016", "C12040", "C12041", "C12260", "C12477", "C12910", "C13408", "C14057", "C14321"],
+      "why_not_noise": "These are primary restraint failures; the belt either will not hold or cannot release, with safety consequences in a crash.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 10,
+      "name": "Exterior A-pillar/roof-rail trim detachment at highway speed",
+      "mechanism_hypothesis": "Plastic clips or adhesive fail; the long exterior trim separates from the windshield or roof rail and becomes a flying projectile. Repeat repairs often fail.",
+      "est_size": 300,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021],
+      "year_concentration": "Mostly 2013-2019, with earlier and later vehicles also reported.",
+      "time_trend": "Increases toward the freeze date as more vehicles age into the failure.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "Owners report trim flying off at 60-75 mph, striking other vehicles or forcing evasive maneuvers; some had repeat failures after repair.",
+      "cited_ids": ["C20006", "C20143", "C20739", "C24847", "C24848", "C25132", "C25355", "C25379", "C25736", "C26264", "C26265", "C26433"],
+      "why_not_noise": "The part detaches while the vehicle is moving and creates a road hazard for other traffic; multiple complaints describe near-misses or hits.",
+      "confidence": 0.85
+    }
+  ]
+}

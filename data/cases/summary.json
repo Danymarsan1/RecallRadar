@@ -1,0 +1,288 @@
+[
+ {
+  "campaign": "26V448000",
+  "make": "FORD",
+  "models": [
+   "EXPLORER"
+  ],
+  "alias": "PLATFORM_A",
+  "affected_years": [
+   "2016",
+   "2017",
+   "2018",
+   "2019"
+  ],
+  "component": [
+   "STRUCTURE:BODY"
+  ],
+  "units": 288314,
+  "recall_date": "2026-07-14",
+  "earliest_related_investigation_open": "2023-01-27",
+  "related_investigations": [
+   {
+    "action": "PE23001",
+    "model": "EXPLORER",
+    "year": "2016",
+    "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+    "open": "2023-01-27",
+    "close": "20240208",
+    "campno": "24V031",
+    "subject": "Windshield trim molding Item detachment"
+   },
+   {
+    "action": "PE23001",
+    "model": "EXPLORER",
+    "year": "2017",
+    "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+    "open": "2023-01-27",
+    "close": "20240208",
+    "campno": "24V031",
+    "subject": "Windshield trim molding Item detachment"
+   },
+   {
+    "action": "PE23001",
+    "model": "EXPLORER",
+    "year": "2018",
+    "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+    "open": "2023-01-27",
+    "close": "20240208",
+    "campno": "24V031",
+    "subject": "Windshield trim molding Item detachment"
+   },
+   {
+    "action": "PE23001",
+    "model": "EXPLORER",
+    "year": "2019",
+    "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+    "open": "2023-01-27",
+    "close": "20240208",
+    "campno": "24V031",
+    "subject": "Windshield trim molding Item detachment"
+   }
+  ],
+  "freeze_date": "2022-07-27",
+  "defect_description": "Ford Motor Company (Ford) is recalling certain 2016-2019 Explorer vehicles. The roof rail covers may come loose and detach from the vehicle.",
+  "consequence": "A detached roof rail cover can create a road hazard, increasing the risk of a crash.",
+  "complaints_unique_pre_freeze": 27050,
+  "complaints_in_corpus": 27050,
+  "corpus_date_range": [
+   "1995-01-06",
+   "2022-07-27"
+  ],
+  "corpus_est_tokens": 3016482,
+  "in_corpus_affected_years": 2164,
+  "in_corpus_top_component_scoring_only": 2701
+ },
+ {
+  "campaign": "26V495000",
+  "make": "RAM",
+  "models": [
+   "1500"
+  ],
+  "alias": "PLATFORM_B",
+  "affected_years": [
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "component": [
+   "SEAT BELTS:REAR/OTHER:ANCHORAGE"
+  ],
+  "units": 1271294,
+  "recall_date": "2026-07-30",
+  "earliest_related_investigation_open": null,
+  "related_investigations": [],
+  "freeze_date": "2026-01-30",
+  "defect_description": "Chrysler (FCA US, LLC) is recalling certain 2019-2026 Ram 1500 vehicles. The second-row center and left-side seat belt buckle anchors may have been improperly installed. As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 210, \"Seat Belt Assembly Anchorages.\"",
+  "consequence": "An improperly installed seat belt buckle anchor may fail to properly restrain occupants, increasing the risk of injury during a crash.",
+  "complaints_unique_pre_freeze": 10531,
+  "complaints_in_corpus": 10531,
+  "corpus_date_range": [
+   "2013-02-02",
+   "2026-01-30"
+  ],
+  "corpus_est_tokens": 1585469,
+  "in_corpus_affected_years": 3428,
+  "in_corpus_top_component_scoring_only": 127
+ },
+ {
+  "campaign": "25V741000",
+  "make": "JEEP",
+  "models": [
+   "GRAND CHEROKEE",
+   "WRANGLER"
+  ],
+  "alias": "PLATFORM_C",
+  "affected_years": [
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "component": [
+   "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY"
+  ],
+  "units": 320068,
+  "recall_date": "2025-10-30",
+  "earliest_related_investigation_open": null,
+  "related_investigations": [],
+  "freeze_date": "2025-04-30",
+  "defect_description": "Chrysler (FCA US, LLC) is recalling certain 2020-2025 Jeep Wrangler 4Xe and 2022-2026 Grand Cherokee 4Xe vehicles. The high voltage battery may fail internally and lead to a vehicle fire while parked or driving.",
+  "consequence": "A vehicle fire can increase the risk of injury.",
+  "complaints_unique_pre_freeze": 41413,
+  "complaints_in_corpus": 21137,
+  "corpus_date_range": [
+   "2014-12-16",
+   "2025-04-30"
+  ],
+  "corpus_est_tokens": 3013060,
+  "in_corpus_affected_years": 2398,
+  "in_corpus_top_component_scoring_only": 6600
+ },
+ {
+  "campaign": "25V092000",
+  "make": "TESLA",
+  "models": [
+   "MODEL 3",
+   "MODEL Y"
+  ],
+  "alias": "PLATFORM_D",
+  "affected_years": [
+   "2023"
+  ],
+  "component": [
+   "STEERING:ELECTRIC POWER ASSIST SYSTEM"
+  ],
+  "units": 376241,
+  "recall_date": "2025-02-14",
+  "earliest_related_investigation_open": null,
+  "related_investigations": [],
+  "freeze_date": "2024-08-14",
+  "defect_description": "Tesla, Inc. (Tesla) is recalling certain 2023 Model 3 and Model Y vehicles operating software prior to 2023.38.4.  The printed circuit board for the electronic power steering assist may experience an overstress condition, causing a loss of power steering assist when the vehicle reaches a stop and then accelerates again. ",
+  "consequence": "A loss of power steering assist can require greater steering effort, especially at low speeds, increasing the risk of a crash. ",
+  "complaints_unique_pre_freeze": 5703,
+  "complaints_in_corpus": 5703,
+  "corpus_date_range": [
+   "2018-05-04",
+   "2024-08-14"
+  ],
+  "corpus_est_tokens": 945447,
+  "in_corpus_affected_years": 1033,
+  "in_corpus_top_component_scoring_only": 476
+ },
+ {
+  "campaign": "26V369000",
+  "make": "FORD",
+  "models": [
+   "FOCUS"
+  ],
+  "alias": "PLATFORM_E",
+  "affected_years": [
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018"
+  ],
+  "component": [
+   "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER"
+  ],
+  "units": 257868,
+  "recall_date": "2026-06-09",
+  "earliest_related_investigation_open": "2023-09-15",
+  "related_investigations": [
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2012",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2013",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2014",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2015",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2016",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2017",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   },
+   {
+    "action": "RQ23006",
+    "model": "FOCUS",
+    "year": "2018",
+    "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+    "open": "2023-09-15",
+    "close": "20241220",
+    "campno": "",
+    "subject": "Loss of Motive Power"
+   }
+  ],
+  "freeze_date": "2023-03-15",
+  "defect_description": "Ford Motor Company (Ford) is recalling certain 2012-2018 Focus vehicles previously repaired incorrectly under recall number 18V735. The Canister Purge Valve (CPV) may malfunction, causing the engine to stall unexpectedly while driving. ",
+  "consequence": "An engine that stalls while driving increases the risk of a crash.",
+  "complaints_unique_pre_freeze": 19669,
+  "complaints_in_corpus": 19669,
+  "corpus_date_range": [
+   "1999-10-29",
+   "2023-03-15"
+  ],
+  "corpus_est_tokens": 2687626,
+  "in_corpus_affected_years": 10014,
+  "in_corpus_top_component_scoring_only": 1034
+ }
+]

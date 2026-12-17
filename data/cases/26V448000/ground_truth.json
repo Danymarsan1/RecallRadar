@@ -1,0 +1,74 @@
+{
+ "campaign": "26V448000",
+ "make": "FORD",
+ "models": [
+  "EXPLORER"
+ ],
+ "alias": "PLATFORM_A",
+ "affected_years": [
+  "2016",
+  "2017",
+  "2018",
+  "2019"
+ ],
+ "component": [
+  "STRUCTURE:BODY"
+ ],
+ "units": 288314,
+ "recall_date": "2026-07-14",
+ "earliest_related_investigation_open": "2023-01-27",
+ "related_investigations": [
+  {
+   "action": "PE23001",
+   "model": "EXPLORER",
+   "year": "2016",
+   "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+   "open": "2023-01-27",
+   "close": "20240208",
+   "campno": "24V031",
+   "subject": "Windshield trim molding Item detachment"
+  },
+  {
+   "action": "PE23001",
+   "model": "EXPLORER",
+   "year": "2017",
+   "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+   "open": "2023-01-27",
+   "close": "20240208",
+   "campno": "24V031",
+   "subject": "Windshield trim molding Item detachment"
+  },
+  {
+   "action": "PE23001",
+   "model": "EXPLORER",
+   "year": "2018",
+   "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+   "open": "2023-01-27",
+   "close": "20240208",
+   "campno": "24V031",
+   "subject": "Windshield trim molding Item detachment"
+  },
+  {
+   "action": "PE23001",
+   "model": "EXPLORER",
+   "year": "2019",
+   "component": "STRUCTURE:BODY:ROOF AND PILLARS",
+   "open": "2023-01-27",
+   "close": "20240208",
+   "campno": "24V031",
+   "subject": "Windshield trim molding Item detachment"
+  }
+ ],
+ "freeze_date": "2022-07-27",
+ "defect_description": "Ford Motor Company (Ford) is recalling certain 2016-2019 Explorer vehicles. The roof rail covers may come loose and detach from the vehicle.",
+ "consequence": "A detached roof rail cover can create a road hazard, increasing the risk of a crash.",
+ "complaints_unique_pre_freeze": 27050,
+ "complaints_in_corpus": 27050,
+ "corpus_date_range": [
+  "1995-01-06",
+  "2022-07-27"
+ ],
+ "corpus_est_tokens": 3016482,
+ "in_corpus_affected_years": 2164,
+ "in_corpus_top_component_scoring_only": 2701
+}

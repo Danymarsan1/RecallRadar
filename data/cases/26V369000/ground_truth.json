@@ -1,0 +1,107 @@
+{
+ "campaign": "26V369000",
+ "make": "FORD",
+ "models": [
+  "FOCUS"
+ ],
+ "alias": "PLATFORM_E",
+ "affected_years": [
+  "2012",
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018"
+ ],
+ "component": [
+  "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER"
+ ],
+ "units": 257868,
+ "recall_date": "2026-06-09",
+ "earliest_related_investigation_open": "2023-09-15",
+ "related_investigations": [
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2012",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2013",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2014",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2015",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2016",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2017",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  },
+  {
+   "action": "RQ23006",
+   "model": "FOCUS",
+   "year": "2018",
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:EVAPORATIVE EMISSIONS:CANISTER",
+   "open": "2023-09-15",
+   "close": "20241220",
+   "campno": "",
+   "subject": "Loss of Motive Power"
+  }
+ ],
+ "freeze_date": "2023-03-15",
+ "defect_description": "Ford Motor Company (Ford) is recalling certain 2012-2018 Focus vehicles previously repaired incorrectly under recall number 18V735. The Canister Purge Valve (CPV) may malfunction, causing the engine to stall unexpectedly while driving. ",
+ "consequence": "An engine that stalls while driving increases the risk of a crash.",
+ "complaints_unique_pre_freeze": 19669,
+ "complaints_in_corpus": 19669,
+ "corpus_date_range": [
+  "1999-10-29",
+  "2023-03-15"
+ ],
+ "corpus_est_tokens": 2687626,
+ "in_corpus_affected_years": 10014,
+ "in_corpus_top_component_scoring_only": 1034
+}

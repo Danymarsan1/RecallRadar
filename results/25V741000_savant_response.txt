@@ -1,0 +1,195 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "Uconnect/center-display delamination with phantom touch",
+      "est_size": 900,
+      "model_years": [2018, 2019, 2020, 2021, 2022],
+      "cited_ids": ["C17464", "C17545", "C17554", "C17555", "C18340", "C18342", "C18430", "C18552"],
+      "note": "Rough estimate from repeated screen-delamination/ghost-touch narratives across the corpus; not an exact tally. Safety-adjacent because the display controls climate, camera, phone, and some vehicle settings."
+    },
+    {
+      "name": "Paint bubbling and hinge corrosion",
+      "est_size": 600,
+      "model_years": [2007, 2012, 2014, 2018, 2019, 2020, 2021],
+      "cited_ids": ["C11504", "C11608", "C12170", "C19457", "C19501", "C20005", "C20855", "C21015", "C21114"],
+      "note": "Rough estimate from repeated paint-bubble/hinge-corrosion complaints. Mostly cosmetic, but hinge corrosion is also reported as a structural concern."
+    },
+    {
+      "name": "Water intrusion into cabin",
+      "est_size": 500,
+      "model_years": [2007, 2011, 2012, 2014, 2016, 2017, 2018, 2019],
+      "cited_ids": ["C10169", "C10172", "C10516", "C10738", "C12004", "C12297", "C12515", "C14158"],
+      "note": "Rough estimate from repeated door/freedom-top/sunroof leak complaints. Nuisance-to-hazard cluster because water reaches electrical areas and causes mold."
+    },
+    {
+      "name": "Fuel-filler spitback/overflow",
+      "est_size": 1200,
+      "model_years": [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013],
+      "cited_ids": ["C03425", "C04375", "C04446", "C04564", "C04643", "C04981", "C05010", "C05181", "C05209", "C05369", "C05492", "C05590", "C05604", "C05630", "C05734"],
+      "note": "Rough estimate from repeated refueling-overflow narratives. Frequent nuisance but fire-adjacent because fuel escapes near the vehicle and pump."
+    },
+    {
+      "name": "Sun visor detachment",
+      "est_size": 300,
+      "model_years": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+      "cited_ids": ["C17707", "C18025", "C18254", "C19139", "C20570", "C20682", "C20738"],
+      "note": "Rough estimate from repeated visor-falling complaints. Nuisance-to-safety because the visor can drop into the driver's field of view."
+    },
+    {
+      "name": "Lug-nut swelling",
+      "est_size": 250,
+      "model_years": [2013, 2015, 2018, 2020],
+      "cited_ids": ["C08419", "C09535", "C09743", "C11847", "C11848", "C18019", "C18252"],
+      "note": "Rough estimate from repeated swollen lug-nut complaints. Wear-item nuisance that can prevent roadside wheel removal."
+    },
+    {
+      "name": "HVAC heater-core/blend-door failure",
+      "est_size": 400,
+      "model_years": [2002, 2004, 2011, 2012, 2013, 2015],
+      "cited_ids": ["C04619", "C04938", "C05438", "C07223", "C07342", "C07607", "C08177"],
+      "note": "Rough estimate from repeated no-heat/defrost and blend-door complaints. Nuisance with visibility impact in cold weather."
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "Electronic park-engagement failure causing rollaway",
+      "mechanism_hypothesis": "The monostable electronic shifter/auto-park logic can indicate or fail to achieve Park while the transmission remains in reverse or neutral; door-open auto-park is not a reliable backstop.",
+      "est_size": 1400,
+      "model_years": [2014, 2015],
+      "year_concentration": "Dominated by 2014-2015 complaints in the corpus; later years appear mostly as related shifter/service-shifter complaints.",
+      "time_trend": "Persistent across many T- windows after the 2014-2015 model years entered service; no single burst.",
+      "severity_class": "UNINTENDED_MOVEMENT",
+      "severity_evidence": "Cited IDs include reported rollaways with garage/building impacts and injuries (e.g., C03358, C04728, C04831); several others report crashes after Park was selected.",
+      "cited_ids": ["C03358", "C03381", "C03384", "C03395", "C04049", "C04069", "C04724", "C04727", "C04728", "C04753", "C04766", "C04802", "C04803", "C04831"],
+      "why_not_noise": "Repeated mechanism-specific narratives: driver believes Park is engaged, exits, and the vehicle moves. Rough count by pattern matching across the corpus; severity and repetition make it a top signal.",
+      "confidence": 0.95
+    },
+    {
+      "rank": 2,
+      "name": "Oil cooler/filter housing crack with oil onto exhaust",
+      "mechanism_hypothesis": "Plastic oil-filter/cooler housing cracks or seals fail, releasing engine oil into the engine valley and down onto hot exhaust/transmission surfaces.",
+      "est_size": 800,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017],
+      "year_concentration": "Concentrated in 2014-2016 complaints, with related reports on adjacent years using the same engine family.",
+      "time_trend": "Increasing reports as vehicles age; persists across many T- windows.",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "Cited complaints report oil pooling on hot parts, smoke, and fire risk (e.g., C04338, C04504, C06090); some report engine damage or near-fire.",
+      "cited_ids": ["C04338", "C04504", "C04809", "C04810", "C05013", "C05321", "C05757", "C05899", "C06090", "C06272", "C06305", "C06378", "C06383", "C06769", "C06781"],
+      "why_not_noise": "A single plausible mechanism is repeatedly described: cracked plastic housing, oil in the valley, oil on exhaust. Rough count from recurring part-specific narratives; fire potential elevates it.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 3,
+      "name": "Alternator diode failure causing smoke/fire and vehicle stall",
+      "mechanism_hypothesis": "Alternator diode thermal failure creates a short, overheats or burns the alternator, and can damage the battery, PCM, and wiring; electrical voltage collapses while driving.",
+      "est_size": 700,
+      "model_years": [2011, 2012, 2013, 2014],
+      "year_concentration": "Mostly 2011-2014; complaints repeatedly note the same failure for different alternator ratings.",
+      "time_trend": "Persistent across the corpus; often reported after several years of service.",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "Cited IDs report smoking alternators, melted wiring, battery damage, and in some cases visible fire (e.g., C04139, C04853, C05884, C06065).",
+      "cited_ids": ["C03348", "C03421", "C03467", "C03519", "C04139", "C04853", "C05592", "C05606", "C05628", "C05766", "C05792", "C05884", "C06029", "C06059", "C06065"],
+      "why_not_noise": "Narratives converge on an electrical burning/smoking mechanism affecting charging and engine operation. Rough count by alternator-specific complaints; fire evidence makes it high priority.",
+      "confidence": 0.88
+    },
+    {
+      "rank": 4,
+      "name": "Brake-booster water intrusion with loss of braking assist",
+      "mechanism_hypothesis": "Water reaches the brake booster, causing corrosion or vacuum failure; the brake pedal becomes hard, braking assist is lost, and stopping distance increases suddenly.",
+      "est_size": 450,
+      "model_years": [2011, 2012, 2013],
+      "year_concentration": "Concentrated in 2011-2013 model years in the cited complaints.",
+      "time_trend": "Repeated before and after booster-related repairs; failures recur across T- windows.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Cited IDs include hard-pedal/no-assist events and crashes with injuries (e.g., C03418, C05790, C08035).",
+      "cited_ids": ["C03418", "C03566", "C04762", "C05141", "C05546", "C05612", "C05790", "C06030", "C06109", "C06847", "C07049", "C07176", "C07227", "C07239", "C07352"],
+      "why_not_noise": "Repeated mechanism-specific brake-loss narratives, including recurrence after repair. Rough count by booster/brake-failure language; crash evidence elevates it.",
+      "confidence": 0.85
+    },
+    {
+      "rank": 5,
+      "name": "Fuel-pump relay/TIPM stall and no-start",
+      "mechanism_hypothesis": "The fuel-pump relay inside the power distribution module fails open or intermittently, cutting fuel while running or preventing restart.",
+      "est_size": 2500,
+      "model_years": [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015],
+      "year_concentration": "Broad; 2011-2013 are heavily represented, with earlier and later years also reporting the same stall/no-start pattern.",
+      "time_trend": "Persistent across the whole corpus; many complaints describe repeated failures after attempted repairs.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Cited IDs include stalls in traffic and at speed, with loss of power steering and brakes (e.g., C03359, C03669, C03737, C03887).",
+      "cited_ids": ["C03359", "C03360", "C03547", "C03630", "C03669", "C03724", "C03737", "C03803", "C03887", "C03951", "C04235", "C05114", "C05199", "C05760", "C05825"],
+      "why_not_noise": "Converging stall/no-start narratives tied to the same fuel-pump relay/TIPM mechanism, often with parts unavailable. Rough count by recurring stall/no-start language; very high volume and safety impact.",
+      "confidence": 0.92
+    },
+    {
+      "rank": 6,
+      "name": "Ignition-switch unintended shutoff",
+      "mechanism_hypothesis": "The ignition switch can rotate from Run to Accessory/Off while driving, disabling engine, power steering, power brakes, and airbag functionality.",
+      "est_size": 1800,
+      "model_years": [2005, 2006, 2007, 2009, 2011],
+      "year_concentration": "Heavily 2005-2007, with later reports on 2009-2011 vehicles.",
+      "time_trend": "Persistent across many T- windows; complaints continue after prior repairs.",
+      "severity_class": "LOSS_OF_MOTIVE_POWER",
+      "severity_evidence": "Cited IDs include stalls at speed, steering loss, crashes, and airbag non-deployment (e.g., C03538, C03542, C04220, C04233).",
+      "cited_ids": ["C03354", "C03365", "C03387", "C03407", "C03408", "C03500", "C03538", "C03559", "C03635", "C03636", "C03740", "C03744", "C03783", "C03935", "C04020"],
+      "why_not_noise": "A consistent mechanism is described: unintended ignition position change, loss of motive power and assist systems. Rough count by ignition-position narratives; crash evidence elevates it.",
+      "confidence": 0.9
+    },
+    {
+      "rank": 7,
+      "name": "Front-end death wobble / sustained steering oscillation",
+      "mechanism_hypothesis": "Worn or underdamped front track bar, ball joints, tie rods, or steering damper allow a bump-induced harmonic oscillation of the front axle and steering wheel.",
+      "est_size": 1100,
+      "model_years": [1999, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021],
+      "year_concentration": "Broad across many model years; no single-year dominance.",
+      "time_trend": "Persistent across the entire corpus; repeated reports in every era represented.",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "Cited IDs describe loss of steering control at highway speed, needing near-stop to end the oscillation; one cites a crash (C04939).",
+      "cited_ids": ["C03361", "C03377", "C03380", "C03388", "C03428", "C03485", "C03508", "C03551", "C04267", "C04341", "C04408", "C04427", "C04939", "C05252", "C05266"],
+      "why_not_noise": "Highly consistent symptom with a plausible shared front-suspension mechanism. Rough count by death-wobble descriptions; repetition across decades makes it systemic.",
+      "confidence": 0.87
+    },
+    {
+      "rank": 8,
+      "name": "Active headrest spontaneous deployment",
+      "mechanism_hypothesis": "Plastic retaining clips in the active head restraint fracture under constant spring tension, releasing the headrest forward without a crash.",
+      "est_size": 550,
+      "model_years": [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018],
+      "year_concentration": "Concentrated in 2014-2016 complaints, with reports on adjacent years.",
+      "time_trend": "Persistent across many T- windows; often occurs while parked or driving normally.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "Cited IDs report the headrest striking the occupant's head, sometimes with neck pain or concussion-like symptoms (e.g., C08583, C08918, C08946).",
+      "cited_ids": ["C06964", "C07024", "C07149", "C07821", "C07845", "C07893", "C08266", "C08395", "C08583", "C08645", "C08792", "C08850", "C08866", "C08918", "C08946"],
+      "why_not_noise": "Specific mechanism repeated by many owners: non-impact deployment hitting the head. Rough count by AHR narratives; potential to startle or injure a driver.",
+      "confidence": 0.86
+    },
+    {
+      "rank": 9,
+      "name": "Clockspring failure disabling airbag, horn, and steering-wheel controls",
+      "mechanism_hypothesis": "Dust contamination or internal failure of the clockspring breaks the driver-airbag circuit and the horn/steering-wheel control circuits.",
+      "est_size": 1300,
+      "model_years": [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016],
+      "year_concentration": "Broad across 2007-2016, with many left-hand-drive complaints citing the same part used on covered right-hand-drive vehicles.",
+      "time_trend": "Persistent across the corpus; recurrence after replacement is repeatedly reported.",
+      "severity_class": "RESTRAINT_AIRBAG",
+      "severity_evidence": "Cited IDs report illuminated airbag warnings, inoperable horns, and loss of steering-wheel controls; airbag may fail to deploy.",
+      "cited_ids": ["C03382", "C03398", "C03417", "C03505", "C04080", "C04092", "C04216", "C04248", "C04250", "C04359", "C04407", "C04482", "C04721", "C04729", "C04755"],
+      "why_not_noise": "Same failure mechanism across many vehicles: clockspring contamination/open circuit. Rough count by airbag-light/horn/control narratives; restraint impact makes it safety-relevant.",
+      "confidence": 0.84
+    },
+    {
+      "rank": 10,
+      "name": "Rear-frame rust-through with control-arm detachment",
+      "mechanism_hypothesis": "Boxed frame rails lack adequate drains, trap water/salt, and rust from the inside out until trailing/control-arm mounts separate.",
+      "est_size": 450,
+      "model_years": [1997, 1998, 1999, 2000, 2001, 2002, 2004],
+      "year_concentration": "Concentrated in older model years, especially 1997-2004 in the cited complaints.",
+      "time_trend": "Persistent over long-term ownership; many failures discovered late in vehicle life.",
+      "severity_class": "DETACHMENT_ROAD_HAZARD",
+      "severity_evidence": "Cited IDs describe rear trailing arms or control-arm mounts breaking free while driving, and in some cases rear frame separation (e.g., C05274, C05874, C07480).",
+      "cited_ids": ["C03352", "C03564", "C03743", "C03847", "C04067", "C04251", "C04933", "C05274", "C05353", "C05355", "C05520", "C05874", "C06428", "C07183", "C07480"],
+      "why_not_noise": "Repeated structural-failure narratives with a single plausible mechanism: internal frame rust. Rough count by frame-rot language; detachment while moving is a direct road hazard.",
+      "confidence": 0.8
+    }
+  ]
+}

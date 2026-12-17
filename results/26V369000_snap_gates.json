@@ -1,0 +1,728 @@
+{
+  "campaign": "26V369000",
+  "model": "subq-snap-1.3",
+  "input_file": "C:\\Users\\danie\\RecallRadar\\results\\26V369000_savant_response.txt",
+  "total_seconds": 4.382,
+  "total_usage": {
+    "input_tokens": 51414,
+    "output_tokens": 0
+  },
+  "summary": {
+    "total_clusters": 6,
+    "CONFIRM_ALERT": 4,
+    "WATCHLIST": 1,
+    "REJECT_NOISE": 1
+  },
+  "clusters": [
+    {
+      "rank": 1,
+      "cluster": "Dry dual-clutch transmission clutch/actuator loss of motive power",
+      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
+      "cited_count": 15,
+      "verdict": "REJECT_NOISE",
+      "second_batch_triggered": false,
+      "final_metrics": {
+        "coherence": "UNRELATED",
+        "coherence_confidence": 0.8236057758331299,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.10457935929298401,
+          "UNRELATED": 0.8677043318748474,
+          "CRASH_OR_USER_ERROR": 0.013040419667959213,
+          "COSMETIC_NUISANCE": 0.014675839804112911
+        },
+        "precision_raw_score": 1.5547208935022354,
+        "precision_norm": 0.3887,
+        "precision_confidence": 0,
+        "severity": "LOSS_OF_MOTIVE_POWER",
+        "severity_confidence": 0.9546709741864886,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 0.009243009611964226,
+          "BRAKE_STEERING": 0.007891573011875153,
+          "RESTRAINT_AIRBAG": 0.002154512330889702,
+          "LOSS_OF_MOTIVE_POWER": 0.9603371024131775,
+          "DETACHMENT_ROAD_HAZARD": 0.0015700702788308263,
+          "UNINTENDED_MOVEMENT": 0.008620132692158222,
+          "OTHER_SAFETY": 0.00525486608967185,
+          "NON_SAFETY": 0.0049287560395896435
+        },
+        "is_actionable_safety": 0.3855
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 42,
+          "control_ids": [
+            "C03664",
+            "C00822",
+            "C09028",
+            "C08040",
+            "C07330",
+            "C04588",
+            "C03374",
+            "C17886",
+            "C02864",
+            "C19365",
+            "C13841",
+            "C01046",
+            "C00980",
+            "C03086",
+            "C07180"
+          ],
+          "seconds": 0.536,
+          "metrics": {
+            "coherence": "UNRELATED",
+            "coherence_confidence": 0.8236057758331299,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.10457935929298401,
+              "UNRELATED": 0.8677043318748474,
+              "CRASH_OR_USER_ERROR": 0.013040419667959213,
+              "COSMETIC_NUISANCE": 0.014675839804112911
+            },
+            "precision_raw_score": 1.5547208935022354,
+            "precision_norm": 0.3887,
+            "precision_confidence": 0,
+            "severity": "LOSS_OF_MOTIVE_POWER",
+            "severity_confidence": 0.9546709741864886,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.009243009611964226,
+              "BRAKE_STEERING": 0.007891573011875153,
+              "RESTRAINT_AIRBAG": 0.002154512330889702,
+              "LOSS_OF_MOTIVE_POWER": 0.9603371024131775,
+              "DETACHMENT_ROAD_HAZARD": 0.0015700702788308263,
+              "UNINTENDED_MOVEMENT": 0.008620132692158222,
+              "OTHER_SAFETY": 0.00525486608967185,
+              "NON_SAFETY": 0.0049287560395896435
+            },
+            "is_actionable_safety": 0.3855
+          },
+          "stopping_rule": "REJECT_NOISE",
+          "usage": {
+            "input_tokens": 5250,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 0.536,
+      "usage": {
+        "input_tokens": 5250,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 2,
+      "cluster": "Stuck-open canister purge valve with fuel-tank deformation",
+      "savant_severity_class": "LOSS_OF_MOTIVE_POWER",
+      "cited_count": 15,
+      "verdict": "CONFIRM_ALERT",
+      "second_batch_triggered": true,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.9946206410725912,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.9959654808044434,
+          "UNRELATED": 0.003694196231663227,
+          "CRASH_OR_USER_ERROR": 0.0001908179110614583,
+          "COSMETIC_NUISANCE": 0.00014946905139368027
+        },
+        "precision_raw_score": 3.300774457398802,
+        "precision_norm": 0.8252,
+        "precision_confidence": 0.5661257799171532,
+        "severity": "LOSS_OF_MOTIVE_POWER",
+        "severity_confidence": 0.8411427225385394,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 0.12429077923297882,
+          "BRAKE_STEERING": 0.0013381792232394218,
+          "RESTRAINT_AIRBAG": 0.0016232338966801763,
+          "LOSS_OF_MOTIVE_POWER": 0.8609998822212219,
+          "DETACHMENT_ROAD_HAZARD": 0.0019875287543982267,
+          "UNINTENDED_MOVEMENT": 0.0031708504538983107,
+          "OTHER_SAFETY": 0.004405015613883734,
+          "NON_SAFETY": 0.002184632234275341
+        },
+        "is_actionable_safety": 0.9993
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 43,
+          "control_ids": [
+            "C01264",
+            "C09375",
+            "C04717",
+            "C15169",
+            "C12121",
+            "C03156",
+            "C14851",
+            "C19637",
+            "C16340",
+            "C00628",
+            "C16858",
+            "C14169",
+            "C18907",
+            "C12202",
+            "C17936"
+          ],
+          "seconds": 0.472,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9941550890604655,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9956163167953491,
+              "UNRELATED": 0.00397072546184063,
+              "CRASH_OR_USER_ERROR": 0.0002655067655723542,
+              "COSMETIC_NUISANCE": 0.00014736947196070105
+            },
+            "precision_raw_score": 3.1254447204992175,
+            "precision_norm": 0.7814,
+            "precision_confidence": 0.6065237794149045,
+            "severity": "LOSS_OF_MOTIVE_POWER",
+            "severity_confidence": 0.886345522744315,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.08584976196289062,
+              "BRAKE_STEERING": 0.0009256753837689757,
+              "RESTRAINT_AIRBAG": 0.002477408153936267,
+              "LOSS_OF_MOTIVE_POWER": 0.9005523324012756,
+              "DETACHMENT_ROAD_HAZARD": 0.0010183191625401378,
+              "UNINTENDED_MOVEMENT": 0.003773603355512023,
+              "OTHER_SAFETY": 0.004016589373350143,
+              "NON_SAFETY": 0.0013864231295883656
+            },
+            "is_actionable_safety": 0.9993
+          },
+          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "usage": {
+            "input_tokens": 6696,
+            "output_tokens": 0
+          }
+        },
+        {
+          "batch": 2,
+          "seed": 10043,
+          "control_ids": [
+            "C02769",
+            "C10580",
+            "C06422",
+            "C14045",
+            "C09153",
+            "C08517",
+            "C19202",
+            "C16473",
+            "C15580",
+            "C13331",
+            "C07422",
+            "C03806",
+            "C03248",
+            "C05633",
+            "C09176"
+          ],
+          "seconds": 0.506,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9946206410725912,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9959654808044434,
+              "UNRELATED": 0.003694196231663227,
+              "CRASH_OR_USER_ERROR": 0.0001908179110614583,
+              "COSMETIC_NUISANCE": 0.00014946905139368027
+            },
+            "precision_raw_score": 3.300774457398802,
+            "precision_norm": 0.8252,
+            "precision_confidence": 0.5661257799171532,
+            "severity": "LOSS_OF_MOTIVE_POWER",
+            "severity_confidence": 0.8411427225385394,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.12429077923297882,
+              "BRAKE_STEERING": 0.0013381792232394218,
+              "RESTRAINT_AIRBAG": 0.0016232338966801763,
+              "LOSS_OF_MOTIVE_POWER": 0.8609998822212219,
+              "DETACHMENT_ROAD_HAZARD": 0.0019875287543982267,
+              "UNINTENDED_MOVEMENT": 0.0031708504538983107,
+              "OTHER_SAFETY": 0.004405015613883734,
+              "NON_SAFETY": 0.002184632234275341
+            },
+            "is_actionable_safety": 0.9993
+          },
+          "stopping_rule": "CONFIRM_ALERT",
+          "usage": {
+            "input_tokens": 7522,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 0.978,
+      "usage": {
+        "input_tokens": 14218,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 3,
+      "cluster": "Electric power steering assist sudden loss or lock-up",
+      "savant_severity_class": "BRAKE_STEERING",
+      "cited_count": 14,
+      "verdict": "CONFIRM_ALERT",
+      "second_batch_triggered": false,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.9976534843444824,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.9982401132583618,
+          "UNRELATED": 0.001467304420657456,
+          "CRASH_OR_USER_ERROR": 0.00013294522068463266,
+          "COSMETIC_NUISANCE": 0.00015962222823873162
+        },
+        "precision_raw_score": 3.5380200971849263,
+        "precision_norm": 0.8845,
+        "precision_confidence": 0.6150166762527078,
+        "severity": "BRAKE_STEERING",
+        "severity_confidence": 0.9984555244445801,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 8.862287359079346e-05,
+          "BRAKE_STEERING": 0.9986485838890076,
+          "RESTRAINT_AIRBAG": 3.6354700569063425e-05,
+          "LOSS_OF_MOTIVE_POWER": 0.0003090019745286554,
+          "DETACHMENT_ROAD_HAZARD": 3.364159056218341e-05,
+          "UNINTENDED_MOVEMENT": 0.0003434738900978118,
+          "OTHER_SAFETY": 0.00048738124314695597,
+          "NON_SAFETY": 5.30321522091981e-05
+        },
+        "is_actionable_safety": 0.999
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 44,
+          "control_ids": [
+            "C13387",
+            "C17055",
+            "C17774",
+            "C03823",
+            "C05789",
+            "C12438",
+            "C07379",
+            "C09489",
+            "C00954",
+            "C07363",
+            "C18649",
+            "C00289",
+            "C03283",
+            "C05135"
+          ],
+          "seconds": 0.562,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9976534843444824,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9982401132583618,
+              "UNRELATED": 0.001467304420657456,
+              "CRASH_OR_USER_ERROR": 0.00013294522068463266,
+              "COSMETIC_NUISANCE": 0.00015962222823873162
+            },
+            "precision_raw_score": 3.5380200971849263,
+            "precision_norm": 0.8845,
+            "precision_confidence": 0.6150166762527078,
+            "severity": "BRAKE_STEERING",
+            "severity_confidence": 0.9984555244445801,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 8.862287359079346e-05,
+              "BRAKE_STEERING": 0.9986485838890076,
+              "RESTRAINT_AIRBAG": 3.6354700569063425e-05,
+              "LOSS_OF_MOTIVE_POWER": 0.0003090019745286554,
+              "DETACHMENT_ROAD_HAZARD": 3.364159056218341e-05,
+              "UNINTENDED_MOVEMENT": 0.0003434738900978118,
+              "OTHER_SAFETY": 0.00048738124314695597,
+              "NON_SAFETY": 5.30321522091981e-05
+            },
+            "is_actionable_safety": 0.999
+          },
+          "stopping_rule": "CONFIRM_ALERT",
+          "usage": {
+            "input_tokens": 5936,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 0.562,
+      "usage": {
+        "input_tokens": 5936,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 4,
+      "cluster": "Brake system failure: soft pedal, ABS/HCU valve, brake line loss",
+      "savant_severity_class": "BRAKE_STEERING",
+      "cited_count": 10,
+      "verdict": "CONFIRM_ALERT",
+      "second_batch_triggered": true,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.9903422196706136,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.9927566647529602,
+          "UNRELATED": 0.004891230259090662,
+          "CRASH_OR_USER_ERROR": 0.0017283783527091146,
+          "COSMETIC_NUISANCE": 0.0006237889174371958
+        },
+        "precision_raw_score": 2.8830217830836773,
+        "precision_norm": 0.7208,
+        "precision_confidence": 0.5524031994864345,
+        "severity": "BRAKE_STEERING",
+        "severity_confidence": 0.9970314162118095,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 0.00016736192628741264,
+          "BRAKE_STEERING": 0.9974024891853333,
+          "RESTRAINT_AIRBAG": 0.0006489104125648737,
+          "LOSS_OF_MOTIVE_POWER": 0.0004099429352208972,
+          "DETACHMENT_ROAD_HAZARD": 0.0001443094079149887,
+          "UNINTENDED_MOVEMENT": 0.0003104613861069083,
+          "OTHER_SAFETY": 0.0008788045961409807,
+          "NON_SAFETY": 3.756391379283741e-05
+        },
+        "is_actionable_safety": 0.9973
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 45,
+          "control_ids": [
+            "C08913",
+            "C13691",
+            "C15996",
+            "C08448",
+            "C02684",
+            "C09939",
+            "C11104",
+            "C00708",
+            "C02371",
+            "C15873"
+          ],
+          "seconds": 0.523,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9887700080871582,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9915775060653687,
+              "UNRELATED": 0.006441803649067879,
+              "CRASH_OR_USER_ERROR": 0.001410134369507432,
+              "COSMETIC_NUISANCE": 0.0005705684889107943
+            },
+            "precision_raw_score": 2.7209135070443153,
+            "precision_norm": 0.6802,
+            "precision_confidence": 0.5579107439455886,
+            "severity": "BRAKE_STEERING",
+            "severity_confidence": 0.9964916365487235,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.00019504688680171967,
+              "BRAKE_STEERING": 0.9969301819801331,
+              "RESTRAINT_AIRBAG": 0.00047879116027615964,
+              "LOSS_OF_MOTIVE_POWER": 0.0006660047802142799,
+              "DETACHMENT_ROAD_HAZARD": 0.00021558038133662194,
+              "UNINTENDED_MOVEMENT": 0.00034039904130622745,
+              "OTHER_SAFETY": 0.0011433440959081054,
+              "NON_SAFETY": 3.061361348954961e-05
+            },
+            "is_actionable_safety": 0.9965
+          },
+          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "usage": {
+            "input_tokens": 4441,
+            "output_tokens": 0
+          }
+        },
+        {
+          "batch": 2,
+          "seed": 10045,
+          "control_ids": [
+            "C09028",
+            "C00620",
+            "C07694",
+            "C11858",
+            "C04431",
+            "C10674",
+            "C08300",
+            "C14494",
+            "C14412",
+            "C16623"
+          ],
+          "seconds": 0.373,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9903422196706136,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9927566647529602,
+              "UNRELATED": 0.004891230259090662,
+              "CRASH_OR_USER_ERROR": 0.0017283783527091146,
+              "COSMETIC_NUISANCE": 0.0006237889174371958
+            },
+            "precision_raw_score": 2.8830217830836773,
+            "precision_norm": 0.7208,
+            "precision_confidence": 0.5524031994864345,
+            "severity": "BRAKE_STEERING",
+            "severity_confidence": 0.9970314162118095,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.00016736192628741264,
+              "BRAKE_STEERING": 0.9974024891853333,
+              "RESTRAINT_AIRBAG": 0.0006489104125648737,
+              "LOSS_OF_MOTIVE_POWER": 0.0004099429352208972,
+              "DETACHMENT_ROAD_HAZARD": 0.0001443094079149887,
+              "UNINTENDED_MOVEMENT": 0.0003104613861069083,
+              "OTHER_SAFETY": 0.0008788045961409807,
+              "NON_SAFETY": 3.756391379283741e-05
+            },
+            "is_actionable_safety": 0.9973
+          },
+          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "usage": {
+            "input_tokens": 4508,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 0.896,
+      "usage": {
+        "input_tokens": 8949,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 5,
+      "cluster": "Door latch failure allowing doors to open while driving",
+      "savant_severity_class": "DETACHMENT_ROAD_HAZARD",
+      "cited_count": 15,
+      "verdict": "WATCHLIST",
+      "second_batch_triggered": true,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.9624706109364828,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.9718529582023621,
+          "UNRELATED": 0.022574352100491524,
+          "CRASH_OR_USER_ERROR": 0.0037327390164136887,
+          "COSMETIC_NUISANCE": 0.0018399468390271068
+        },
+        "precision_raw_score": 2.7164221592247486,
+        "precision_norm": 0.6791,
+        "precision_confidence": 0.49071959825232625,
+        "severity": "OTHER_SAFETY",
+        "severity_confidence": 0.5789886202130999,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 0.012719488702714443,
+          "BRAKE_STEERING": 0.020653992891311646,
+          "RESTRAINT_AIRBAG": 0.05798377841711044,
+          "LOSS_OF_MOTIVE_POWER": 0.04156406968832016,
+          "DETACHMENT_ROAD_HAZARD": 0.16672681272029877,
+          "UNINTENDED_MOVEMENT": 0.022694410756230354,
+          "OTHER_SAFETY": 0.6316150426864624,
+          "NON_SAFETY": 0.04604242742061615
+        },
+        "is_actionable_safety": 0.9901
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 46,
+          "control_ids": [
+            "C02503",
+            "C13108",
+            "C01310",
+            "C19303",
+            "C19247",
+            "C07489",
+            "C16915",
+            "C04980",
+            "C19143",
+            "C17646",
+            "C01055",
+            "C00996",
+            "C02260",
+            "C10489",
+            "C01785"
+          ],
+          "seconds": 0.532,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9806150595347086,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9854612946510315,
+              "UNRELATED": 0.010970876552164555,
+              "CRASH_OR_USER_ERROR": 0.0025478063616901636,
+              "COSMETIC_NUISANCE": 0.0010201045079156756
+            },
+            "precision_raw_score": 2.9961311854422092,
+            "precision_norm": 0.749,
+            "precision_confidence": 0.4396682184499998,
+            "severity": "OTHER_SAFETY",
+            "severity_confidence": 0.5978646278381348,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.02556517906486988,
+              "BRAKE_STEERING": 0.009050733409821987,
+              "RESTRAINT_AIRBAG": 0.03479285165667534,
+              "LOSS_OF_MOTIVE_POWER": 0.031904250383377075,
+              "DETACHMENT_ROAD_HAZARD": 0.1450483649969101,
+              "UNINTENDED_MOVEMENT": 0.02055804245173931,
+              "OTHER_SAFETY": 0.6481315493583679,
+              "NON_SAFETY": 0.08494900912046432
+            },
+            "is_actionable_safety": 0.9917
+          },
+          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "usage": {
+            "input_tokens": 5373,
+            "output_tokens": 0
+          }
+        },
+        {
+          "batch": 2,
+          "seed": 10046,
+          "control_ids": [
+            "C10250",
+            "C15344",
+            "C12514",
+            "C18394",
+            "C03221",
+            "C09484",
+            "C04630",
+            "C05081",
+            "C19334",
+            "C09796",
+            "C15528",
+            "C07384",
+            "C07728",
+            "C07759",
+            "C15365"
+          ],
+          "seconds": 0.507,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.9624706109364828,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9718529582023621,
+              "UNRELATED": 0.022574352100491524,
+              "CRASH_OR_USER_ERROR": 0.0037327390164136887,
+              "COSMETIC_NUISANCE": 0.0018399468390271068
+            },
+            "precision_raw_score": 2.7164221592247486,
+            "precision_norm": 0.6791,
+            "precision_confidence": 0.49071959825232625,
+            "severity": "OTHER_SAFETY",
+            "severity_confidence": 0.5789886202130999,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.012719488702714443,
+              "BRAKE_STEERING": 0.020653992891311646,
+              "RESTRAINT_AIRBAG": 0.05798377841711044,
+              "LOSS_OF_MOTIVE_POWER": 0.04156406968832016,
+              "DETACHMENT_ROAD_HAZARD": 0.16672681272029877,
+              "UNINTENDED_MOVEMENT": 0.022694410756230354,
+              "OTHER_SAFETY": 0.6316150426864624,
+              "NON_SAFETY": 0.04604242742061615
+            },
+            "is_actionable_safety": 0.9901
+          },
+          "stopping_rule": "REQUEST_SECOND_BATCH",
+          "usage": {
+            "input_tokens": 7095,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 1.039,
+      "usage": {
+        "input_tokens": 12468,
+        "output_tokens": 0
+      }
+    },
+    {
+      "rank": 6,
+      "cluster": "Airbag/seat-belt restraint non-deployment or deployment injury",
+      "savant_severity_class": "RESTRAINT_AIRBAG",
+      "cited_count": 13,
+      "verdict": "CONFIRM_ALERT",
+      "second_batch_triggered": false,
+      "final_metrics": {
+        "coherence": "SYSTEMIC_MECHANISM",
+        "coherence_confidence": 0.968003511428833,
+        "coherence_probabilities": {
+          "SYSTEMIC_MECHANISM": 0.9760026335716248,
+          "UNRELATED": 0.01681678742170334,
+          "CRASH_OR_USER_ERROR": 0.006380598992109299,
+          "COSMETIC_NUISANCE": 0.0007999183726496994
+        },
+        "precision_raw_score": 3.306885439902544,
+        "precision_norm": 0.8267,
+        "precision_confidence": 0.4224046325931946,
+        "severity": "RESTRAINT_AIRBAG",
+        "severity_confidence": 0.9978054591587612,
+        "severity_probabilities": {
+          "FIRE_THERMAL": 0.0006832735962234437,
+          "BRAKE_STEERING": 6.794204091420397e-05,
+          "RESTRAINT_AIRBAG": 0.998079776763916,
+          "LOSS_OF_MOTIVE_POWER": 0.0002580953005235642,
+          "DETACHMENT_ROAD_HAZARD": 0.00013379365555010736,
+          "UNINTENDED_MOVEMENT": 6.822760042268783e-05,
+          "OTHER_SAFETY": 0.000660962425172329,
+          "NON_SAFETY": 4.8037640226539224e-05
+        },
+        "is_actionable_safety": 0.9981
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "seed": 47,
+          "control_ids": [
+            "C11538",
+            "C02049",
+            "C14105",
+            "C18151",
+            "C14875",
+            "C18714",
+            "C11263",
+            "C08444",
+            "C16801",
+            "C12675",
+            "C12867",
+            "C01341",
+            "C13723"
+          ],
+          "seconds": 0.327,
+          "metrics": {
+            "coherence": "SYSTEMIC_MECHANISM",
+            "coherence_confidence": 0.968003511428833,
+            "coherence_probabilities": {
+              "SYSTEMIC_MECHANISM": 0.9760026335716248,
+              "UNRELATED": 0.01681678742170334,
+              "CRASH_OR_USER_ERROR": 0.006380598992109299,
+              "COSMETIC_NUISANCE": 0.0007999183726496994
+            },
+            "precision_raw_score": 3.306885439902544,
+            "precision_norm": 0.8267,
+            "precision_confidence": 0.4224046325931946,
+            "severity": "RESTRAINT_AIRBAG",
+            "severity_confidence": 0.9978054591587612,
+            "severity_probabilities": {
+              "FIRE_THERMAL": 0.0006832735962234437,
+              "BRAKE_STEERING": 6.794204091420397e-05,
+              "RESTRAINT_AIRBAG": 0.998079776763916,
+              "LOSS_OF_MOTIVE_POWER": 0.0002580953005235642,
+              "DETACHMENT_ROAD_HAZARD": 0.00013379365555010736,
+              "UNINTENDED_MOVEMENT": 6.822760042268783e-05,
+              "OTHER_SAFETY": 0.000660962425172329,
+              "NON_SAFETY": 4.8037640226539224e-05
+            },
+            "is_actionable_safety": 0.9981
+          },
+          "stopping_rule": "CONFIRM_ALERT",
+          "usage": {
+            "input_tokens": 4593,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "seconds": 0.327,
+      "usage": {
+        "input_tokens": 4593,
+        "output_tokens": 0
+      }
+    }
+  ]
+}

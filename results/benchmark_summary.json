@@ -1,0 +1,150 @@
+{
+  "total_cases_scored": 5,
+  "campaigns": [
+    "25V092000",
+    "25V741000",
+    "26V369000",
+    "26V448000",
+    "26V495000"
+  ],
+  "total_signals": 46,
+  "overall_verification": {
+    "cited_count": 625,
+    "valid_id_count": 625,
+    "valid_id_rate": 1.0,
+    "pre_freeze_count": 625,
+    "pre_freeze_rate": 1.0,
+    "affected_year_count": 154,
+    "affected_year_rate": 0.2464,
+    "top_component_count": 102,
+    "top_component_rate": 0.1632
+  },
+  "mean_lead_time_months_vs_recall": 20.88,
+  "mean_lead_time_months_vs_inv": 6.05,
+  "mean_best_signal_top_component_rate": 0.6267,
+  "mean_best_signal_affected_year_rate": 0.6744,
+  "cases": [
+    {
+      "campaign": "25V092000",
+      "make": "TESLA",
+      "models": [
+        "MODEL 3",
+        "MODEL Y"
+      ],
+      "freeze_date": "2024-08-14",
+      "recall_date": "2025-02-14",
+      "earliest_related_investigation_open": null,
+      "lead_time_months_vs_recall": 6.05,
+      "lead_time_months_vs_inv": null,
+      "total_signals": 10,
+      "aggregate_verification": {
+        "cited_count": 120,
+        "valid_id_count": 120,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 120,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 18,
+        "affected_year_rate": 0.15,
+        "top_component_count": 26,
+        "top_component_rate": 0.2167
+      }
+    },
+    {
+      "campaign": "25V741000",
+      "make": "JEEP",
+      "models": [
+        "GRAND CHEROKEE",
+        "WRANGLER"
+      ],
+      "freeze_date": "2025-04-30",
+      "recall_date": "2025-10-30",
+      "earliest_related_investigation_open": null,
+      "lead_time_months_vs_recall": 6.01,
+      "lead_time_months_vs_inv": null,
+      "total_signals": 10,
+      "aggregate_verification": {
+        "cited_count": 149,
+        "valid_id_count": 149,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 149,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 0,
+        "affected_year_rate": 0.0,
+        "top_component_count": 46,
+        "top_component_rate": 0.3087
+      }
+    },
+    {
+      "campaign": "26V369000",
+      "make": "FORD",
+      "models": [
+        "FOCUS"
+      ],
+      "freeze_date": "2023-03-15",
+      "recall_date": "2026-06-09",
+      "earliest_related_investigation_open": "2023-09-15",
+      "lead_time_months_vs_recall": 38.83,
+      "lead_time_months_vs_inv": 6.05,
+      "total_signals": 6,
+      "aggregate_verification": {
+        "cited_count": 82,
+        "valid_id_count": 82,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 82,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 53,
+        "affected_year_rate": 0.6463,
+        "top_component_count": 9,
+        "top_component_rate": 0.1098
+      }
+    },
+    {
+      "campaign": "26V448000",
+      "make": "FORD",
+      "models": [
+        "EXPLORER"
+      ],
+      "freeze_date": "2022-07-27",
+      "recall_date": "2026-07-14",
+      "earliest_related_investigation_open": "2023-01-27",
+      "lead_time_months_vs_recall": 47.57,
+      "lead_time_months_vs_inv": 6.05,
+      "total_signals": 10,
+      "aggregate_verification": {
+        "cited_count": 138,
+        "valid_id_count": 138,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 138,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 41,
+        "affected_year_rate": 0.2971,
+        "top_component_count": 21,
+        "top_component_rate": 0.1522
+      }
+    },
+    {
+      "campaign": "26V495000",
+      "make": "RAM",
+      "models": [
+        "1500"
+      ],
+      "freeze_date": "2026-01-30",
+      "recall_date": "2026-07-30",
+      "earliest_related_investigation_open": null,
+      "lead_time_months_vs_recall": 5.95,
+      "lead_time_months_vs_inv": null,
+      "total_signals": 10,
+      "aggregate_verification": {
+        "cited_count": 136,
+        "valid_id_count": 136,
+        "valid_id_rate": 1.0,
+        "pre_freeze_count": 136,
+        "pre_freeze_rate": 1.0,
+        "affected_year_count": 42,
+        "affected_year_rate": 0.3088,
+        "top_component_count": 0,
+        "top_component_rate": 0.0
+      }
+    }
+  ]
+}

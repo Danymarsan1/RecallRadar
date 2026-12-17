@@ -1,0 +1,534 @@
+{
+  "nuisance_clusters": [
+    {
+      "name": "TF-IDF Cluster 11: air bag / bag / air",
+      "est_size": 442,
+      "model_years": [
+        2002,
+        2011,
+        2008,
+        2012
+      ],
+      "cited_ids": [
+        "C00169",
+        "C00346",
+        "C00598",
+        "C00965",
+        "C02225",
+        "C04179",
+        "C08952",
+        "C05451",
+        "C05719",
+        "C04780",
+        "C21067",
+        "C03080"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (air bag, bag, air, bag warning, light)"
+    },
+    {
+      "name": "TF-IDF Cluster 13: fuel / gas / tank",
+      "est_size": 843,
+      "model_years": [
+        2011,
+        2012,
+        2010,
+        2013
+      ],
+      "cited_ids": [
+        "C00629",
+        "C00630",
+        "C02507",
+        "C02783",
+        "C05136",
+        "C05567",
+        "C07550",
+        "C00717",
+        "C05630",
+        "C12334",
+        "C19597",
+        "C06293"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (fuel, gas, tank, pump, fuel pump)"
+    },
+    {
+      "name": "TF-IDF Cluster 5: available / parts available / parts",
+      "est_size": 587,
+      "model_years": [
+        2012,
+        2021,
+        2014,
+        2011
+      ],
+      "cited_ids": [
+        "C05246",
+        "C05565",
+        "C07692",
+        "C07700",
+        "C07806",
+        "C07994",
+        "C13870",
+        "C20111",
+        "C19172",
+        "C19218",
+        "C18961",
+        "C18909"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (available, parts available, parts, vin tool, tool)"
+    },
+    {
+      "name": "TF-IDF Cluster 10: parts / distribution disconnect / distribution",
+      "est_size": 637,
+      "model_years": [
+        2012,
+        2004,
+        2002,
+        2014
+      ],
+      "cited_ids": [
+        "C03131",
+        "C06002",
+        "C06089",
+        "C07508",
+        "C07537",
+        "C07677",
+        "C06223",
+        "C05044",
+        "C05589",
+        "C05786",
+        "C06397",
+        "C05030"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (parts, distribution disconnect, distribution, parts distribution, disconnect)"
+    },
+    {
+      "name": "TF-IDF Cluster 0: wobble / death wobble / death",
+      "est_size": 766,
+      "model_years": [
+        2018,
+        2021,
+        2019,
+        2020
+      ],
+      "cited_ids": [
+        "C01903",
+        "C07242",
+        "C08628",
+        "C11027",
+        "C16146",
+        "C16463",
+        "C05481",
+        "C09730",
+        "C12831",
+        "C17451",
+        "C12841",
+        "C07019"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (wobble, death wobble, death, steering, bump)"
+    },
+    {
+      "name": "TF-IDF Cluster 17: unavailable exceeded / exceeded reasonable / exceeded",
+      "est_size": 802,
+      "model_years": [
+        2005,
+        2006,
+        2007,
+        2008
+      ],
+      "cited_ids": [
+        "C01990",
+        "C03542",
+        "C03984",
+        "C00211",
+        "C00233",
+        "C00562",
+        "C00676",
+        "C00473",
+        "C00376",
+        "C01214",
+        "C00763",
+        "C01024"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (unavailable exceeded, exceeded reasonable, exceeded, reasonable, unavailable)"
+    },
+    {
+      "name": "TF-IDF Cluster 2: electrical needed / needed unavailable / needed",
+      "est_size": 598,
+      "model_years": [
+        2005,
+        2007,
+        2006,
+        2012
+      ],
+      "cited_ids": [
+        "C01536",
+        "C02944",
+        "C02125",
+        "C02077",
+        "C00402",
+        "C02420",
+        "C00900",
+        "C03004",
+        "C01819",
+        "C00466",
+        "C01013",
+        "C00338"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (electrical needed, needed unavailable, needed, unavailable, number electrical)"
+    },
+    {
+      "name": "TF-IDF Cluster 9: date / available / specific date",
+      "est_size": 156,
+      "model_years": [
+        2012,
+        2005,
+        2007,
+        2006
+      ],
+      "cited_ids": [
+        "C03370",
+        "C02614",
+        "C03166",
+        "C03756",
+        "C03861",
+        "C02239",
+        "C03108",
+        "C02796",
+        "C02860",
+        "C02435",
+        "C01795",
+        "C02897"
+      ],
+      "note": "Lower-ranked TF-IDF cluster (date, available, specific date, specific, estimated date)"
+    }
+  ],
+  "safety_signals": [
+    {
+      "rank": 1,
+      "name": "TF-IDF Cluster 1: screen / safety / fix",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [screen, safety, fix, parts, brake] across 5278 complaints.",
+      "est_size": 5278,
+      "model_years": [
+        2018,
+        2014,
+        2012,
+        2015
+      ],
+      "year_concentration": "Top MYs: [2018, 2014, 2012, 2015]",
+      "time_trend": "Median T-64m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=231 C=335 I=198 D=8 in cluster",
+      "cited_ids": [
+        "C00045",
+        "C00077",
+        "C00145",
+        "C00190",
+        "C00311",
+        "C00394",
+        "C18786",
+        "C18897",
+        "C15892",
+        "C14746",
+        "C01815",
+        "C16975"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.46
+    },
+    {
+      "rank": 2,
+      "name": "TF-IDF Cluster 15: owns / tl / 000",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [owns, tl, 000, tl owns, warning] across 2409 complaints.",
+      "est_size": 2409,
+      "model_years": [
+        2012,
+        2014,
+        2011,
+        2005
+      ],
+      "year_concentration": "Top MYs: [2012, 2014, 2011, 2005]",
+      "time_trend": "Median T-99m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=151 C=267 I=152 D=2 in cluster",
+      "cited_ids": [
+        "C00027",
+        "C00110",
+        "C00186",
+        "C00189",
+        "C00264",
+        "C00351",
+        "C02171",
+        "C02814",
+        "C01283",
+        "C06831",
+        "C02060",
+        "C03088"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.52
+    },
+    {
+      "rank": 3,
+      "name": "TF-IDF Cluster 14: power / start / lights",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [power, start, lights, turn, power steering] across 2606 complaints.",
+      "est_size": 2606,
+      "model_years": [
+        2012,
+        2011,
+        2014,
+        2021
+      ],
+      "year_concentration": "Top MYs: [2012, 2011, 2014, 2021]",
+      "time_trend": "Median T-68m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=63 C=78 I=18 D=0 in cluster",
+      "cited_ids": [
+        "C00176",
+        "C00266",
+        "C00381",
+        "C00499",
+        "C00759",
+        "C01006",
+        "C08765",
+        "C00661",
+        "C10039",
+        "C10723",
+        "C18015",
+        "C05641"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.4
+    },
+    {
+      "rank": 4,
+      "name": "TF-IDF Cluster 4: gear / transmission / park",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [gear, transmission, park, shifter, shift] across 906 complaints.",
+      "est_size": 906,
+      "model_years": [
+        2015,
+        2014,
+        2016,
+        2017
+      ],
+      "year_concentration": "Top MYs: [2015, 2014, 2016, 2017]",
+      "time_trend": "Median T-81m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=12 C=78 I=23 D=0 in cluster",
+      "cited_ids": [
+        "C00472",
+        "C01502",
+        "C02216",
+        "C02989",
+        "C02995",
+        "C03016",
+        "C12590",
+        "C03030",
+        "C02526",
+        "C19574",
+        "C04274",
+        "C05992"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.45
+    },
+    {
+      "rank": 5,
+      "name": "TF-IDF Cluster 16: seat / door / belt",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [seat, door, belt, seat belt, driver] across 725 complaints.",
+      "est_size": 725,
+      "model_years": [
+        2014,
+        2005,
+        2015,
+        2006
+      ],
+      "year_concentration": "Top MYs: [2014, 2005, 2015, 2006]",
+      "time_trend": "Median T-73m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=16 C=40 I=55 D=2 in cluster",
+      "cited_ids": [
+        "C00732",
+        "C00739",
+        "C01231",
+        "C01867",
+        "C01962",
+        "C01983",
+        "C14601",
+        "C16678",
+        "C14095",
+        "C11357",
+        "C09872",
+        "C10228"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.43
+    },
+    {
+      "rank": 6,
+      "name": "TF-IDF Cluster 7: engine / light / engine light",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [engine, light, engine light, check engine, check] across 1041 complaints.",
+      "est_size": 1041,
+      "model_years": [
+        2014,
+        2015,
+        2012,
+        2013
+      ],
+      "year_concentration": "Top MYs: [2014, 2015, 2012, 2013]",
+      "time_trend": "Median T-55m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=52 C=7 I=12 D=0 in cluster",
+      "cited_ids": [
+        "C00105",
+        "C02400",
+        "C02613",
+        "C03454",
+        "C04061",
+        "C04546",
+        "C15201",
+        "C11098",
+        "C20351",
+        "C09745",
+        "C20060",
+        "C09235"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.41
+    },
+    {
+      "rank": 7,
+      "name": "TF-IDF Cluster 6: headrest / deployed / head",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [headrest, deployed, head, passenger, headrest deployed] across 777 complaints.",
+      "est_size": 777,
+      "model_years": [
+        2014,
+        2015,
+        2013,
+        2018
+      ],
+      "year_concentration": "Top MYs: [2014, 2015, 2013, 2018]",
+      "time_trend": "Median T-55m",
+      "severity_class": "OTHER_SAFETY",
+      "severity_evidence": "F=0 C=2 I=92 D=0 in cluster",
+      "cited_ids": [
+        "C00316",
+        "C07280",
+        "C08807",
+        "C08918",
+        "C08946",
+        "C09106",
+        "C15347",
+        "C17027",
+        "C14213",
+        "C13470",
+        "C13293",
+        "C15254"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.35
+    },
+    {
+      "rank": 8,
+      "name": "TF-IDF Cluster 12: steering / wheel / steering wheel",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [steering, wheel, steering wheel, highway, speeds] across 1528 complaints.",
+      "est_size": 1528,
+      "model_years": [
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "year_concentration": "Top MYs: [2018, 2019, 2020, 2021]",
+      "time_trend": "Median T-65m",
+      "severity_class": "BRAKE_STEERING",
+      "severity_evidence": "F=0 C=29 I=12 D=1 in cluster",
+      "cited_ids": [
+        "C00119",
+        "C02935",
+        "C03331",
+        "C05815",
+        "C06442",
+        "C07217",
+        "C15260",
+        "C11627",
+        "C12865",
+        "C09925",
+        "C12141",
+        "C14394"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.37
+    },
+    {
+      "rank": 9,
+      "name": "TF-IDF Cluster 3: airbag / airbag light / light",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [airbag, airbag light, light, spring, clock] across 496 complaints.",
+      "est_size": 496,
+      "model_years": [
+        2011,
+        2008,
+        2012,
+        2014
+      ],
+      "year_concentration": "Top MYs: [2011, 2008, 2012, 2014]",
+      "time_trend": "Median T-93m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=1 C=22 I=17 D=2 in cluster",
+      "cited_ids": [
+        "C01404",
+        "C02348",
+        "C05357",
+        "C05638",
+        "C05875",
+        "C06156",
+        "C19508",
+        "C04482",
+        "C20739",
+        "C16802",
+        "C05335",
+        "C05385"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.4
+    },
+    {
+      "rank": 10,
+      "name": "TF-IDF Cluster 8: oil / housing / filter",
+      "mechanism_hypothesis": "TF-IDF lexical cluster characterized by terms [oil, housing, filter, oil filter, cooler] across 540 complaints.",
+      "est_size": 540,
+      "model_years": [
+        2014,
+        2015,
+        2017,
+        2016
+      ],
+      "year_concentration": "Top MYs: [2014, 2015, 2017, 2016]",
+      "time_trend": "Median T-56m",
+      "severity_class": "FIRE_THERMAL",
+      "severity_evidence": "F=19 C=1 I=0 D=0 in cluster",
+      "cited_ids": [
+        "C08172",
+        "C10259",
+        "C12400",
+        "C13013",
+        "C13113",
+        "C14143",
+        "C09721",
+        "C12203",
+        "C14795",
+        "C10313",
+        "C14967",
+        "C14935"
+      ],
+      "why_not_noise": "Ranked by TF-IDF cluster coherence and safety flag density.",
+      "confidence": 0.39
+    }
+  ],
+  "baseline_metadata": {
+    "mode": "tfidf",
+    "backend": "sklearn_tfidf_minibatch_kmeans",
+    "campaign": "25V741000",
+    "total_complaints": 21137,
+    "n_clusters": 18,
+    "seconds": 8.084
+  }
+}

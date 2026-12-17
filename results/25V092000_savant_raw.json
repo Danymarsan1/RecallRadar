@@ -1,0 +1,19 @@
+{
+ "campaign": "25V092000",
+ "model": "subq-savant-1.4",
+ "seconds": 658.1951093673706,
+ "reasoning_effort": "low",
+ "reasoning_chars": 110258,
+ "usage": {
+  "prompt_tokens": 917885,
+  "completion_tokens": 31831,
+  "total_tokens": 949716,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 26524
+  }
+ },
+ "response_chars": 18548
+}

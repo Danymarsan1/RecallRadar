@@ -1,0 +1,10 @@
+data/raw/
+data/cases/*/corpus.txt
+data/cases/*/idmap.json
+.env
+__pycache__/
+*.zip
+
+web/.taste-skill/
+.taste-skill/
+shots/

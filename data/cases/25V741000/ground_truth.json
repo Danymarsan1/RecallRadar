@@ -1,0 +1,37 @@
+{
+ "campaign": "25V741000",
+ "make": "JEEP",
+ "models": [
+  "GRAND CHEROKEE",
+  "WRANGLER"
+ ],
+ "alias": "PLATFORM_C",
+ "affected_years": [
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "component": [
+  "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY"
+ ],
+ "units": 320068,
+ "recall_date": "2025-10-30",
+ "earliest_related_investigation_open": null,
+ "related_investigations": [],
+ "freeze_date": "2025-04-30",
+ "defect_description": "Chrysler (FCA US, LLC) is recalling certain 2020-2025 Jeep Wrangler 4Xe and 2022-2026 Grand Cherokee 4Xe vehicles. The high voltage battery may fail internally and lead to a vehicle fire while parked or driving.",
+ "consequence": "A vehicle fire can increase the risk of injury.",
+ "complaints_unique_pre_freeze": 41413,
+ "complaints_in_corpus": 21137,
+ "corpus_date_range": [
+  "2014-12-16",
+  "2025-04-30"
+ ],
+ "corpus_est_tokens": 3013060,
+ "in_corpus_affected_years": 2398,
+ "in_corpus_top_component_scoring_only": 6600
+}

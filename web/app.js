@@ -1,0 +1,290 @@
+/* RecallRadar interactive Blind Backtest Explorer */
+(function () {
+  const data = window.RECALLRADAR_DATA;
+  if (!data || !Array.isArray(data.cases) || data.cases.length === 0) return;
+
+  const tabsEl = document.getElementById("rr-campaign-tabs");
+  const methodsEl = document.getElementById("rr-method-tabs");
+  const timelineEl = document.getElementById("rr-timeline");
+  const listTitleEl = document.getElementById("rr-list-title");
+  const listMetaEl = document.getElementById("rr-list-meta");
+  const listEl = document.getElementById("rr-signal-list");
+  const detailEl = document.getElementById("rr-signal-detail");
+
+  if (!tabsEl || !methodsEl || !timelineEl || !listEl || !detailEl) return;
+
+  let activeCampaign = data.cases[0].campaign;
+  let activeMethod = "savant";
+  let activeRank = 1;
+  let activeComplaintId = null;
+
+  const fmtNum = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : "—");
+  const fmtPct = (v) => (typeof v === "number" ? `${Math.round(v * 100)}%` : "—");
+
+  function getCase() {
+    return data.cases.find((c) => c.campaign === activeCampaign) || data.cases[0];
+  }
+
+  function getRun(c) {
+    if (activeMethod === "savant") return c.savant;
+    if (activeMethod === "tfidf") return c.baseline_tfidf;
+    if (activeMethod === "chunked") return c.baseline_chunked;
+    return null;
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function verdictBadge(verdict) {
+    if (!verdict) return `<span class="rr-badge rr-badge--pending">NO SNAP GATE</span>`;
+    if (verdict === "CONFIRM_ALERT") return `<span class="rr-badge rr-badge--confirm">CONFIRM_ALERT</span>`;
+    if (verdict === "WATCHLIST") return `<span class="rr-badge rr-badge--watch">WATCHLIST</span>`;
+    return `<span class="rr-badge rr-badge--reject">${esc(verdict)}</span>`;
+  }
+
+  const SHORT_NAMES = {
+    "25V092000": "Tesla Model 3/Y",
+    "25V741000": "Jeep 4xe",
+    "26V448000": "Ford Explorer",
+    "26V369000": "Ford Focus",
+    "26V495000": "Ram 1500",
+  };
+
+  function renderTabs() {
+    tabsEl.innerHTML = data.cases
+      .map((c) => {
+        const isActive = c.campaign === activeCampaign;
+        const label = SHORT_NAMES[c.campaign] || `${c.make} ${c.models[0] || ""}`.trim();
+        return `<div role="tab" tabindex="0" class="rr-tab ${isActive ? "is-active" : ""}" data-camp="${esc(c.campaign)}" aria-selected="${isActive}">
+          <span>${esc(c.campaign)}</span>
+          <span class="rr-tab__sub">${esc(label)}</span>
+        </div>`;
+      })
+      .join("");
+  }
+
+  function renderMethods(c) {
+    const methods = [
+      { id: "savant", label: "Savant 1.4 (1-pass 3M)", avail: Boolean(c.savant) },
+      { id: "tfidf", label: "TF-IDF Baseline", avail: Boolean(c.baseline_tfidf) },
+      { id: "chunked", label: "Chunked 128K", avail: Boolean(c.baseline_chunked) },
+    ];
+    methodsEl.innerHTML = methods
+      .map((m) => {
+        const isActive = activeMethod === m.id;
+        return `<div role="tab" tabindex="${m.avail ? "0" : "-1"}" class="rr-method ${isActive ? "is-active" : ""} ${
+          m.avail ? "" : "is-disabled"
+        }" data-method="${m.id}" aria-selected="${isActive}" aria-disabled="${!m.avail}">${esc(m.label)}</div>`;
+      })
+      .join("");
+  }
+
+  function renderTimeline(c, run) {
+    const start = c.corpus_date_range && c.corpus_date_range[0] ? c.corpus_date_range[0] : "—";
+    const inv = c.earliest_related_investigation_open;
+    const leadRecall = run && typeof run.lead_time_months_vs_recall === "number" ? `+${run.lead_time_months_vs_recall.toFixed(1)} mo` : "+6.0 mo";
+    const invText = inv ? `ODI Inv ${inv}` : "No prior ODI inv";
+    const tokensM = c.corpus_est_tokens ? `${(c.corpus_est_tokens / 1e6).toFixed(2)}M tok` : "—";
+
+    timelineEl.innerHTML = `
+      <div class="rr-tl-track">
+        <div class="rr-tl-node"><span>Corpus start</span><strong>${esc(start)}</strong></div>
+        <div class="rr-tl-line" aria-hidden="true"></div>
+        <div class="rr-tl-node"><span>Blind freeze (6m prior)</span><strong>${esc(c.freeze_date)}</strong></div>
+        <div class="rr-tl-line rr-tl-line--lead" aria-hidden="true"></div>
+        <div class="rr-tl-node"><span>Official recall (${esc(invText)})</span><strong>${esc(c.recall_date)}</strong></div>
+        <div class="rr-tl-stats">
+          <span class="rr-tl-lead">Lead: ${esc(leadRecall)}</span>
+          <span>${fmtNum(c.complaints_in_corpus)} complaints</span>
+          <span>${esc(tokensM)}</span>
+          <span>${fmtNum(c.units)} units</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderList(c, run) {
+    if (!run || !Array.isArray(run.signals) || run.signals.length === 0) {
+      listTitleEl.textContent = `${c.campaign} · ${activeMethod}`;
+      listMetaEl.textContent = "Run pending";
+      listEl.innerHTML = "";
+      return null;
+    }
+
+    const signals = run.signals;
+    if (!signals.some((s) => s.rank === activeRank)) {
+      activeRank = signals[0].rank;
+    }
+    const selected = signals.find((s) => s.rank === activeRank) || signals[0];
+
+    listTitleEl.textContent = `${c.make} ${c.models.join("/")} · ${signals.length} signals`;
+    const agg = run.aggregate_verification || {};
+    listMetaEl.textContent = `ODI ${fmtPct(agg.top_component_rate)} · Pre-freeze ${fmtPct(agg.pre_freeze_rate)}`;
+
+    listEl.innerHTML = signals
+      .map((s) => {
+        const isSel = s.rank === selected.rank;
+        const badge = s.snap ? verdictBadge(s.snap.verdict) : `<span class="rr-badge rr-badge--sev">${esc(s.severity_class)}</span>`;
+        return `<li>
+          <div role="button" tabindex="0" class="rr-sig-btn ${isSel ? "is-selected" : ""}" data-rank="${s.rank}">
+            <div class="rr-sig-top">
+              <span class="rr-sig-rank">#${s.rank} · est. ${fmtNum(s.est_size)}</span>
+              ${badge}
+            </div>
+            <div class="rr-sig-name">${esc(s.name)}</div>
+            <div class="rr-sig-meta">
+              <span>ODI match ${fmtPct(s.top_component_rate)}</span>
+              <span>MY match ${fmtPct(s.affected_year_rate)}</span>
+              <span>${s.cited_count || 0} cited</span>
+            </div>
+          </div>
+        </li>`;
+      })
+      .join("");
+
+    return selected;
+  }
+
+  function renderDetail(c, run, sig) {
+    if (!sig) {
+      detailEl.innerHTML = `
+        <div class="rr-empty">
+          <p class="rr-empty__title">${esc(c.campaign)} ${esc(c.make)} ${esc(c.models.join("/"))}</p>
+          <p>Official recall defect: ${esc(c.defect_description)}</p>
+          <p>Savant 1.4 and Snap 1.3 results for this campaign are not exported yet. Switch to TF-IDF Baseline above or inspect 25V092000 for the complete Savant + Snap 1.3 run.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const cited = Array.isArray(sig.cited_complaints) ? sig.cited_complaints : [];
+    if (!activeComplaintId || !cited.some((x) => x.id === activeComplaintId)) {
+      activeComplaintId = cited.length > 0 ? cited[0].id : null;
+    }
+
+    const snap = sig.snap;
+    const snapCard = snap
+      ? `<div class="rr-metrics-grid">
+          <div class="rr-metric-box"><span>Snap 1.3 verdict</span><strong>${esc(snap.verdict)}</strong></div>
+          <div class="rr-metric-box"><span>Precision score</span><strong>${snap.precision_norm.toFixed(2)}</strong></div>
+          <div class="rr-metric-box"><span>Actionable safety</span><strong>${(snap.is_actionable_safety * 100).toFixed(1)}%</strong></div>
+          <div class="rr-metric-box"><span>ODI component match</span><strong>${fmtPct(sig.top_component_rate)}</strong></div>
+        </div>`
+      : `<div class="rr-metrics-grid">
+          <div class="rr-metric-box"><span>Severity class</span><strong>${esc(sig.severity_class)}</strong></div>
+          <div class="rr-metric-box"><span>ODI component match</span><strong>${fmtPct(sig.top_component_rate)}</strong></div>
+          <div class="rr-metric-box"><span>Affected MY match</span><strong>${fmtPct(sig.affected_year_rate)}</strong></div>
+          <div class="rr-metric-box"><span>Pre-freeze valid</span><strong>${fmtPct(sig.pre_freeze_rate)}</strong></div>
+        </div>`;
+
+    const chipsHtml = cited
+      .map((item) => {
+        const isSel = item.id === activeComplaintId;
+        return `<div role="button" tabindex="0" class="rr-chip ${isSel ? "is-selected" : ""}" data-cid="${esc(item.id)}">${esc(item.id)}</div>`;
+      })
+      .join("");
+
+    let complaintHtml = "";
+    if (activeComplaintId) {
+      const meta = cited.find((x) => x.id === activeComplaintId) || {};
+      const excerpt = (c.complaints && c.complaints[activeComplaintId]) || {};
+      complaintHtml = `
+        <div class="rr-complaint">
+          <div class="rr-complaint__meta">
+            <span>ID ${esc(activeComplaintId)}</span>
+            <span>ODINO ${esc(meta.odino || "—")}</span>
+            <span>Filed ${esc(meta.datea || "—")}</span>
+            <span>${esc(meta.model || "")} MY${esc(meta.year || "")}</span>
+            <span>${esc(excerpt.mileage || "")}</span>
+          </div>
+          <p class="rr-complaint__text">${esc(excerpt.narrative || "Narrative excerpt unavailable.")}</p>
+        </div>
+      `;
+    }
+
+    detailEl.innerHTML = `
+      <div class="rr-badges">
+        ${snap ? verdictBadge(snap.verdict) : ""}
+        <span class="rr-badge rr-badge--sev">${esc(sig.severity_class)}</span>
+      </div>
+      <p class="rr-detail__title">${esc(sig.name)}</p>
+      <p class="rr-detail__hyp">${esc(sig.mechanism_hypothesis)}</p>
+      ${snapCard}
+      <div class="rr-cited-head">
+        <p class="rr-cited-head__title">Cited pre-freeze complaints</p>
+        <span>Click an ID to inspect the anonymized NHTSA narrative</span>
+      </div>
+      <div class="rr-chips">${chipsHtml}</div>
+      ${complaintHtml}
+    `;
+  }
+
+  function renderAll() {
+    const c = getCase();
+    if (activeMethod === "savant" && !c.savant && c.baseline_tfidf) {
+      activeMethod = "tfidf";
+    }
+    const run = getRun(c);
+    renderTabs();
+    renderMethods(c);
+    renderTimeline(c, run);
+    const sig = renderList(c, run);
+    renderDetail(c, run, sig);
+  }
+
+  function handleAction(e) {
+    const campBtn = e.target.closest("[data-camp]");
+    if (campBtn) {
+      activeCampaign = campBtn.getAttribute("data-camp");
+      const c = getCase();
+      activeMethod = c.savant ? "savant" : "tfidf";
+      activeRank = 1;
+      activeComplaintId = null;
+      renderAll();
+      return;
+    }
+
+    const methodBtn = e.target.closest("[data-method]");
+    if (methodBtn && methodBtn.getAttribute("aria-disabled") !== "true") {
+      activeMethod = methodBtn.getAttribute("data-method");
+      activeRank = 1;
+      activeComplaintId = null;
+      renderAll();
+      return;
+    }
+
+    const rankBtn = e.target.closest("[data-rank]");
+    if (rankBtn) {
+      activeRank = Number(rankBtn.getAttribute("data-rank"));
+      activeComplaintId = null;
+      renderAll();
+      return;
+    }
+
+    const cidBtn = e.target.closest("[data-cid]");
+    if (cidBtn) {
+      activeComplaintId = cidBtn.getAttribute("data-cid");
+      const c = getCase();
+      const run = getRun(c);
+      const sig = run && run.signals.find((s) => s.rank === activeRank);
+      renderDetail(c, run, sig);
+    }
+  }
+
+  [tabsEl, methodsEl, listEl, detailEl].forEach((el) => {
+    el.addEventListener("click", handleAction);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleAction(e);
+      }
+    });
+  });
+
+  renderAll();
+})();
