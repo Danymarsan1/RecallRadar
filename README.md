@@ -8,6 +8,10 @@
 
 ![RecallRadar interactive dashboard — Tesla Model 3/Y 25V092000 blind hit #1](docs/images/demo-tesla.png)
 
+**Official NHTSA verification (`C04049` → `ODI 11535684`, filed August 1, 2023 — 12.5 months before our blind freeze and 18.5 months before recall `25V092000`):**
+
+![Official NHTSA complaint ODI 11535684 for 2023 Tesla Model Y steering lock-up filed August 1, 2023](docs/images/nhtsa-odi-11535684.png)
+
 Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #contest`) using both SubQ models:
 - **`subq-savant-1.4` (`POST /v1/chat/completions`)** — single-pass zero-query discovery over **0.92M–3.66M real tokens** of anonymized NHTSA owner complaints (no keyword filtering, no RAG, no ODI component coding).
 - **`subq-snap-1.3` (`POST /v1/systemone`)** — blind per-complaint `noul` verification over shuffled cited complaints + random corpus controls (unlabeled `ITEM_01..ITEM_N`), computing programmatic `cited_match_rate`, `control_fp_rate`, and `net_lift` with a sequential stopping rule (`CONFIRM_ALERT` / `WATCHLIST` / `REJECT_NOISE`).

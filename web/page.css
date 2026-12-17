@@ -172,6 +172,31 @@ h2 {
 .rr-kpi span { font: 500 12px/1.2 var(--font-text); color: var(--muted); }
 .rr-kpi strong { font: 500 14px/1.25 var(--font-mono); color: var(--ink); }
 
+.rr-summary-wrap {
+  margin-top: var(--s-3);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+}
+.rr-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 13px/1.35 var(--font-mono);
+  color: var(--ink);
+}
+.rr-summary-table th {
+  text-align: left;
+  padding: 8px 10px 8px 0;
+  font: 500 12px/1.2 var(--font-text);
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.rr-summary-table td {
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  white-space: nowrap;
+}
+.rr-summary-table tbody tr:last-child td { border-bottom: 0; }
+
 .rr-controls {
   display: grid;
   gap: var(--s-3);

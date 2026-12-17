@@ -26,7 +26,7 @@ CASES_DIR = ROOT / "data" / "cases"
 RESULTS_DIR = ROOT / "results"
 WEB_DATA_DIR = ROOT / "web" / "data"
 
-MAX_NARRATIVE_CHARS = 900
+MAX_NARRATIVE_CHARS = 380
 
 
 def _load_json(path: Path) -> Any | None:
@@ -239,10 +239,8 @@ def main() -> None:
     json_path = WEB_DATA_DIR / "benchmark.json"
     js_path = WEB_DATA_DIR / "benchmark.js"
 
-    json_str = json.dumps(payload, indent=2, ensure_ascii=False)
-    json_path.write_text(json_str, encoding="utf-8")
-
     compact_json = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+    json_path.write_text(compact_json, encoding="utf-8")
     js_path.write_text(f"window.RECALLRADAR_DATA = {compact_json};\n", encoding="utf-8")
 
     print(f"Exported {len(payload['cases'])} cases -> {json_path} & {js_path}")
