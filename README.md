@@ -47,7 +47,7 @@ Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #cont
 - **Freeze date:** Every corpus is frozen **6.0 months before `min(recall_date, earliest_related_ODI_investigation_open)`**. This measures **6.0 months of lead time before first official NHTSA action** (total time from freeze to recall is shown separately in parentheses, as ODI investigations can take 3+ years to mature into recalls).
 - **Anti-leakage:** Brand, model, parent OEM aliases (`Ford`, `Chrysler`, `FCA`, `Stellantis`, `Jeep`, `Wrangler`, `4xe`, `Tesla`, `Model 3/Y`, etc.), telltale words (`recall`, `NHTSA`, `ODI`, `TSB`, campaign numbers), and the ODI component field (`COMPDESC`) are stripped from Savant's input. `COMPDESC` is retained only in `idmap.json` for post-hoc scoring.
 
-| Campaign | Platform (Units) | Real Prompt Tokens | API Cost (USD) | Freeze → First NHTSA Action *(→ Recall)* | Hit? & Savant 1.4 Rank | Pre-Freeze IDs Existing | Blind Snap 1.3 Gate (`cited` vs `ctrl FP`, `lift`) | TF-IDF Baseline |
+| Campaign | Platform (Units) | Real Prompt Tokens | List Rate Cost *(Free Now)* | Freeze → First NHTSA Action *(→ Recall)* | Hit? & Savant 1.4 Rank | Pre-Freeze IDs Existing | Blind Snap 1.3 Gate (`cited` vs `ctrl FP`, `lift`) | TF-IDF Baseline |
 |---|---|---:|---:|---:|---|---:|---|---|
 | **25V092000** | Tesla Model 3 / Y (376K) | 917,885 | **$0.11** | **6.05 mo** *(no prior ODI inv)* | **HIT — #1/10:** EPS steering assist loss (`13/13` ODI `STEERING`, `7/13` MY2023) | 13/13 (100%) | `CONFIRM_ALERT` — `13/13 (100%)` vs `8%` ctrl FP, **`lift +0.92`**, `0.94s` | Miss (0/12) |
 | **26V369000** | Ford Focus (258K) | 3,658,015 | **$0.40** | **6.05 mo pre-ODI** *(38.83 mo)* | **HIT — #2/6** *(promoted to #1 confirmed alert by Snap)*: Stuck-open CPV + fuel-tank deformation (`15/15` MY2012–2018) | 15/15 (100%) | `CONFIRM_ALERT` — `13/15 (87%)` vs `0/15 (0%)` ctrl FP, **`lift +0.87`**, `0.53s`; rejected noisy #1 clutch cluster (`REJECT_NOISE`, `1/15` vs `6/15`, `lift -0.33`) | Miss (0/12) |
@@ -57,7 +57,7 @@ Built for **Subquadratic's Contextmaxxing Competition** (`#BuiltWithSavant #cont
 
 ### Summary Metrics
 - **Hit rate:** **3 / 5** in Top-10 (**2 / 5** in Top-3: Tesla `#1`, Focus `#2`; Explorer `#10`). Note that **Tesla `25V092000` had no prior ODI investigation** (`earliest_related_investigation_open: null` — voluntary manufacturer recall), so the 6.05-month lead is directly before the recall itself.
-- **Total API cost across all 5 platforms (13.0M input tokens + 195K output tokens + 46 blind Snap gates):** **$1.13 billed** (**$1.42 uncached**) at official SubQ rates (`subq-savant-1.4`: `$0.10/1M` input, `$0.01/1M` cached, `$0.50/1M` output; `subq-snap-1.3`: `$0.04/1M` text input, `$0.00` output). Detecting the 376K-vehicle Tesla steering recall cost **$0.11**.
+- **API cost at published SubQ list rates across all 5 backtests (`13.0M` input + `195K` output + `46` blind Snap gates):** **$1.13 at list rates** (**$1.42 uncached**; **`$0.00` actual spend during SubQ's current free access window**) using official published token rates (`subq-savant-1.4`: `$0.10/1M` input, `$0.01/1M` cached, `$0.50/1M` output; `subq-snap-1.3`: `$0.04/1M` text input, `$0.00` output). Detecting the 376K-vehicle Tesla steering recall equates to **$0.11** at standard list rates (**`$0`** today on SubQ's `$0` Start tier, which provides `5M ITPM` on Savant and `1.2K RPM / 6M ITPM` on Snap).
 - **Citation existence & temporal integrity:** **625 / 625** cited IDs exist in the frozen corpus and predate the freeze date (**0 hallucinated IDs**). Note: ID existence alone does not prove semantic support — semantic support is measured independently by Snap 1.3 below.
 - **Blind per-complaint Snap 1.3 verification (46 clusters in 25s total, `0.34s–0.94s/gate`):**
   - Verdicts: **36 `CONFIRM_ALERT`**, **8 `WATCHLIST`**, **2 `REJECT_NOISE`**.
@@ -82,7 +82,7 @@ Chunking does not make discovery impossible — it **measurably degrades** ranki
 
 ## Live Prospective 2026 Watchlist (`LIVE2026` — Hyundai Palisade, Frozen Dec 17, 2026)
 
-To rule out pretraining memorization of historical recalls, we ran the **exact same zero-query prompt and blind Snap 1.3 protocol** on the complete anonymized complaint corpus of a 6th platform (**Hyundai Palisade, MY2020–2026**, `2,574` complaints, `410,621` real tokens, **`$0.06` total API cost**) frozen on **December 17, 2026**:
+To rule out pretraining memorization of historical recalls, we ran the **exact same zero-query prompt and blind Snap 1.3 protocol** on the complete anonymized complaint corpus of a 6th platform (**Hyundai Palisade, MY2020–2026**, `2,574` complaints, `410,621` real tokens, **`$0.06` at standard list rates / `$0` during free access**) frozen on **December 17, 2026**:
 
 - **Zero hallucinated citations & post-cutoff grounding:** **130 / 130 (100%)** cited IDs exist in the corpus, including complaints filed **4 to 30 days before the freeze** (`C02568 → ODI 11785015` filed **2026-12-13**; `C02548 → ODI 11781635` filed **2026-12-02**; `C02529 → ODI 11778888` filed **2026-11-18**) that cannot exist in pretraining weights.
 - **Blind in-sample calibration:** Without brand, model, or recall tokens, Savant independently rediscovered Palisade's known recent recalls (`#2` inadvertent seat-belt unlatching → `25V607000`; `#3` MY2026 power-folding seat anti-pinch entrapment, `15/15` MY2026, `lift +1.00` → `26V160000`).
@@ -111,7 +111,7 @@ To rule out pretraining memorization of historical recalls, we ran the **exact s
 
 ## Full Reproduction (From Scratch)
 
-Core scripts use **Python 3.11+ standard library only** (`scikit-learn` in [requirements.txt](requirements.txt) is optional for fast TF-IDF clustering).
+Core scripts use **Python 3.11+ standard library only** (`scikit-learn` in [requirements.txt](requirements.txt) is optional for fast TF-IDF clustering). Even the largest single-pass corpus (`3.66M` tokens on `26V369000`) fits inside SubQ's **`Start: $0` free tier (`5M ITPM` Savant / `1.2K RPM` Snap)** at `console.subq.ai`.
 
 Official NHTSA ODI flat-file sources (auto-downloaded via `--download`):
 - Complaints: `https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip`
